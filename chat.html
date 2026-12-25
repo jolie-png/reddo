@@ -1,34 +1,186 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#cfe0fa">
-  <title>Reddo — a little story in your messages</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root{--ink:#1b1726;--pink:#e0457b;--blue:#2f5bea;--sky:#cfe0fa;--sun:#ffc93c}*{box-sizing:border-box}body{margin:0;height:100vh;background:var(--sky);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;transition:background .5s}button,a{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}.phone{display:flex;flex-direction:column;max-width:480px;height:100%;margin:auto;background:#ffffff4d}.top{display:flex;align-items:center;gap:12px;padding:16px 18px;background:#ffffffaa}.avatar{display:grid;place-items:center;width:48px;height:48px;border-radius:16px;background:#f9afc8;font-size:26px}.top h1{margin:0;font:800 23px 'Bricolage Grotesque',sans-serif}.top p{margin:0;font-size:13px}.messages{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px}.bubble{max-width:82%;padding:12px 16px;border-radius:19px 19px 19px 5px;background:white;animation:pop .25s backwards}.bubble.me{align-self:flex-end;background:var(--ink);color:white;border-radius:19px 19px 5px 19px}.bubble.card{margin-top:14px;background:var(--pink);color:white;font-weight:700}.controls{padding:14px 18px 20px;display:grid;gap:9px}.controls button{min-height:50px;padding:10px 16px;border:2px solid var(--ink);border-radius:16px;background:white;text-align:left;font-weight:600}.controls .primary{background:var(--ink);color:white;text-align:center;font:700 19px 'Bricolage Grotesque',sans-serif}.footer{position:absolute;top:12px;left:12px}.footer a{padding:8px 12px;border-radius:12px;background:white;font-size:13px;font-weight:600;text-decoration:none}@keyframes pop{from{opacity:0;transform:translateY(12px)}}@media(max-width:540px){.footer{position:static;padding:10px 14px 0}.phone{height:calc(100% - 46px)}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reddo chat story</title>
+<meta name="claude:search" content="Reddo as an interactive story told inside a text conversation. A friend far away has a bad day, so you pack dinner, a note, a song and a photo into a pink envelope without leaving the chat, then switch to the friend's phone and open it. Flat bright colors, rain that clears into warm light. Similar to a chat fiction game or a digital greeting card.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--ink:#1B1726;--pink:#E0457B;--sun:#FFC93C;--food:#FF6B42;--sky:#CFE0FA}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--sky);color:var(--ink);font:16px/1.4 Inter,system-ui,sans-serif;overflow:hidden;transition:background 1.2s}
+body.hers{--sky:#93A8C6}body.warm{--sky:#FFDD8F}body.end{--sky:#FFC93C}
+#phone{position:relative;max-width:480px;height:100%;margin:0 auto;display:flex;flex-direction:column;transition:transform .3s,opacity .3s}
+#phone.flip{transform:perspective(900px) rotateY(80deg);opacity:0}
+b,h1,h2{font-family:'Bricolage Grotesque',system-ui,sans-serif}
+button{font-family:inherit;color:inherit;cursor:pointer;border:0}button:disabled{cursor:default}
+:focus-visible{outline:3px solid #2F5BEA;outline-offset:2px}
+.go{width:100%;min-height:58px;border-radius:18px;background:var(--ink);color:#fff;font:700 20px 'Bricolage Grotesque',system-ui,sans-serif}
+@keyframes in{from{opacity:0;transform:translateY(16px) scale(.9)}}
+@keyframes dot{50%{opacity:.25;transform:translateY(-3px)}}
+@keyframes rain{from{transform:translateY(-15vh)}to{transform:translateY(110vh)}}
+@keyframes nudge{50%{transform:scale(1.12)}}
+@keyframes beat{from{transform:scaleY(.3)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#rain{display:none}}
+</style>
 </head>
 <body>
-  <div class="footer"><a href="./">← Back to Reddo</a></div>
-  <main class="phone" aria-label="Reddo chat story">
-    <header class="top"><div class="avatar" aria-hidden="true">💬</div><div><h1 id="person">Maya</h1><p id="distance">1,200 miles away</p></div></header>
-    <section class="messages" id="messages" aria-live="polite" aria-label="Conversation"></section>
-    <div class="controls" id="controls"></div>
-  </main>
-  <script>
-    (()=>{
-      const messages=document.getElementById('messages'),controls=document.getElementById('controls'),person=document.getElementById('person'),distance=document.getElementById('distance');let step=0;
-      const add=(text,me=false,card=false)=>{const item=document.createElement('div');item.className='bubble'+(me?' me':'')+(card?' card':'');item.textContent=text;messages.append(item);messages.scrollTop=messages.scrollHeight};
-      const button=(label,fn,primary=false)=>{const b=document.createElement('button');b.type='button';b.textContent=label;if(primary)b.className='primary';b.addEventListener('click',fn);controls.append(b)};
-      const clear=()=>controls.replaceChildren();
-      function start(){step=0;messages.replaceChildren();person.textContent='Maya';distance.textContent='1,200 miles away';document.body.style.background='#cfe0fa';add('Today was awful 😞');add('Bombed my presentation AND it’s pouring.');clear();button('Oh no. Want to talk?',()=>reply('Oh no. Want to talk?'));button('Ugh, I wish I was there.',()=>reply('Ugh, I wish I was there.'))}
-      function reply(text){add(text,true);add(text.startsWith('Oh')?'Too tired right now.':'Same 🥲',false);add('Haven’t even eaten.');clear();button('＋ Send a reddo',pack,true)}
-      function pack(){clear();add('Let’s send a little dinner and a lot of love.',true);button('Wing Garden · wings',()=>sealed('Wing Garden'));button('Green Bowl Club · salad',()=>sealed('Green Bowl Club'));button('Burrito Moon · burritos',()=>sealed('Burrito Moon'))}
-      function sealed(place){add(`Sending a meal from ${place}, with a note and a song.`,true);add('A pink envelope is on its way 💌',false,true);clear();button('See it on Maya’s phone',receive,true)}
-      function receive(){person.textContent='Sam';distance.textContent='Maya’s phone';document.body.style.background='#a9b8d5';add('Sam sent you a reddo 💌',false,true);clear();button('Open the card',open,true)}
-      function open(){document.body.style.background='#ffdd8f';add('I’ve got you, Maya. Dinner is covered.');add('Wish I was there. Eat something good for me.');clear();button('Text Sam back',()=>{add('Omg. Calling you right now!',true);add('1,200 miles apart. Same dinner. 💛');clear();button('Play it again',start,true)})}
-      start();
-    })();
-  </script>
+<style>
+#rain{position:fixed;inset:0;overflow:hidden;opacity:0;transition:opacity 1.2s;pointer-events:none}
+.hers #rain{opacity:.55}.warm #rain{opacity:0!important}
+#rain i{position:absolute;top:0;width:3px;height:46px;border-radius:3px;background:#DCE8F8;animation:rain 1.1s linear infinite}
+header{position:relative;flex:none;display:flex;align-items:center;gap:12px;padding:14px 18px}
+#face{flex:none;width:48px;height:48px;border-radius:16px;overflow:hidden}
+header h1{margin:0;font-size:24px;line-height:1.1;letter-spacing:-.02em}
+header p{margin:0;font-size:14px}
+#side{margin-left:auto;flex:none;font-size:14px;font-weight:600;text-align:right}
+#log{position:relative;flex:1;min-height:0;overflow-y:auto;padding:8px 18px 18px;display:flex;flex-direction:column;gap:8px}
+#log::before{content:'';margin-top:auto}
+.m{max-width:80%;padding:11px 16px;border-radius:20px;background:#fff;align-self:flex-start;border-bottom-left-radius:5px;font-size:17px;overflow-wrap:anywhere;animation:in .3s backwards}
+.m.me{align-self:flex-end;background:var(--ink);color:#fff;border-radius:20px 20px 5px 20px}
+.typing{display:flex;gap:5px;padding:16px}.typing i{width:8px;height:8px;border-radius:50%;background:#7C7890;animation:dot .9s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+.env{position:relative;flex:none;width:230px;max-width:80%;aspect-ratio:310/210;padding:0;background:none;align-self:flex-start;margin-top:26px;animation:in .4s backwards}
+.env.me{align-self:flex-end}.env svg{position:absolute;left:0;top:0;width:100%;overflow:visible}
+.env .slip{transition:transform .5s cubic-bezier(.2,.9,.3,1.2) .4s}.env .flap{transform-origin:155px 0;transition:transform .45s ease-in}
+.env svg:nth-child(2){z-index:1}.env svg:nth-child(3){z-index:2}.env svg:nth-child(4){z-index:3;transition:z-index 0s .22s}.env.open svg:nth-child(4){z-index:0}
+.hers .env{margin-top:92px}
+.env.open .slip{transform:translateY(-78px)}.env.open .flap{transform:scaleY(-1)}
+.env:not(.me):not(.open):not(:disabled){animation:in .4s backwards,nudge 1.4s 1s 4}
+</style>
+<div id="rain" aria-hidden="true"></div>
+<div id="phone">
+<header><svg id="face" viewBox="0 0 48 48" aria-hidden="true"><rect id="fBg" width="48" height="48" fill="#F9AFC8"/><path id="fTop" d="M8 48V40a16 13 0 0 1 32 0V48z" fill="#E0457B"/><circle id="fSkin" cx="24" cy="20" r="10" fill="#C98B5E"/><path d="M20 23q4 4 8 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><div><h1 id="name">Maya</h1><p id="place">1,200 miles away</p></div><span id="side">Your phone</span></header>
+<div id="log" role="log" aria-live="polite"></div>
+
+<style>
+#dock{position:relative;flex:none;padding:0 18px 18px;display:flex;flex-direction:column;gap:10px}
+#say{display:flex;flex-direction:column;gap:8px}
+#say button{min-height:50px;padding:10px 18px;border-radius:18px;border:2px solid var(--ink);background:#fff;font-size:17px;font-weight:600;text-align:left;animation:in .3s backwards}
+#bar{display:flex;align-items:center;gap:12px}
+#plus{flex:none;display:flex;align-items:center;gap:10px;min-height:56px;padding:0 20px 0 8px;border-radius:28px;background:var(--pink);color:#fff;font:700 19px 'Bricolage Grotesque',system-ui,sans-serif;animation:nudge 1.2s 4}
+#plus svg{background:#fff;border-radius:50%}
+#pack{background:#fff;border-radius:28px;margin:0 -6px;padding:18px;display:flex;flex-direction:column;gap:14px;animation:in .3s backwards;max-height:68vh;overflow-y:auto}
+#pack h2{margin:0;font-size:25px;line-height:1.05;letter-spacing:-.02em}
+#foods{display:grid;gap:8px}
+#foods button{display:flex;justify-content:space-between;align-items:center;min-height:58px;padding:0 18px;border-radius:16px;font-size:14px}
+#foods b{font-size:20px}
+#bag{align-self:center;position:relative;width:200px;height:118px}
+#bag svg{position:absolute;left:0;bottom:0;width:200px}
+#bag span{position:absolute;bottom:20px;width:46px;height:78px;border-radius:9px;transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+#bag span.out{transform:translateY(-60px) scale(0)}
+#extras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#extras button{min-height:52px;border:2px solid var(--ink);border-radius:14px;background:#fff;font-size:16px;font-weight:600}
+#extras [aria-pressed=true]{background:var(--ink);color:#fff}
+#note{width:100%;min-height:52px;padding:12px 15px;border:2px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);font:500 16px Inter,system-ui,sans-serif}
+</style>
+<div id="dock">
+<div id="say"></div>
+<div id="bar" hidden><button id="plus"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 11V29M11 20H29" stroke="#E0457B" stroke-width="4" stroke-linecap="round"/></svg>Send a reddo</button></div>
+<div id="pack" hidden>
+<div id="p1"><h2 style="margin-bottom:12px">What's she eating tonight?</h2><div id="foods"></div></div>
+<div id="p2" hidden style="display:flex;flex-direction:column;gap:12px"><h2>What else goes in?</h2>
+<div id="bag" aria-hidden="true"><svg viewBox="0 0 200 130"><rect width="200" height="130" y="10" rx="14" fill="#A82A58"/></svg><span id="b0" style="left:14px;background:var(--food)"></span><span id="b1" class="out" style="left:56px;background:#FFF3C4;border:2px solid #1B1726"></span><span id="b2" class="out" style="left:98px;background:#1B1726"></span><span id="b3" class="out" style="left:140px;background:#A9D8FF;border:4px solid #fff;outline:1px solid #ccc"></span><svg viewBox="0 0 200 130" style="z-index:2"><path d="M0 46L100 104L200 46V116a14 14 0 0 1-14 14H14a14 14 0 0 1-14-14z" fill="#E0457B"/></svg></div>
+<div id="extras"><button data-x="1">Note</button><button data-x="2">Song</button><button data-x="3">Photo</button></div>
+<label for="note" style="position:absolute;width:1px;height:1px;overflow:hidden">Your note</label><input id="note" maxlength="90" value="You don't have to cook tonight. I've got you." hidden autocomplete="off">
+<button class="go" id="send">Seal it and send</button></div>
+</div>
+<button class="go" id="next" hidden></button>
+</div>
+
+<style>
+.gift{flex:none;align-self:stretch;background:#fff;border-radius:26px;padding:20px;display:flex;flex-direction:column;gap:14px;animation:in .5s backwards}
+.gift h2{margin:0;font-size:38px;line-height:.95;letter-spacing:-.03em}
+.gift .two{display:flex;align-items:center;gap:14px}
+.gift .pic{flex:none;width:44%;padding:8px 8px 22px;background:#fff;border-radius:4px;rotate:-4deg;box-shadow:0 0 0 1px #E3DFEA,0 6px 0 rgba(27,23,38,.1)}.gift .pic svg{display:block;width:100%}
+.gift .words{margin:0;font:700 20px/1.2 'Bricolage Grotesque',system-ui,sans-serif;overflow-wrap:anywhere}
+.gift .song{display:flex;align-items:center;gap:12px;min-height:56px;padding:0 16px;border-radius:16px;background:var(--ink);color:#fff;font-size:16px;font-weight:600;text-align:left}
+.gift .song i{width:5px;border-radius:3px;background:var(--sun)}.gift .song.on i{animation:beat .4s infinite alternate}
+.gift .meal{padding:16px 18px;border-radius:18px;background:var(--food);font-weight:600}.gift .meal b{display:block;font-size:28px;line-height:1;letter-spacing:-.02em;margin:3px 0 8px}
+#end{position:absolute;inset:0;background:var(--sun);padding:24px 20px;display:flex;flex-direction:column;justify-content:center;gap:22px;animation:in .5s backwards}
+#end h1{margin:0;font-size:clamp(44px,14vw,60px);line-height:.94;letter-spacing:-.03em}
+</style>
+<div id="end" hidden>
+<svg viewBox="0 0 400 230" role="img" aria-label="Two friends eating dinner on a call, each in their own window"><rect width="194" height="230" rx="24" fill="#2B2553"/><rect x="206" width="194" height="230" rx="24" fill="#93A8C6"/><circle cx="152" cy="42" r="16" fill="#FFF3C4"/><path d="M228 20v24M262 34v24M300 14v24M340 32v24M374 18v24" stroke="#DCE8F8" stroke-width="4" stroke-linecap="round"/><path d="M50 190v-20a47 40 0 0 1 94 0v20z" fill="#2F5BEA"/><circle cx="97" cy="98" r="34" fill="#7A4A2E"/><path d="M84 106q13 13 26 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M256 190v-20a47 40 0 0 1 94 0v20z" fill="#E0457B"/><circle cx="303" cy="98" r="34" fill="#C98B5E"/><path d="M290 106q13 13 26 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M0 184h194v22a24 24 0 0 1-24 24H24a24 24 0 0 1-24-24zM206 184h194v22a24 24 0 0 1-24 24H230a24 24 0 0 1-24-24z" fill="#F3D9A2"/><path d="M64 168h66q-4 28-33 28t-33-28zM270 168h66q-4 28-33 28t-33-28z" fill="#FF6B42"/></svg>
+<h1 tabindex="-1" style="outline:none">1,200 miles apart. Same dinner.</h1>
+<button class="go" id="again">Play it again</button>
+</div>
+</div>
+<script>
+{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion: reduce)').matches,E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const FOODS=[['Wing Garden','Wings','#FF6B42'],['Noodle Porch','Hot noodles','#FFC93C'],['Green Bowl Club','Salad and soup','#8ED6A4']];
+let food=0,ext=new Set(),msgs=[],hers=false,run=0,audio,songT;
+const wait=ms=>new Promise(r=>setTimeout(r,calm?Math.min(ms,500):ms));
+const down=()=>{$('log').scrollTop=$('log').scrollHeight};
+const ENV='<svg viewBox="0 0 310 210" aria-hidden="true"><rect width="310" height="210" rx="18" fill="#A82A58"/></svg><svg class="slip" viewBox="0 0 310 210" aria-hidden="true"><rect x="20" y="16" width="270" height="170" rx="12" fill="#fff"/><path d="M155 74c-24-15-19-33-8-33q7 0 8 9q1-9 8-9c11 0 16 18-8 33z" fill="#E0457B"/></svg><svg viewBox="0 0 310 210" aria-hidden="true"><path d="M0 18L155 128L310 18V192a18 18 0 0 1-18 18H18a18 18 0 0 1-18-18z" fill="#E0457B"/></svg><svg class="flap" viewBox="0 0 310 210" aria-hidden="true"><g class="flap"><path d="M0 18a18 18 0 0 1 18-18H292a18 18 0 0 1 18 18L168 130q-13 10-26 0z" fill="#F26A9A"/><circle cx="155" cy="112" r="21" fill="#FFC93C"/></g></svg>'.replace('<svg class="flap"','<svg');
+const mine=f=>(f==='sam')!==hers;
+function bubble(m){
+  let e;
+  if(m.env){e=E('button','env'+(mine('sam')?' me':''));e.innerHTML=ENV;e.setAttribute('aria-label',hers?'Open the reddo from Sam':'Your reddo to Maya');e.disabled=!hers;e.onclick=()=>open(e)}
+  else e=E('div','m'+(mine(m.from)?' me':''),m.text);
+  $('log').append(e);down();return e;
+}
+const add=m=>{msgs.push(m);return bubble(m)};
+async function texts(from,lines,id){
+  for(const t of lines){
+    let dots;if(!mine(from)){dots=E('div','m typing');dots.innerHTML='<i></i><i></i><i></i>';$('log').append(dots);down()}
+    await wait(900+t.length*22);dots?.remove();if(id!==run)return false;
+    add({from,text:t});await wait(350);
+  }
+  return id===run;
+}
+const ask=opts=>new Promise(r=>{$('say').replaceChildren(...opts.map(o=>{const b=E('button','',o);b.onclick=()=>{$('say').replaceChildren();r(o)};return b}));down()});
+const next=(label,fn)=>{$('next').textContent=label;$('next').hidden=false;$('next').onclick=()=>{$('next').hidden=true;fn()};down()};
+
+async function start(){
+  const id=++run;stop();msgs=[];hers=false;ext=new Set();document.body.className='';
+  $('log').replaceChildren();$('say').replaceChildren();for(const i of['bar','pack','next','end'])$(i).hidden=true;head();
+  if(!await texts('maya',['today was awful 😞','bombed my presentation AND it’s pouring'],id))return;
+  const a=await ask(['oh no. want to talk?','ugh I wish I was there']);if(id!==run)return;add({from:'sam',text:a});
+  if(!await texts('maya',[a.startsWith('oh')?'too tired rn':'same 🥲','haven’t even eaten'],id))return;
+  $('bar').hidden=false;down();
+}
+function head(){
+  $('name').textContent=hers?'Sam':'Maya';$('side').textContent=hers?"Maya's phone":'Your phone';
+  $('fBg').setAttribute('fill',hers?'#A9C0FF':'#F9AFC8');$('fTop').setAttribute('fill',hers?'#2F5BEA':'#E0457B');$('fSkin').setAttribute('fill',hers?'#7A4A2E':'#C98B5E');
+}
+$('plus').onclick=()=>{$('bar').hidden=true;$('pack').hidden=false;$('p1').hidden=false;$('p2').hidden=true;$('p1').querySelector('button').focus({preventScroll:true});down()};
+$('foods').innerHTML=FOODS.map(([n,k,c],i)=>`<button data-i="${i}" style="background:${c}"><b>${n}</b>${k}</button>`).join('');
+$('foods').onclick=e=>{const b=e.target.closest('button');if(!b)return;food=+b.dataset.i;document.documentElement.style.setProperty('--food',FOODS[food][2]);$('p1').hidden=true;$('p2').hidden=false;extras();$('extras').children[0].focus({preventScroll:true});down()};
+function extras(){for(const b of $('extras').children){const x=+b.dataset.x,on=ext.has(x);b.setAttribute('aria-pressed',on);$('b'+x).classList.toggle('out',!on)}$('note').hidden=!ext.has(1)}
+$('extras').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=+b.dataset.x;ext.has(x)?ext.delete(x):ext.add(x);extras();if(x===2&&ext.has(2))tune(6);down()};
+$('send').onclick=async()=>{const id=run;stop();$('pack').hidden=true;add({env:1});await wait(900);if(id===run)next('See it on her phone',flip)};
+async function flip(){
+  const id=run;$('phone').classList.add('flip');await wait(320);if(id!==run)return;
+  hers=true;document.body.className='hers';head();$('log').replaceChildren();msgs.forEach(bubble);down();$('phone').classList.remove('flip');
+}
+const PIC='<svg viewBox="0 0 110 100" role="img" aria-label="A photo of the two of you"><rect width="110" height="100" fill="#A9D8FF"/><circle cx="88" cy="20" r="12" fill="#FFC93C"/><rect y="74" width="110" height="26" fill="#F3D9A2"/><path d="M18 100V78a17 17 0 0 1 34 0V100z" fill="#2F5BEA"/><circle cx="35" cy="50" r="14" fill="#7A4A2E"/><path d="M54 100V82a17 17 0 0 1 34 0V100z" fill="#E0457B"/><circle cx="71" cy="55" r="14" fill="#C98B5E"/><path d="M30 55q5 5 10 0M66 60q5 5 10 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>';
+async function open(e){
+  const id=run;e.disabled=true;e.classList.add('open');await wait(1200);if(id!==run)return;
+  document.body.classList.add('warm');
+  const g=E('div','gift'),two=E('div','two');g.append(E('h2','',"I've got you, Maya"));
+  if(ext.has(3)){const p=E('div','pic');p.innerHTML=PIC;two.append(p)}
+  const n=$('note').value.trim();if(ext.has(1)&&n)two.append(E('p','words',n));if(two.children.length)g.append(two);
+  if(ext.has(2)){const b=E('button','song');b.innerHTML='<span aria-hidden="true" style="display:flex;align-items:center;gap:4px;height:24px"><i style="height:12px"></i><i style="height:24px;animation-delay:.1s"></i><i style="height:16px;animation-delay:.2s"></i></span><span style="flex:1">Rainy day song</span><span class="w">Play</span>';b.onclick=()=>{if(b.classList.contains('on'))return stop();tune();b.classList.add('on');b.querySelector('.w').textContent='Stop'};g.append(b)}
+  const m=E('div','meal','Dinner is paid for');m.append(E('b','','1 meal at '+FOODS[food][0]),E('span','','You pay $0'));g.append(m);
+  e.replaceWith(g);g.scrollIntoView({block:'start'});
+  await wait(ext.size?3200:1800);if(id!==run)return;
+  next('Text Sam back',async()=>{if(await texts('maya',['omg.','calling you rn'],id)){await wait(1300);if(id!==run)return;stop();document.body.classList.add('end');$('end').hidden=false;$('end').querySelector('h1').focus({preventScroll:true})}});
+}
+function stop(){clearTimeout(songT);audio?.close().catch(()=>{});audio=null;const b=document.querySelector('.song.on');if(b){b.classList.remove('on');b.querySelector('.w').textContent='Play'}}
+function tune(max=99){
+  stop();const N=[57,60,64,69,67,64,60,62,64,60,57,60,65,69,67,64,62,60].slice(0,max),st=.4;
+  try{audio=new(window.AudioContext||window.webkitAudioContext)();N.forEach((n,i)=>{const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+.05+i*st;o.type='triangle';o.frequency.value=440*2**((n-69)/12);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.15,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+st*1.8);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+st*1.9)})}catch(e){}
+  songT=setTimeout(stop,(N.length*st+.6)*1000);
+}
+$('again').onclick=start;
+$('rain').innerHTML=Array.from({length:22},(_,i)=>`<i style="left:${(i*37+5)%100}%;animation-delay:-${(i*.29)%1.1}s"></i>`).join('');
+window.claude?.hot?.snapshot(()=>({note:$('note').value}));
+const boot=d=>{if(d?.note!=null)$('note').value=d.note;start()};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+}
+</script>
 </body>
 </html>

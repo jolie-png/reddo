@@ -1,73 +1,469 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#cfe0fa">
-  <meta name="description" content="Send a little dinner and a lot of love to someone far away.">
-  <title>Reddo — dinner, from wherever you are</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root{color-scheme:light;--ink:#1b1726;--soft:#565166;--pink:#e0457b;--sun:#ffc93c;--blue:#2f5bea;--sky:#cfe0fa;--food:#ff6b42;--paper:#fff;--line:rgba(27,23,38,.16)}
-    *{box-sizing:border-box} [hidden]{display:none!important} body{margin:0;min-height:100vh;background:var(--sky);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;transition:background .3s} button,input,select,textarea{font:inherit} button{cursor:pointer;color:inherit} button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px} .wrap{width:min(100% - 32px,760px);margin:auto} header{display:flex;justify-content:space-between;align-items:center;padding:20px 0} .brand{font:800 34px/1 'Bricolage Grotesque',sans-serif;letter-spacing:-.06em;text-decoration:none;color:var(--ink)} .tag{font-size:13px;font-weight:600;color:var(--soft)} main{padding:10px 0 42px}.hero{max-width:620px;margin:10px auto 24px;text-align:center}.eyebrow{display:inline-block;padding:7px 12px;border-radius:999px;background:#fff;font-size:13px;font-weight:700}.hero h1{margin:16px 0 10px;font:800 clamp(42px,10vw,76px)/.93 'Bricolage Grotesque',sans-serif;letter-spacing:-.055em}.hero p{margin:0;color:var(--soft);font-size:18px}.panel{padding:clamp(20px,5vw,36px);border:1px solid rgba(255,255,255,.75);border-radius:28px;background:rgba(255,255,255,.68);box-shadow:0 16px 50px rgba(27,23,38,.08)} .step{display:flex;flex-direction:column;gap:20px}.step h2{margin:0;font:800 34px/1 'Bricolage Grotesque',sans-serif;letter-spacing:-.035em}.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label,.legend{font-size:14px;font-weight:700}.field input,.field select,.field textarea{width:100%;min-height:52px;padding:12px 14px;border:2px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink)}.field textarea{min-height:92px;resize:vertical}.seg{display:flex;gap:6px;padding:5px;border-radius:16px;background:#fff}.seg button{flex:1;min-height:44px;border:0;border-radius:12px;background:transparent;font-weight:700}.seg button[aria-pressed=true]{background:var(--ink);color:#fff}.primary{width:100%;min-height:60px;padding:12px 18px;border:0;border-radius:17px;background:var(--ink);color:#fff;font:700 20px 'Bricolage Grotesque',sans-serif}.primary:hover{background:#332d45}.quiet{align-self:center;border:0;background:transparent;text-decoration:underline;font-weight:600}.hint{margin:0;color:var(--soft);font-size:14px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.card{position:relative;overflow:hidden;padding:28px;border-radius:24px;background:var(--food)}.card h2{font-size:clamp(38px,9vw,56px);line-height:.95}.card p{font:700 21px/1.25 'Bricolage Grotesque',sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}.card .rule{padding-top:18px;border-top:2px dashed var(--ink)}.envelope{position:relative;display:grid;place-items:center;min-height:250px;padding:24px;border:0;background:transparent}.env{position:relative;width:min(100%,330px);height:215px;border-radius:18px;background:#a82a58;box-shadow:0 18px 34px #1b172633;transition:transform .35s}.env:before{content:'';position:absolute;inset:18px 20px 24px;border-radius:10px;background:white;transition:transform .5s .2s}.env:after{content:'';position:absolute;inset:0;background:linear-gradient(145deg,transparent 49.5%,#e0457b 50%) left/50% 100% no-repeat,linear-gradient(215deg,transparent 49.5%,#e0457b 50%) right/50% 100% no-repeat;clip-path:polygon(0 15%,50% 60%,100% 15%,100% 100%,0 100%)}.env i{position:absolute;z-index:2;top:0;left:0;width:100%;height:55%;transform-origin:top;background:#f26a9a;clip-path:polygon(0 0,100% 0,50% 100%);transition:transform .45s}.envelope.open .env{transform:translateY(15px)}.envelope.open .env:before{transform:translateY(-100px)}.envelope.open .env i{transform:rotateX(180deg)}.ticket{padding:22px;border-radius:22px;background:#fff}.ticket strong{display:block;font:800 50px/1 'Bricolage Grotesque',sans-serif;letter-spacing:-.04em}.notice{padding:12px 14px;border-radius:12px;background:#fff7d8;color:#4b3b0b;font-size:13px}.footer{padding:18px 0 28px;text-align:center;color:var(--soft);font-size:13px}.footer a{color:inherit}.photo-preview{width:72px;height:72px;object-fit:cover;border-radius:14px}.screen-title{margin:0;text-align:center;font:800 clamp(38px,9vw,62px)/.95 'Bricolage Grotesque',sans-serif;letter-spacing:-.04em}.back{align-self:flex-start;border:0;background:none;text-decoration:underline;font-weight:600;padding:0}
-    @media(max-width:540px){.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.tag{font-size:11px}.panel{border-radius:22px}.hero{margin-top:0}.hero p{font-size:16px}}
-    @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reddo full version</title>
+<meta name="claude:search" content="Reddo is an interactive card that sends a far-away friend dinner for a birthday, a rough day, good news, a thank you or no reason at all. A quick send takes three taps: friend, made-up restaurant, send. Or add a photo, a song and your own note. Save friends' birthdays to see a reminder when one is coming up. Then watch the envelope fly across a map, open it on your friend's phone and use the meal voucher inside, which clears the price to zero. A switch compares two versions: ordering ahead for pickup, or tapping a virtual card at the register. A chat view shows the same gift packed and opened inside a text conversation. It also works in reverse: fill out an order and ask a friend to get it. Bright flat colors, a pink envelope and confetti. Similar to a digital greeting card, party invitation or meal gift voucher.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--ink:#1B1726;--soft:#46415A;--pink:#E0457B;--sun:#FFC93C;--blue:#2F5BEA;--ticket:#FF6B42}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:#CFE0FA;color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;overflow-x:clip;transition:background .4s}
+body[data-view=got]{background:var(--sun)}
+body[data-view=open]{background:#FFE3A1}
+body[data-view=askYes],body[data-view=voucher]{background:var(--ticket)}
+main{position:relative;max-width:460px;min-height:100%;margin:0 auto;padding:16px 20px 24px;display:flex;flex-direction:column}
+section{flex:1;display:flex;flex-direction:column;gap:16px;position:relative}
+h1{margin:0;font:800 clamp(38px,12vw,50px)/.98 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+p{margin:0}
+#top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;font-size:14px;font-weight:600}
+#top b{font:800 30px/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.05em}
+button,.up{font-family:inherit;color:inherit;cursor:pointer}
+button:disabled{cursor:default}
+:focus-visible,input:focus-visible+.up{outline:3px solid var(--blue);outline-offset:2px}
+.go{flex:none;min-height:60px;margin-top:auto;border:0;border-radius:18px;background:var(--ink);color:#fff;font:700 20px 'Bricolage Grotesque',system-ui,sans-serif}
+.go:disabled{background:#6B667C}
+.back{align-self:flex-start;min-height:44px;padding:0;border:0;background:none;font-weight:600;font-size:16px;text-decoration:underline;margin-bottom:-10px}
+.f{display:flex;flex-direction:column;gap:7px;margin:0;padding:0;border:0}
+.f label,.f legend{font-size:14px;font-weight:600;padding:0}
+.f legend{margin-bottom:7px}
+@keyframes pop{from{opacity:0;transform:scale(.6) translateY(30px)}}
+@keyframes drop{from{transform:translateY(-460px) rotate(-260deg)}}
+@keyframes beat{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-2deg)}75%{transform:rotate(2deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
-<body>
-  <div class="wrap">
-    <header><a class="brand" href="./" aria-label="Reddo home">reddo</a><span class="tag">A little love, sent far</span></header>
-    <main>
-      <div class="hero"><span class="eyebrow">A small surprise for your person</span><h1>Dinner, from wherever you are.</h1><p>Send a meal, a note, and a reminder that you’re thinking of them.</p></div>
-      <div class="panel">
-        <section class="step" id="choose">
-          <h2>Start with the good stuff</h2>
-          <div class="seg" role="group" aria-label="Choose a flow"><button type="button" data-mode="send" aria-pressed="true">Send dinner</button><button type="button" data-mode="ask" aria-pressed="false">Ask for dinner</button></div>
-          <div class="fields">
-            <div class="field"><label for="friend">Who’s it for?</label><input id="friend" maxlength="24" value="Maya" autocomplete="name"></div>
-            <div class="field"><label for="from">Your name</label><input id="from" maxlength="24" value="Sam" autocomplete="given-name"></div>
-            <div class="field"><label for="reason">What’s the occasion?</label><select id="reason"><option>Just because</option><option>Birthday</option><option>Rough day</option><option>Good news</option><option>Miss you</option><option>Thank you</option></select></div>
-            <div class="field"><label for="restaurant">Pick a made-up restaurant</label><select id="restaurant"><option value="Wing Garden|Wings|#ff6b42">Wing Garden · Wings</option><option value="Green Bowl Club|Salads|#8ed6a4">Green Bowl Club · Salads</option><option value="Pita Parade|Mediterranean bowls|#f9afc8">Pita Parade · Bowls</option><option value="Burrito Moon|Burritos|#a9b8ff">Burrito Moon · Burritos</option><option value="Bean Street|Coffee and cake|#ffc93c">Bean Street · Coffee & cake</option></select></div>
-            <div class="field full"><label for="limit">Meal limit</label><select id="limit"><option value="25">Up to $25</option><option value="50" selected>Up to $50</option><option value="75">Up to $75</option></select></div>
-          </div>
-          <p class="hint" id="modeHint">A friendly demo: no orders or payments are processed.</p>
-          <button class="primary" id="begin" type="button">Pack the card</button>
-          <a class="quiet" href="chat.html">See the story inside a chat →</a>
-        </section>
-        <section class="step" id="pack" hidden>
-          <button class="back" type="button" data-back>← Back</button><h2>Make it yours</h2>
-          <div class="fields"><div class="field full"><label for="note">Add a note</label><textarea id="note" maxlength="140">Wish I was there. Eat something good for me.</textarea></div><div class="field"><label for="song">Pick a song vibe</label><select id="song"><option>Little piano moment</option><option>Birthday dance break</option><option>Something slow</option></select></div><div class="field"><label for="photo">Add a photo (optional)</label><input id="photo" type="file" accept="image/*"></div></div>
-          <p class="hint">Your photo stays in this browser. The meal and payment are a visual demo only.</p><button class="primary" id="seal" type="button">Seal it and send</button>
-        </section>
-        <section class="step" id="flight" hidden>
-          <button class="back" type="button" data-back>← Back</button><h2 class="screen-title" id="flightTitle">On its way</h2><p class="hint" style="text-align:center">A little pink envelope is crossing the distance.</p><div class="envelope" id="envelope"><div class="env"><i></i></div></div><button class="primary" id="receive" type="button">See it on their phone</button>
-        </section>
-        <section class="step" id="gift" hidden>
-          <button class="back" type="button" data-back>← Back</button><h2 class="screen-title" id="greeting"></h2><button class="envelope" id="openCard" type="button" aria-label="Open the dinner card"><span class="env"><i></i></span></button><div class="card" id="giftCard" hidden><h2 id="cardHeading"></h2><div class="row" id="photoRow" hidden><img class="photo-preview" id="photoImage" alt="Your selected photo"><p>Thinking of you 💛</p></div><p id="cardNote"></p><p class="rule" id="cardSong"></p></div><button class="primary" id="useMeal" type="button" hidden>Open meal voucher</button>
-        </section>
-        <section class="step" id="voucher" hidden>
-          <button class="back" type="button" data-back>← Back</button><p class="hint" id="voucherFrom"></p><h2 class="screen-title" id="voucherTitle"></h2><div class="ticket"><p>Meal credit · visual demo</p><strong id="voucherLimit"></strong><p id="voucherPlace"></p><div class="notice">This is a prototype. It does not place an order, charge a card, or create a redeemable voucher.</div></div><button class="primary" id="restart" type="button">Send another</button>
-        </section>
-      </div>
-    </main>
-    <footer class="footer">A prototype of a thoughtful way to send dinner. <a href="https://github.com/jolie-png/reddo">View the source on GitHub</a>.</footer>
-  </div>
-  <script>
-    (()=>{
-      const $=id=>document.getElementById(id);let mode='send',stage='choose',photoUrl='';
-      const stages=['choose','pack','flight','gift','voucher'];
-      const show=name=>{stage=name;for(const id of stages)$(id).hidden=id!==name;document.body.style.background=name==='gift'?'#ffc93c':name==='voucher'?'#ff6b42':'#cfe0fa';const heading=$(name).querySelector('h2');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}window.scrollTo(0,0)};
-      const parsedPlace=()=>{const [name,kind,color]=$('restaurant').value.split('|');return{name,kind,color}};
-      document.querySelectorAll('[data-mode]').forEach(button=>button.addEventListener('click',()=>{mode=button.dataset.mode;document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));$('begin').textContent=mode==='send'?'Pack the card':'Make an ask card';$('modeHint').textContent=mode==='send'?'A friendly demo: no orders or payments are processed.':'Make a playful request for a friend to treat you. No payment is processed.'}));
-      document.querySelectorAll('[data-back]').forEach(button=>button.addEventListener('click',()=>show(stages[Math.max(0,stages.indexOf(stage)-1)])));
-      $('begin').addEventListener('click',()=>show('pack'));
-      $('seal').addEventListener('click',()=>{const who=$('friend').value.trim()||'Your friend';$('flightTitle').textContent=`On its way to ${who}`;show('flight')});
-      $('receive').addEventListener('click',()=>{const who=$('friend').value.trim()||'Your friend';$('greeting').textContent=`${who}, ${$('from').value.trim()||'your friend'} sent you dinner`;const [rest,kind,color]=[$('restaurant').value.split('|')[0],$('restaurant').value.split('|')[1],$('restaurant').value.split('|')[2]];document.documentElement.style.setProperty('--food',color);$('cardHeading').textContent=mode==='send'?`Dinner from ${$('from').value.trim()||'your friend'}`:`${$('from').value.trim()||'Your friend'} got your ask`;$('cardNote').textContent=$('note').value.trim();$('cardSong').textContent=`♪ ${$('song').value}`;$('voucherTitle').textContent=`A meal at ${rest}`;$('voucherPlace').textContent=`${kind} · ${mode==='send'?'For '+who:'Requested by '+who}`;$('voucherFrom').textContent=`From ${$('from').value.trim()||'your friend'}`;$('voucherLimit').textContent=`$${$('limit').value}`;const file=$('photo').files[0];if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=file?URL.createObjectURL(file):'';$('photoRow').hidden=!photoUrl;if(photoUrl)$('photoImage').src=photoUrl;show('gift')});
-      $('openCard').addEventListener('click',()=>{$('openCard').classList.add('open');$('giftCard').hidden=false;$('useMeal').hidden=false});
-      $('useMeal').addEventListener('click',()=>show('voucher'));$('restart').addEventListener('click',()=>{if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl='';$('photo').value='';$('openCard').classList.remove('open');$('giftCard').hidden=true;$('useMeal').hidden=true;show('choose')});
-    })();
-  </script>
+<body data-view="home">
+<style>
+#ver{background:var(--ink);color:#fff;padding:8px 20px}
+#ver div{max-width:420px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#ver button{min-height:44px;border:0;border-radius:12px;background:none;color:#fff;font-size:15px;font-weight:600}
+#ver [aria-pressed=true]{background:#fff;color:var(--ink)}
+body{display:flex;flex-direction:column}main{flex:1 0 auto;width:100%;min-height:0}
+</style>
+<div id="ver"><div role="group" aria-label="Version"><button type="button" data-v="order">1. Order ahead</button><button type="button" data-v="card">2. Virtual card</button></div></div>
+<main>
+<div id="top"><b>reddo</b><span id="whose">Your phone</span></div>
+
+<section id="home">
+<style>
+#places{display:grid;gap:10px;margin-top:4px}
+#places button{display:flex;align-items:center;justify-content:space-between;min-height:68px;padding:0 20px;border:0;border-radius:18px;text-align:left;font-size:14px;transition:transform .15s}
+#places button:hover{transform:scale(1.02)}
+#mode{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border-radius:16px;background:#fff}
+#mode button{min-height:44px;border:0;border-radius:12px;background:none;font-size:16px;font-weight:600}
+#mode [aria-pressed=true]{background:var(--ink);color:#fff}
+#home .slide{display:flex;gap:8px;overflow-x:auto;margin:0 -20px;padding:3px 20px;scrollbar-width:none;scroll-padding:0 20px}
+#home .slide::-webkit-scrollbar{display:none}
+#soon{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 12px 10px 18px;border:0;border-radius:18px;background:var(--pink);color:#fff;text-align:left;font:700 19px/1.15 'Bricolage Grotesque',system-ui,sans-serif}
+#soon span{flex:1;overflow-wrap:anywhere}#soon b{flex:none;padding:12px 14px;border-radius:12px;background:#fff;color:var(--ink);font:600 15px Inter,system-ui,sans-serif}
+#bdLink{align-self:flex-start;min-height:44px;padding:0;border:0;background:none;font-size:15px;font-weight:600;text-decoration:underline;text-align:left;margin-bottom:-8px}
+#bdBox{display:flex;flex-wrap:wrap;gap:8px}#bdBox label{position:absolute;width:1px;height:1px;overflow:hidden}
+#bdBox select{flex:1;min-height:52px;padding:0 12px;border:2px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);font:500 16px Inter,system-ui,sans-serif}
+#bdBox button{min-height:52px;padding:0 18px;border:0;border-radius:14px;background:var(--ink);color:#fff;font-size:16px;font-weight:600}
+#newBox{display:flex;gap:8px;margin-top:4px}#newBox button{flex:none;padding:0 20px;border:0;border-radius:14px;background:var(--ink);color:#fff;font-size:16px;font-weight:600}
+.slide button{flex:none;min-height:48px;padding:0 16px;border:2px solid var(--ink);border-radius:14px;background:#fff;font-size:15px;font-weight:600}
+.slide [aria-pressed=true]{background:var(--ink);color:#fff}
+#places b{display:block;font:700 23px/1.2 'Bricolage Grotesque',system-ui,sans-serif}
+#places i{flex:none;padding-left:18px;border-left:2px dashed var(--ink);font:700 16px/48px 'Bricolage Grotesque',system-ui,sans-serif}
+</style>
+<div id="mode" role="group" aria-label="Send or ask"><button type="button" data-m="send">Send</button><button type="button" data-m="ask">Ask</button><button type="button" data-m="chat">In a chat</button></div>
+<button type="button" id="soon" hidden><span id="soonText"></span><b>Send dinner</b></button>
+<h1 id="line">It's Maya's birthday. You're 1,200 miles away.</h1>
+<p id="far" style="font-size:17px;color:var(--soft)">1,200 miles away? Take them out anyway.</p>
+<fieldset class="f" id="whoBox"><legend>Who's it for?</legend><div id="pals" class="slide"></div><form id="newBox" hidden><label for="newPal" style="position:absolute;width:1px;height:1px;overflow:hidden">New friend's name</label><input type="text" id="newPal" maxlength="16" placeholder="Their name" autocomplete="off"><button>Add</button></form><button type="button" id="bdLink" aria-expanded="false"></button><form id="bdBox" hidden><label for="bdM">Month</label><select id="bdM"></select><label for="bdD">Day</label><select id="bdD"></select><button>Save</button></form></fieldset>
+<p id="askHelp" style="font-size:17px;color:var(--soft)" hidden>Fill out what you want, send it to someone, and they can get it for you.</p>
+<fieldset class="f" id="whyBox"><legend>What's it for?</legend><div id="why" class="slide"></div></fieldset>
+<h2 id="where" style="margin:4px 0 -8px;font-size:14px;font-weight:600">Take them out anyway. Where to?</h2>
+<div id="places"></div>
+</section>
+
+<section id="quick" hidden>
+<style>
+#qCard{margin:auto 0;padding:26px 24px;border-radius:26px;background:var(--ticket);display:flex;flex-direction:column;gap:18px}
+#qCard h1{font-size:clamp(44px,14vw,62px);line-height:.92;letter-spacing:-.03em}
+#qNote{padding-top:18px;border-top:2px dashed var(--ink);font:700 22px/1.2 'Bricolage Grotesque',system-ui,sans-serif;overflow-wrap:anywhere}
+.no{align-self:center;min-height:44px;border:0;background:none;font-size:16px;font-weight:600;text-decoration:underline}
+</style>
+<button class="back" id="qBack">Back</button>
+<div id="qCard"><h1 id="qTitle"></h1><p id="qNote"></p><p id="qFrom" style="font-weight:600"></p></div>
+<p id="qExtra" style="font-weight:600" hidden>Birthday cards come with a picture, a song and confetti.</p>
+<p id="qHelp" style="color:var(--soft)"></p>
+<button class="go" id="qSend" style="margin-top:0">Send it</button>
+<button class="no" id="special">Add a photo, song or your own note</button>
+</section>
+
+<section id="pack" hidden>
+<style>
+.f input[type=text],textarea{width:100%;min-height:52px;padding:13px 16px;border:2px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);font:500 16px/1.4 Inter,system-ui,sans-serif}
+textarea{resize:vertical}
+#photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#photos button,.up{display:block;aspect-ratio:1;padding:5px;border:3px solid #fff;border-radius:14px;background:#fff;overflow:hidden}
+#photos [aria-pressed=true]{border-color:var(--ink)}
+#photos svg,#photos img{display:block;width:100%;height:100%;object-fit:cover;border-radius:7px}
+.up{display:grid;place-items:center;border:2px dashed var(--ink);background:none;text-align:center;font-size:14px;font-weight:600;line-height:1.2}
+#file{position:absolute;opacity:0;width:1px;height:1px}
+#limits{display:grid;grid-template-columns:1.2fr repeat(3,minmax(0,1fr));gap:8px}
+#limits button{min-height:52px;border:2px solid var(--ink);border-radius:14px;background:#fff;font-size:16px;font-weight:600}
+#limits [aria-pressed=true]{background:var(--ink);color:#fff}
+#amt{position:relative}#amt span{position:absolute;left:15px;line-height:52px;font-weight:600}#amt input{padding-left:29px;font-weight:600}
+#songs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#songs button{min-height:52px;border:2px solid var(--ink);border-radius:14px;background:#fff;font-size:16px;font-weight:600}
+#songs [aria-pressed=true]{background:var(--ink);color:#fff}
+</style>
+<button class="back" id="toHome">Back</button>
+<h1>Pack the card</h1>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px"><div class="f"><label for="name">Who's it for?</label><input type="text" id="name" maxlength="16" value="Maya" autocomplete="off"></div><div class="f"><label for="from">Your name</label><input type="text" id="from" maxlength="16" value="Sam" autocomplete="off"></div></div>
+<div class="f"><label for="note">Your note</label><textarea id="note" rows="2" maxlength="120">Wish I was there. Eat something good for me.</textarea></div>
+<fieldset class="f"><legend>A photo of you two</legend><div id="photos"></div><input type="file" id="file" accept="image/*" tabindex="-1" aria-hidden="true"><p id="photoMsg" role="status" style="font-size:14px;color:var(--soft)">Your own photo stays in this browser.</p></fieldset>
+<fieldset class="f"><legend>A song (tap to hear it)</legend><div id="songs"></div></fieldset>
+<fieldset class="f"><legend>Set your limit</legend><div id="limits"><div id="amt"><span aria-hidden="true">$</span><input type="text" id="limit" inputmode="numeric" maxlength="3" value="50" aria-label="Limit in dollars" autocomplete="off"></div></div><p id="limitHelp" style="font-size:15px;color:var(--soft)"></p></fieldset>
+<button class="go" id="seal">Seal it and send</button>
+</section>
+
+<section id="sent" hidden>
+<style>
+#map{position:relative;border-radius:24px;overflow:hidden;background:#A9C8F5;aspect-ratio:350/400}
+#map svg{display:block;width:100%;height:100%}
+#map text{font:600 16px Inter,system-ui,sans-serif;fill:var(--ink)}
+</style>
+<h1>On its way to <span class="who">Maya</span></h1>
+<div id="map"><svg viewBox="0 0 350 400" role="img" aria-label="An envelope flying across a map to your friend">
+<path d="M0 262C70 222 110 282 170 248S300 202 350 238V400H0z" fill="#8ED6A4"/><path d="M0 300C80 270 150 330 230 296S320 280 350 300V400H0z" fill="#6FC08A"/><path d="M196 0H350V136C310 166 262 144 240 112S202 46 196 0z" fill="#8ED6A4"/>
+<path d="M62 312C90 172 190 100 284 106" fill="none" stroke="#1B1726" stroke-width="3" stroke-dasharray="3 11" stroke-linecap="round"/>
+<circle cx="62" cy="312" r="9" fill="#1B1726"/><circle cx="284" cy="106" r="9" fill="#1B1726"/><text x="62" y="346" text-anchor="middle">You</text><text x="284" y="138" text-anchor="middle" class="who">Maya</text>
+<g id="mail" transform="translate(284 74)"><rect x="-34" y="-23" width="68" height="46" rx="7" fill="#E0457B"/><path d="M-32-18L0 5L32-18" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></g></svg></div>
+<button class="go" id="toGot">See it on their phone</button>
+</section>
+
+<section id="got" hidden>
+<style>
+#got{align-items:center;justify-content:center;gap:48px;text-align:center}
+#got h1,#got p{transition:opacity .25s}
+#env{position:relative;width:310px;height:210px;max-width:100%;padding:0;border:0;background:none;perspective:900px;animation:wiggle 1s 3}
+#env>*{position:absolute;left:0;top:0}
+#env .in{inset:0;border-radius:18px;background:#A82A58}
+#env .card{left:18px;right:18px;top:14px;height:180px;padding-top:22px;border-radius:12px;background:#fff;z-index:1;font:800 30px/1 'Bricolage Grotesque',system-ui,sans-serif;transition:transform .6s cubic-bezier(.2,.9,.3,1.2) .45s}
+#env .front{z-index:2;width:310px}
+#env .flap{z-index:3;width:310px;transform-origin:50% 0;transition:transform .5s ease-in,z-index 0s .25s}
+.opening .card{transform:translateY(-110px)}
+.opening .flap{transform:rotateX(180deg);z-index:0!important}
+.opening h1,.opening p{opacity:0}
+</style>
+<h1 id="gTitle"></h1>
+<button id="env" aria-label="Open your card"><span class="in"></span><span class="card" id="front">Happy birthday!</span>
+<svg class="front" viewBox="0 0 310 210" aria-hidden="true"><path d="M0 18L155 128L310 18V192a18 18 0 0 1-18 18H18a18 18 0 0 1-18-18z" fill="#E0457B"/></svg>
+<svg class="flap" viewBox="0 0 310 140" aria-hidden="true"><path d="M0 18a18 18 0 0 1 18-18H292a18 18 0 0 1 18 18L168 130q-13 10-26 0z" fill="#F26A9A"/><circle cx="155" cy="112" r="21" fill="#FFC93C"/><path d="M155 122c-14-9-11-19-5-19q4 0 5 5q1-5 5-5c6 0 9 10-5 19z" fill="#1B1726"/></svg></button>
+<p style="font-size:18px;font-weight:600">Tap to open</p>
+</section>
+
+<section id="open" hidden>
+<style>
+#open>*{animation:pop .5s backwards}
+#open h1{font-size:clamp(42px,14vw,58px);line-height:.92;padding-right:60px}
+#two{display:flex;align-items:center;gap:16px;animation-delay:.25s!important}
+#pola{flex:none;width:48%;padding:10px 10px 28px;background:#fff;border-radius:4px;rotate:-4deg}
+#pola svg,#pola img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+#said{flex:1;font:700 21px/1.2 'Bricolage Grotesque',system-ui,sans-serif;overflow-wrap:anywhere;white-space:pre-line}
+#play{flex:none;display:flex;align-items:center;gap:14px;min-height:68px;padding:0 18px;border:0;border-radius:18px;background:var(--ink);color:#fff;font-size:17px;font-weight:600;text-align:left;animation-delay:.6s}
+#play i{width:5px;border-radius:3px;background:var(--sun)}
+#play.on i{animation:beat .45s infinite alternate}
+#ticket{flex:none;padding:20px 22px;border-radius:24px;background:var(--ticket);animation-delay:.85s}
+#ticket b{display:block;margin-top:4px;font:800 38px/.98 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.02em}
+#open .go{animation-delay:1.1s}
+#bits{position:absolute;inset:0;animation:none;pointer-events:none}
+#bits i{position:absolute;height:9px;border-radius:2px;animation:drop 1.1s cubic-bezier(.2,.8,.4,1) backwards}
+</style>
+<div id="bits" aria-hidden="true"></div>
+<h1 id="hello">Happy birthday, Maya!</h1>
+<div id="two"><div id="pola"></div><p id="said"></p></div>
+<button id="play" aria-pressed="false"><span aria-hidden="true" style="display:flex;align-items:center;gap:4px;height:26px"><i style="height:14px"></i><i style="height:26px;animation-delay:.12s"></i><i style="height:18px;animation-delay:.24s"></i><i style="height:22px;animation-delay:.36s"></i></span><span id="song" style="flex:1"></span><span id="playWord">Play</span></button>
+<div id="ticket"><span style="font-weight:600" id="t1"></span><b id="t2"></b></div>
+<button class="go" id="use">Use my meal</button>
+</section>
+
+<section id="voucher" hidden>
+<style>
+#voucher h1{font-size:clamp(52px,17vw,74px);line-height:.92;letter-spacing:-.03em}
+.box{background:#fff;border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.box h2{margin:0;font:700 22px/1.15 'Bricolage Grotesque',system-ui,sans-serif}
+.box ol{margin:0;padding-left:20px;display:grid;gap:6px}
+.cut{padding-top:14px;border-top:2px dashed var(--ink)}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.row b{font:800 56px/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.03em}
+.off{margin:0 -10px;padding:10px;border-radius:12px;background:var(--ticket);font-weight:600}
+</style>
+<p style="font-size:18px;font-weight:600" id="vFrom"></p>
+<h1 id="vTitle"></h1>
+<div class="box" style="margin-top:auto"><h2>How to use it</h2><ol><li id="v1"></li><li id="v2"></li><li id="v3"></li></ol><p class="cut" id="vLimit" style="font-size:15px;color:var(--soft)"></p></div>
+<button class="go" id="payIt" style="margin-top:0"></button>
+</section>
+
+<section id="form" hidden>
+<button class="back" id="formBack">Back</button>
+<h1>What are you getting?</h1>
+<div id="eat"></div>
+<div class="f"><label for="loc" id="locL"></label><input type="text" id="loc" maxlength="60" value="5th Avenue" autocomplete="off"></div>
+<fieldset class="f"><legend>Pickup time</legend><div id="times"></div></fieldset>
+<div style="margin-top:auto"><div class="row"><span style="font-weight:600">Total with tax</span><b id="fTotal" style="font-size:38px"></b></div><p id="fHelp" role="status" style="font-size:15px;color:var(--soft);margin-top:6px"></p></div>
+<button class="go" id="place" style="margin-top:0">Order it</button>
+</section>
+
+<section id="wallet" hidden>
+<style>
+#eat{display:grid;gap:10px}
+#eat button{display:flex;align-items:center;gap:14px;min-height:64px;padding:0 18px;border:2px solid var(--ink);border-radius:18px;background:#fff;font-size:17px;font-weight:600;text-align:left}
+#eat button>span:first-child{flex:1}#eat [aria-pressed=true]{background:var(--ticket)}#eat small{width:46px;text-align:right;font-size:14px}
+#times{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#times button{min-height:52px;border:2px solid var(--ink);border-radius:14px;background:#fff;font-size:16px;font-weight:600}#times [aria-pressed=true]{background:var(--ink);color:#fff}
+#till{align-self:center;width:230px;padding:14px 14px 20px;border-radius:26px;background:#3A3550;color:#fff}
+#till div{border-radius:14px;padding:18px 14px;background:#EAF4EC;color:var(--ink);text-align:center;transition:background .3s}
+#till b{display:block;font:800 42px/1.1 'Bricolage Grotesque',system-ui,sans-serif}
+#till svg{display:block;margin:16px auto 0}
+.tapped #till div{background:#8ED6A4}
+#vcard{align-self:center;width:100%;max-width:330px;aspect-ratio:1.586;margin-top:14px;padding:20px 22px;border-radius:20px;background:var(--ticket);display:flex;flex-direction:column;justify-content:space-between;font-weight:600;transition:transform .5s cubic-bezier(.3,.9,.4,1);box-shadow:0 10px 0 rgba(27,23,38,.16)}
+#vcard b{font:800 32px/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.02em}
+.tapped #vcard{transform:translateY(-74px) rotate(-3deg)}
+</style>
+<h1 id="wTitle"></h1>
+<div id="till"><div role="status"><span id="tWord">Total</span><b id="tSum"></b></div><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M8 22q4-5 0-10M15 26q7-9 0-18M22 30q10-13 0-26"/></svg></div>
+<div id="vcard"><span id="cFrom"></span><b id="cWhat"></b><span class="row"><span id="cOnly"></span><span id="cUp"></span></span></div>
+<button class="go" id="tap">Tap to pay</button>
+</section>
+
+<section id="paid" hidden>
+<h1 id="pTitle"></h1>
+<p id="pPick" style="font-size:18px"></p>
+<div class="box"><h2 id="pPlace"></h2><div id="pLines" style="display:grid;gap:12px"></div><div class="row off"><span id="pFrom"></span><span id="pOff"></span></div><div class="row cut"><span style="font-weight:600">You pay</span><b id="pOwe"></b></div></div>
+<p id="pOver" style="color:var(--soft)" hidden></p>
+<button class="go" id="thank"></button>
+</section>
+
+<section id="done" hidden>
+<h1 id="dTitle"></h1>
+<div class="box" style="background:var(--ink);color:#fff"><h2 style="font-size:28px">"Thank you!! Next one's on me."</h2></div>
+<div class="box"><div class="row"><span id="dWhat"></span><span id="dCost"></span></div><div class="row"><span>Sending fee</span><span id="dFee"></span></div><div class="row cut"><span style="font-weight:600">You paid</span><b id="dPaid" style="font-size:38px"></b></div></div>
+<p id="dSaved" style="color:var(--soft)"></p>
+<button class="go" id="again">Send another</button>
+</section>
+
+<section id="askMenu" hidden>
+<style>
+#items{display:grid;gap:10px}
+#items button{display:flex;align-items:center;gap:14px;min-height:64px;padding:0 18px;border:2px solid var(--ink);border-radius:18px;background:#fff;font-size:17px;font-weight:600;text-align:left}
+#items button>span:first-child{flex:1}
+#items [aria-pressed=true]{background:var(--ticket)}
+#items small{width:46px;text-align:right;font-size:14px}
+</style>
+<button class="back" id="askBack">Back</button>
+<h1 id="aTitle"></h1>
+<div id="items"></div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px"><div class="f"><label for="aName">Who are you asking?</label><input type="text" id="aName" maxlength="16" value="Maya" autocomplete="off"></div><div class="f"><label for="aFrom">Your name</label><input type="text" id="aFrom" maxlength="16" value="Sam" autocomplete="off"></div></div>
+<div class="f"><label for="aNote">Add a note</label><input type="text" id="aNote" maxlength="80" value="Long day. Feed me?" autocomplete="off"></div>
+<div class="row" style="margin-top:auto"><span style="font-weight:600">Total with tax</span><b id="aTotal" style="font-size:38px"></b></div>
+<button class="go" id="askSend" style="margin-top:0">Send my order</button>
+</section>
+
+<section id="askOpen" hidden>
+<h1 id="oTitle"></h1>
+<p id="oNote" style="font:700 21px/1.2 'Bricolage Grotesque',system-ui,sans-serif;overflow-wrap:anywhere"></p>
+<div class="box"><h2 id="oPlace"></h2><div class="lines" style="display:grid;gap:12px"></div><div class="row"><span>Sending fee</span><span id="oFee"></span></div><div class="row cut"><span style="font-weight:600">You pay</span><b id="oPay" style="font-size:44px"></b></div></div>
+<button class="go" id="yes"></button>
+<button class="no" id="no">Not this time</button>
+</section>
+
+<section id="askYes" hidden>
+<h1 id="yTitle" style="font-size:clamp(46px,15vw,66px);line-height:.92"></h1>
+<p id="yText" style="font-size:18px"></p>
+<div class="box"><div class="lines" style="display:grid;gap:12px"></div><div class="row cut"><span style="font-weight:600">You pay</span><b>$0</b></div></div>
+<button class="go" id="back1">Send one back</button>
+</section>
+
+<section id="askNo" hidden>
+<h1 id="nTitle"></h1>
+<p style="font-size:18px">Nobody was charged. You can ask someone else with the same order.</p>
+<button class="go" id="retry">Ask someone else</button>
+</section>
+</main>
+<style>
+#chat{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;background:var(--ink)}
+#chat iframe{flex:1;width:100%;border:0;background:#CFE0FA}
+#chat div{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 20px;color:#fff;font-size:15px;font-weight:600}
+#chat button{min-height:44px;padding:0 16px;border:0;border-radius:12px;background:#fff;color:var(--ink);font-size:15px;font-weight:600}
+</style>
+<div id="chat" role="dialog" aria-modal="true" aria-label="Reddo in a chat" hidden><div><span>Reddo inside your messages</span><button type="button" id="chatClose">Back to the app</button></div></div>
+<script>
+{
+const $=i=>document.getElementById(i);
+const PLACES=[['Wing Garden','Wings','#FF6B42','meal',[['Wing combo',1449],['Extra dip',149]],['Large fries',499]],['Green Bowl Club','Salads','#8ED6A4','meal',[['Harvest salad',1395],['Lemonade',350]],['Oat cookie',295]],['Pita Parade','Mediterranean bowls','#F9AFC8','meal',[['Falafel bowl',1295],['Pita chips',350]],['Mint tea',325]],['Burrito Moon','Burritos','#A9B8FF','meal',[['Big burrito',1150],['Guacamole',295]],['Churros',395]],['Bean Street','Coffee and cake','#FFC93C','coffee',[['Iced latte',575],['Oat milk',80]],['Carrot cake',450]]];
+const PHOTOS=[['Beach day','#A9D8FF','#FFC93C','#F3D9A2'],['Night out','#2B2553','#FFF3C4','#4A4280'],['Sunset walk','#FFB08A','#FF6B42','#6FAE7F']];
+const SONGS=[['Piano','triangle',.28,[60,64,67,72,71,67,64,67,65,69,72,74,72,67,64,60]],['Party','square',.16,[60,60,67,67,70,67,72,67,65,65,72,72,75,72,70,67,60,67,72,79]],['Slow','sine',.46,[57,60,64,69,67,64,60,62,64,57]]];
+// [button, home line, words on the card, words when it opens, starter note, confetti]
+const WHY=[
+['Just because',n=>`${n} popped into your head.`,'Just because',n=>`Just because, ${n}`,'No reason. I just thought you deserved this.',1],
+['Birthday',n=>`It's ${n}'s birthday.`,'Happy birthday!',n=>`Happy birthday, ${n}!`,'Wish I was there. Eat something good for me.',1],
+['Rough day',n=>`${n} had a rough day.`,'Thinking of you',n=>`I've got you, ${n}`,"You don't have to cook tonight. Call me after?",0],
+['Good news',n=>`${n} did it.`,'You did it!',n=>`You did it, ${n}!`,"So proud of you. We're celebrating, even from here.",1],
+['Miss you',n=>`You miss ${n}.`,'Miss you',n=>`Miss you, ${n}`,"It's been too long. Dinner together, sort of?",0],
+['Thank you',n=>`${n} came through for you.`,'Thank you!',n=>`Thank you, ${n}!`,"I owe you one. Here's one.",1]];
+const s={ver:'order',eat:[0,1],time:1,loc:'5th Avenue',mode:'send',picked:[0],aNote:'Long day. Feed me?',why:0,quick:true,view:'home',place:0,name:'Maya',note:'',photo:0,song:0,from:'Sam',limit:'50'};
+const TIMES=['5:30','6:30','7:30'];
+let saved={};try{saved=JSON.parse(localStorage.getItem('dinner'))||{}}catch(e){}
+const pals=Array.isArray(saved.pals)&&saved.pals.length?saved.pals.map(String).slice(0,8):['Maya','Jordan','Tess'],limits={meal:'50',coffee:'10',...saved.limits};
+if(saved.from)s.from=String(saved.from).slice(0,16);s.name=pals[0];
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DAYS=[31,29,31,30,31,30,31,31,30,31,30,31],okDay=d=>Array.isArray(d)&&d[0]>=0&&d[0]<12&&d[1]>=1&&d[1]<=DAYS[d[0]];
+const today=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
+const tmrw=today();tmrw.setDate(tmrw.getDate()+1);
+// name -> [month, day]. The first visit starts with a sample one for Maya, tomorrow.
+const bdays=new Map(Array.isArray(saved.bdays)?saved.bdays.filter(x=>Array.isArray(x)&&okDay(x[1])):[['Maya',[tmrw.getMonth(),tmrw.getDate()]]]);
+const sentFor=new Map(Array.isArray(saved.sentFor)?saved.sentFor:[]);
+const next=([mo,d])=>{const t=today(),on=y=>new Date(y,mo,Math.min(d,new Date(y,mo+1,0).getDate()));let x=on(t.getFullYear());if(x<t)x=on(t.getFullYear()+1);return{key:x.getFullYear()+'-'+mo+'-'+d,days:Math.round((x-t)/864e5)}};
+const soonest=()=>[...bdays].map(([n,d])=>({n,...next(d)})).filter(x=>x.days<=7&&sentFor.get(x.n)!==x.key).sort((a,b)=>a.days-b.days)[0];
+const store=()=>{try{localStorage.setItem('dinner',JSON.stringify({pals,limits,from:s.from,bdays:[...bdays],sentFor:[...sentFor]}))}catch(e){}};
+const keep=()=>{const n=s.name.trim();if(n){const i=pals.indexOf(n);if(i>=0)pals.splice(i,1);pals.unshift(n);pals.length=Math.min(pals.length,8)}limits[PLACES[s.place][3]]=s.limit;if(WHY[s.why][0]==='Birthday'&&bdays.has(n))sentFor.set(n,next(bdays.get(n)).key);store()};
+let mine='',audio,songT,openT;
+const pic=([n,sky,sun,land])=>`<svg viewBox="0 0 110 110" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${n}"><rect width="110" height="110" fill="${sky}"/><circle cx="88" cy="23" r="13" fill="${sun}"/><rect y="78" width="110" height="32" fill="${land}"/><path d="M17 110V82a18 18 0 0 1 36 0V110z" fill="#2F5BEA"/><circle cx="35" cy="52" r="14" fill="#7A4A2E"/><path d="M53 110V88a18 18 0 0 1 36 0V110z" fill="#E0457B"/><circle cx="71" cy="58" r="14" fill="#C98B5E"/><path d="M30 57q5 5 10 0M66 63q5 5 10 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>`;
+const photoHTML=()=>s.photo===3&&mine?`<img src="${mine}" alt="Your photo">`:pic(PHOTOS[s.photo]||PHOTOS[0]);
+const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function stop(){clearTimeout(songT);if(audio){audio.close().catch(()=>{});audio=null}$('play').classList.remove('on');$('play').setAttribute('aria-pressed','false');$('playWord').textContent='Play'}
+function playSong(max=99){
+  stop();
+  const[,wave,step,all]=SONGS[s.song],notes=all.slice(0,max);
+  try{
+    audio=new(window.AudioContext||window.webkitAudioContext)();
+    notes.forEach((n,i)=>{const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+.05+i*step;o.type=wave;o.frequency.value=440*Math.pow(2,(n-69)/12);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(wave==='square'?.05:.16,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+step*1.6);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+step*1.7)});
+  }catch(e){}
+  songT=setTimeout(stop,(notes.length*step+.6)*1000);
+}
+function choices(){
+  $('why').innerHTML=WHY.map((w,i)=>`<button type="button" data-i="${i}" aria-pressed="${s.why===i}">${w[0]}</button>`).join('');
+  $('photos').innerHTML=PHOTOS.map((p,i)=>`<button type="button" data-i="${i}" aria-pressed="${s.photo===i}">${pic(p)}</button>`).join('')+(mine?`<button type="button" data-i="3" aria-pressed="${s.photo===3}" aria-label="Your photo, tap to change it"><img src="${mine}" alt=""></button>`:'<button type="button" class="up" data-i="3">Add yours</button>');
+  $('songs').innerHTML=SONGS.map((g,i)=>`<button type="button" data-i="${i}" aria-pressed="${s.song===i}">${g[0]}</button>`).join('');
+}
+function paint(){
+  const who=s.name.trim()||'Your friend',W=WHY[s.why];
+  const ask=s.mode==='ask';
+  $('line').textContent=ask?'Hungry? Ask a friend.':W[1](who);
+  $('askHelp').hidden=!ask;$('whyBox').hidden=$('whoBox').hidden=$('far').hidden=ask;
+  const up=soonest(),bd=bdays.get(s.name);$('soon').hidden=ask||!up;
+  if(up)$('soonText').textContent=`${up.n}'s birthday is ${up.days===0?'today':up.days===1?'tomorrow':'in '+up.days+' days'}`;
+  $('bdLink').textContent=bd?`${who}'s birthday: ${MON[bd[0]]} ${bd[1]}. Change`:`Add ${who}'s birthday`;$('bdLink').hidden=!s.name.trim();$('where').textContent=ask?'What are you craving?':'Where to?';
+  $('pals').innerHTML='';for(const n of pals){const b=document.createElement('button');b.type='button';b.textContent=b.dataset.n=n;b.setAttribute('aria-pressed',n===s.name);$('pals').append(b)}
+  $('pals').insertAdjacentHTML('beforeend','<button type="button" data-new="1">+ New</button>');
+  const bday=W[0]==='Birthday',plain=s.quick&&!bday;$('pola').hidden=$('play').hidden=plain;$('said').style.fontSize=plain?'30px':'';$('qExtra').hidden=!bday;$('special').textContent=bday?'Use your own photo, song or note':'Add a photo, song or your own note';
+  $('mode').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===s.mode));
+  document.querySelectorAll('#places i').forEach(e=>e.textContent=ask?'Order':'1 '+PLACES[e.closest('button').dataset.i][3]);$('front').textContent=W[2];$('hello').textContent=W[3](who);$('bits').hidden=!W[5];
+  document.querySelectorAll('.who').forEach(e=>e.textContent=who);
+  $('whose').textContent=['got','open','voucher','form','wallet','paid','askOpen'].includes(s.view)?who+"'s phone":'Your phone';
+
+  const[n,,c,item,menu,extra]=PLACES[s.place];
+  document.documentElement.style.setProperty('--ticket',c);
+  $('pola').innerHTML=photoHTML();$('said').textContent=s.note;$('song').textContent=SONGS[s.song][0];
+  const from=s.from.trim()||'Your friend',L=Number(s.limit),m=c=>c?'$'+(c/100).toFixed(2):'$0',T=(id,t)=>$(id).textContent=t;
+  const steps=item==='coffee'?[5,10,15]:[25,50,75],fee=item==='coffee'?100:200;
+  document.querySelectorAll('#limits button').forEach(b=>b.remove());
+  $('limits').insertAdjacentHTML('beforeend',steps.map(v=>`<button type="button" data-v="${v}" aria-pressed="${v===L}">$${v}</button>`).join(''));
+  $('seal').disabled=!s.name.trim()||!(L>0);
+  T('limitHelp',L>0?`You only pay what they spend, up to $${L}, plus a ${m(fee)} fee.`:'Set a limit to send it.');
+  const what=`1 ${item} at ${n}`,full=[...menu,extra],ahead=s.ver==='order',buy=ahead?full.filter((_,i)=>s.eat.includes(i)):menu,sub=buy.reduce((a,x)=>a+x[1],0),tax=Math.round(sub*.095),total=sub+tax,off=Math.min(total,L*100),owe=total-off;
+  T('t1',item==='coffee'?"Coffee's on me":"Dinner's on me");T('t2',what);T('use','Open my '+item);
+  T('gTitle',`${who}, ${from} reddo'd you`);T('qSend','Reddo '+who);T('vFrom',`${from} reddo'd you`);T('vTitle',what);T('v1',ahead?'Tell us what you want and when.':`Add this to your phone's wallet.`);T('v2',ahead?`We place it at ${n} for you.`:`Order anything at any ${n}.`);T('v3',ahead?'Pick it up. You pay $0.':'Tap your phone. The price is cleared.');T('vLimit',`Covers up to $${L}, tax included.`);T('payIt',ahead?'Pick my food':'Add to my wallet');
+  document.querySelectorAll('#ver button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===s.ver));$('ver').hidden=s.mode==='ask';
+  $('eat').innerHTML=full.map((x,i)=>{const on=s.eat.includes(i);return`<button type="button" data-i="${i}" aria-pressed="${on}"><span>${x[0]}</span><span>${m(x[1])}</span><small>${on?'Added':'Add'}</small></button>`}).join('');
+  $('times').innerHTML=TIMES.map((t,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===s.time}">${t}</button>`).join('');
+  T('locL',`Which ${n}?`);T('fTotal',m(total));T('fHelp',!buy.length?'Add something to order.':owe?`That's over the $${L} limit. Take something off.`:`Covered by ${from}. You pay $0.`);$('place').disabled=!buy.length||!!owe||!s.loc.trim();
+  T('tWord','Total');T('wTitle',`At the ${n} register`);T('tSum',m(total));T('cFrom','From '+from);T('cWhat',what);T('cOnly',`Only works at ${n}`);T('cUp','Up to $'+L);
+  T('pPick',ahead?`Pick it up at ${s.loc.trim()} at ${TIMES[s.time]}. It's under ${who}.`:'');$('pPick').hidden=!ahead;
+  T('pTitle',ahead?`Your ${item} is ordered`:owe?`Your ${item} is mostly covered`:`Your ${item} is covered`);T('pPlace',n);T('pFrom',`1 ${item} from ${from}`);T('pOff','-'+m(off));T('pOwe',m(owe));T('thank','Say thanks to '+from);
+  $('pLines').innerHTML=[...buy,['Tax',tax]].map(x=>`<div class="row"><span>${x[0]}</span><span>${m(x[1])}</span></div>`).join('');
+  $('pOver').hidden=!owe;T('pOver',`That went over the $${L} limit, so you pay the difference.`);
+  const all=[...menu,extra],got=all.filter((_,i)=>s.picked.includes(i)),aSub=got.reduce((a,x)=>a+x[1],0),aTax=Math.round(aSub*.095),aSum=aSub+aTax;
+  $('items').innerHTML=all.map((x,i)=>{const on=s.picked.includes(i);return`<button type="button" data-i="${i}" aria-pressed="${on}"><span>${x[0]}</span><span>${m(x[1])}</span><small>${on?'Added':'Add'}</small></button>`}).join('');
+  document.querySelectorAll('.lines').forEach(e=>e.innerHTML=[...got,['Tax',aTax]].map(x=>`<div class="row"><span>${x[0]}</span><span>${m(x[1])}</span></div>`).join(''));
+  T('aTitle',`What do you want from ${n}?`);T('aTotal',m(aSum));$('askSend').disabled=!got.length||!s.name.trim();
+  T('oTitle',`${from} wants ${n}`);T('oNote',s.aNote);T('oPlace',from+"'s order");T('oFee',m(fee));T('oPay',m(aSum+fee));T('yes','Get it for '+from);
+  T('back1',`Reddo ${who} back`);T('yTitle',`${who} got you ${n}`);T('yText',`It's paid for, ${from}. Go pick it up.`);T('nTitle',`${who} can't this time`);
+  T('qTitle',what);T('qNote',s.note);$('qNote').hidden=!s.note.trim();T('qFrom',`To ${who}, from ${from}`);T('qHelp',`Up to $${L}, plus a ${m(fee)} fee. You only pay what they spend.`);
+  T('dTitle',`${who} used your ${item}`);T('dWhat',what);T('dCost',m(off));T('dFee',m(fee));T('dPaid',m(off+fee));T('dSaved',L*100>off?`Your limit was $${L}. You were only charged for what they got.`:'');
+}
+function fly(){
+  const m=$('mail'),end=()=>m.setAttribute('transform','translate(284 74)');
+  if(calm())return end();
+  const path=document.querySelector('#map path[stroke-dasharray]'),L=path.getTotalLength(),t0=performance.now();
+  const f=t=>{if(s.view!=='sent')return end();const k=Math.min(1,(t-t0)/2400),e=k*k*(3-2*k),p=path.getPointAtLength(L*e);m.setAttribute('transform',`translate(${p.x} ${p.y-32*e}) rotate(${-14*(1-e)}) scale(${.75+.25*e})`);if(k<1)requestAnimationFrame(f)};
+  requestAnimationFrame(f);
+}
+function show(v){
+  stop();clearTimeout(openT);s.view=v;document.body.dataset.view=v;$('got').classList.remove('opening');$('env').disabled=false;$('wallet').classList.remove('tapped');$('tap').disabled=false;
+  for(const id of['home','quick','pack','sent','got','open','voucher','form','wallet','paid','done','askMenu','askOpen','askYes','askNo'])$(id).hidden=id!==v;
+  paint();scrollTo(0,0);if(v==='sent')fly();
+  if(started){const h=$(v).querySelector('h1');h.tabIndex=-1;h.style.outline='none';h.focus({preventScroll:true})}
+}
+let started=false;
+$('places').innerHTML=PLACES.map(([n,f,c],i)=>`<button type="button" data-i="${i}" style="background:${c}"><span><b>${n}</b>${f}</span><i>Pack it</i></button>`).join('');
+$('places').onclick=e=>{const b=e.target.closest('button');if(b){s.eat=[0,1];s.place=+b.dataset.i;$('limit').value=s.limit=limits[PLACES[s.place][3]];if(s.mode==='ask'){s.picked=[0];show('askMenu')}else{s.quick=true;show('quick')}}};
+$('why').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;setWhy(i);$('why').children[i].focus()};
+$('photos').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(i===3&&(!mine||s.photo===3))return $('file').click();s.photo=i;choices()};
+$('file').onchange=e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  const url=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{if(mine)URL.revokeObjectURL(mine);mine=url;s.photo=3;$('photoMsg').textContent='Added. It stays in this browser.';choices()};
+  im.onerror=()=>{URL.revokeObjectURL(url);$('photoMsg').textContent="That photo wouldn't open. Try a JPG or a screenshot of it."};
+  im.src=url;
+};
+$('songs').onclick=e=>{const b=e.target.closest('button');if(b){s.song=+b.dataset.i;choices();playSong(8)}};
+$('name').oninput=$('aName').oninput=e=>{s.name=$('name').value=$('aName').value=e.target.value;paint()};
+$('note').oninput=e=>{s.note=e.target.value};
+$('toHome').onclick=()=>{s.quick=true;show('quick')};
+$('seal').onclick=$('qSend').onclick=()=>{keep();show('sent')};
+$('qBack').onclick=()=>show('home');$('special').onclick=()=>{s.quick=false;show('pack')};
+const setWhy=i=>{if(!s.note.trim()||WHY.some(w=>w[4]===s.note))$('note').value=s.note=WHY[i][4];s.why=i;choices();paint()};
+const dayList=()=>{const v=+$('bdD').value||1;$('bdD').innerHTML=Array.from({length:DAYS[+$('bdM').value]},(_,i)=>`<option>${i+1}</option>`).join('');$('bdD').value=Math.min(v,DAYS[+$('bdM').value])};
+const bdOpen=o=>{$('bdBox').hidden=!o;$('bdLink').setAttribute('aria-expanded',o)};
+$('bdM').innerHTML=MON.map((x,i)=>`<option value="${i}">${x}</option>`).join('');dayList();$('bdM').onchange=dayList;
+$('bdLink').onclick=()=>{const o=$('bdBox').hidden;if(o){const[a,b]=bdays.get(s.name)||[0,1];$('bdM').value=a;dayList();$('bdD').value=b}bdOpen(o);if(o)$('bdM').focus()};
+$('bdBox').onsubmit=e=>{e.preventDefault();bdays.set(s.name,[+$('bdM').value,+$('bdD').value]);store();bdOpen(false);paint();$('bdLink').focus()};
+$('soon').onclick=()=>{const u=soonest();if(!u)return;pick(u.n);setWhy(WHY.findIndex(w=>w[0]==='Birthday'));$('why').scrollLeft=0;$('where').scrollIntoView({block:'start',behavior:calm()?'auto':'smooth'});$('places').querySelector('button').focus({preventScroll:true})};
+const pick=n=>{bdOpen(false);s.name=$('name').value=$('aName').value=n;paint()};
+$('pals').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.new){$('newBox').hidden=false;$('newPal').focus();return}pick(b.dataset.n);[...$('pals').children].find(x=>x.dataset.n===s.name)?.focus()};
+$('newBox').onsubmit=e=>{e.preventDefault();const n=$('newPal').value.trim();if(!n)return;if(!pals.includes(n))pals.unshift(n);$('newPal').value='';$('newBox').hidden=true;pick(n);store();$('pals').scrollLeft=0};
+$('toGot').onclick=()=>show('got');
+$('env').onclick=()=>{if(calm())return show('open');$('env').disabled=true;$('got').classList.add('opening');openT=setTimeout(()=>show('open'),1500)};
+$('play').onclick=()=>{if($('play').classList.contains('on'))return stop();playSong();$('play').classList.add('on');$('play').setAttribute('aria-pressed','true');$('playWord').textContent='Stop'};
+$('from').oninput=$('aFrom').oninput=e=>{s.from=$('from').value=$('aFrom').value=e.target.value;paint()};
+$('aNote').oninput=e=>{s.aNote=e.target.value;paint()};
+const chatOpen=on=>{stop();$('chat').hidden=!on;$('chat').querySelector('iframe')?.remove();if(on){const f=document.createElement('iframe');f.src='chat.html';f.title='Reddo in a chat';$('chat').append(f);$('chatClose').focus()}else $('mode').querySelector('[data-m=chat]').focus()};
+$('chatClose').onclick=()=>chatOpen(false);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('chat').hidden)chatOpen(false)});
+$('mode').onclick=e=>{const b=e.target.closest('button');if(b?.dataset.m==='chat')return chatOpen(true);if(b){s.mode=b.dataset.m;paint()}};
+$('items').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;s.picked=s.picked.includes(i)?s.picked.filter(x=>x!==i):[...s.picked,i];paint();$('items').children[i].focus()};
+$('askBack').onclick=()=>show('home');$('askSend').onclick=()=>show('askOpen');
+$('yes').onclick=()=>show('askYes');$('no').onclick=()=>show('askNo');
+$('back1').onclick=()=>{s.mode='send';show('home')};$('retry').onclick=()=>show('askMenu');
+$('limit').oninput=e=>{e.target.value=s.limit=e.target.value.replace(/\D/g,'');paint()};
+$('limits').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(!v)return;$('limit').value=s.limit=v;paint();$('limits').querySelector(`[data-v="${v}"]`).focus()};
+$('use').onclick=()=>show('voucher');
+$('payIt').onclick=()=>show(s.ver==='order'?'form':'wallet');
+$('ver').onclick=e=>{const b=e.target.closest('button');if(!b)return;s.ver=b.dataset.v;['form','wallet','paid','done'].includes(s.view)?show('voucher'):paint()};
+$('formBack').onclick=()=>show('voucher');$('place').onclick=()=>show('paid');
+$('eat').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;s.eat=s.eat.includes(i)?s.eat.filter(x=>x!==i):[...s.eat,i];paint();$('eat').children[i].focus()};
+$('times').onclick=e=>{const b=e.target.closest('button');if(!b)return;s.time=+b.dataset.i;paint();$('times').children[s.time].focus()};
+$('loc').oninput=e=>{s.loc=e.target.value;paint()};
+$('tap').onclick=()=>{$('tap').disabled=true;$('wallet').classList.add('tapped');$('tWord').textContent='Paid';openT=setTimeout(()=>show('paid'),1500)};
+$('thank').onclick=()=>show('done');
+$('again').onclick=()=>show('home');
+const C=['#E0457B','#2F5BEA','#FF6B42','#1B1726','#5DB97B'];
+$('bits').innerHTML=Array.from({length:13},(_,i)=>`<i style="right:${(i*37)%92}px;top:${(i*61)%165-14}px;width:${9+i%3*6}px;background:${C[i%5]};rotate:${i*53%180}deg;animation-delay:${i%7*.07}s"></i>`).join('');
+const start=d=>{if(d&&PLACES[d.place]&&WHY[d.why]&&$(d.view)&&Array.isArray(d.picked)&&Array.isArray(d.eat)){Object.assign(s,d);if(s.photo===3)s.photo=0;$('name').value=$('aName').value=s.name;$('aNote').value=s.aNote;$('loc').value=s.loc;$('note').value=s.note;$('from').value=$('aFrom').value=s.from;$('limit').value=s.limit}else{s.note=$('note').value=WHY[s.why][4];$('name').value=$('aName').value=s.name;$('from').value=$('aFrom').value=s.from}choices();show(s.view);started=true;$('why').scrollLeft=$('why').querySelector('[aria-pressed=true]').offsetLeft-140};
+window.claude?.hot?.snapshot(()=>({...s}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
 </body>
 </html>
