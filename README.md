@@ -1,6 +1,6 @@
 # Reddo
 
-A mobile-friendly, static prototype of a dinner gift card for friends who live far apart. It includes a send/ask flow, a customizable note and optional photo, an envelope reveal, a sample meal voucher, and a chat-story companion.
+A mobile-friendly, static prototype for sending coffee, lunch, or dinner to a friend who lives far away. The sender sets a spending limit and adds a personal note; the recipient picks from sample restaurants and chooses when to use the gift. It includes an envelope reveal, a one-tap “Reddo them back” path, and a chat-story companion.
 
 **This is a visual prototype only.** It does not process payments, place food orders, deliver messages, or create redeemable vouchers. User-selected photos stay in the current browser session.
 

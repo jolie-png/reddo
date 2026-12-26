@@ -79,7 +79,7 @@ header p{margin:0;font-size:14px}
 <div id="say"></div>
 <div id="bar" hidden><button id="plus"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 11V29M11 20H29" stroke="#E0457B" stroke-width="4" stroke-linecap="round"/></svg>Send a reddo</button></div>
 <div id="pack" hidden>
-<div id="p1"><h2 style="margin-bottom:12px">What's she eating tonight?</h2><div id="foods"></div></div>
+<div id="p1"><h2 style="margin-bottom:12px">What kind of treat?</h2><div id="foods"></div></div>
 <div id="p2" hidden style="display:flex;flex-direction:column;gap:12px"><h2>What else goes in?</h2>
 <div id="bag" aria-hidden="true"><svg viewBox="0 0 200 130"><rect width="200" height="130" y="10" rx="14" fill="#A82A58"/></svg><span id="b0" style="left:14px;background:var(--food)"></span><span id="b1" class="out" style="left:56px;background:#FFF3C4;border:2px solid #1B1726"></span><span id="b2" class="out" style="left:98px;background:#1B1726"></span><span id="b3" class="out" style="left:140px;background:#A9D8FF;border:4px solid #fff;outline:1px solid #ccc"></span><svg viewBox="0 0 200 130" style="z-index:2"><path d="M0 46L100 104L200 46V116a14 14 0 0 1-14 14H14a14 14 0 0 1-14-14z" fill="#E0457B"/></svg></div>
 <div id="extras"><button data-x="1">Note</button><button data-x="2">Song</button><button data-x="3">Photo</button></div>
@@ -102,16 +102,18 @@ header p{margin:0;font-size:14px}
 #end h1{margin:0;font-size:clamp(44px,14vw,60px);line-height:.94;letter-spacing:-.03em}
 </style>
 <div id="end" hidden>
-<svg viewBox="0 0 400 230" role="img" aria-label="Two friends eating dinner on a call, each in their own window"><rect width="194" height="230" rx="24" fill="#2B2553"/><rect x="206" width="194" height="230" rx="24" fill="#93A8C6"/><circle cx="152" cy="42" r="16" fill="#FFF3C4"/><path d="M228 20v24M262 34v24M300 14v24M340 32v24M374 18v24" stroke="#DCE8F8" stroke-width="4" stroke-linecap="round"/><path d="M50 190v-20a47 40 0 0 1 94 0v20z" fill="#2F5BEA"/><circle cx="97" cy="98" r="34" fill="#7A4A2E"/><path d="M84 106q13 13 26 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M256 190v-20a47 40 0 0 1 94 0v20z" fill="#E0457B"/><circle cx="303" cy="98" r="34" fill="#C98B5E"/><path d="M290 106q13 13 26 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M0 184h194v22a24 24 0 0 1-24 24H24a24 24 0 0 1-24-24zM206 184h194v22a24 24 0 0 1-24 24H230a24 24 0 0 1-24-24z" fill="#F3D9A2"/><path d="M64 168h66q-4 28-33 28t-33-28zM270 168h66q-4 28-33 28t-33-28z" fill="#FF6B42"/></svg>
-<h1 tabindex="-1" style="outline:none">1,200 miles apart. Same dinner.</h1>
+<svg viewBox="0 0 400 230" role="img" aria-label="Two friends sharing a treat on a call, each in their own window"><rect width="194" height="230" rx="24" fill="#2B2553"/><rect x="206" width="194" height="230" rx="24" fill="#93A8C6"/><circle cx="152" cy="42" r="16" fill="#FFF3C4"/><path d="M228 20v24M262 34v24M300 14v24M340 32v24M374 18v24" stroke="#DCE8F8" stroke-width="4" stroke-linecap="round"/><path d="M50 190v-20a47 40 0 0 1 94 0v20z" fill="#2F5BEA"/><circle cx="97" cy="98" r="34" fill="#7A4A2E"/><path d="M84 106q13 13 26 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M256 190v-20a47 40 0 0 1 94 0v20z" fill="#E0457B"/><circle cx="303" cy="98" r="34" fill="#C98B5E"/><path d="M290 106q13 13 26 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M0 184h194v22a24 24 0 0 1-24 24H24a24 24 0 0 1-24-24zM206 184h194v22a24 24 0 0 1-24 24H230a24 24 0 0 1-24-24z" fill="#F3D9A2"/><path d="M64 168h66q-4 28-33 28t-33-28zM270 168h66q-4 28-33 28t-33-28z" fill="#FF6B42"/></svg>
+<h1 id="endTitle" tabindex="-1" style="outline:none">1,200 miles apart. Same dinner.</h1>
+<button class="go" id="back">Reddo Sam back 💗</button>
 <button class="go" id="again">Play it again</button>
 </div>
 </div>
 <script>
 {
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion: reduce)').matches,E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-const FOODS=[['Wing Garden','Wings','#FF6B42'],['Noodle Porch','Hot noodles','#FFC93C'],['Green Bowl Club','Salad and soup','#8ED6A4']];
-let food=0,ext=new Set(),msgs=[],hers=false,run=0,audio,songT;
+const TREATS=[['Coffee','☕','#FFC93C'],['Lunch','🥪','#8ED6A4'],['Dinner','🍽️','#FF6B42']];
+const PLACES={Coffee:[['Bean Street','Coffee and cake']],Lunch:[['Green Bowl Club','Salads'],['Pita Parade','Mediterranean bowls']],Dinner:[['Wing Garden','Wings'],['Burrito Moon','Burritos']]};
+let food=2,place='',ext=new Set(),msgs=[],hers=false,run=0,audio,songT;
 const wait=ms=>new Promise(r=>setTimeout(r,calm?Math.min(ms,500):ms));
 const down=()=>{$('log').scrollTop=$('log').scrollHeight};
 const ENV='<svg viewBox="0 0 310 210" aria-hidden="true"><rect width="310" height="210" rx="18" fill="#A82A58"/></svg><svg class="slip" viewBox="0 0 310 210" aria-hidden="true"><rect x="20" y="16" width="270" height="170" rx="12" fill="#fff"/><path d="M155 74c-24-15-19-33-8-33q7 0 8 9q1-9 8-9c11 0 16 18-8 33z" fill="#E0457B"/></svg><svg viewBox="0 0 310 210" aria-hidden="true"><path d="M0 18L155 128L310 18V192a18 18 0 0 1-18 18H18a18 18 0 0 1-18-18z" fill="#E0457B"/></svg><svg class="flap" viewBox="0 0 310 210" aria-hidden="true"><g class="flap"><path d="M0 18a18 18 0 0 1 18-18H292a18 18 0 0 1 18 18L168 130q-13 10-26 0z" fill="#F26A9A"/><circle cx="155" cy="112" r="21" fill="#FFC93C"/></g></svg>'.replace('<svg class="flap"','<svg');
@@ -135,7 +137,7 @@ const ask=opts=>new Promise(r=>{$('say').replaceChildren(...opts.map(o=>{const b
 const next=(label,fn)=>{$('next').textContent=label;$('next').hidden=false;$('next').onclick=()=>{$('next').hidden=true;fn()};down()};
 
 async function start(){
-  const id=++run;stop();msgs=[];hers=false;ext=new Set();document.body.className='';
+  const id=++run;stop();msgs=[];hers=false;food=2;place='';ext=new Set();document.body.className='';
   $('log').replaceChildren();$('say').replaceChildren();for(const i of['bar','pack','next','end'])$(i).hidden=true;head();
   if(!await texts('maya',['today was awful 😞','bombed my presentation AND it’s pouring'],id))return;
   const a=await ask(['oh no. want to talk?','ugh I wish I was there']);if(id!==run)return;add({from:'sam',text:a});
@@ -147,8 +149,8 @@ function head(){
   $('fBg').setAttribute('fill',hers?'#A9C0FF':'#F9AFC8');$('fTop').setAttribute('fill',hers?'#2F5BEA':'#E0457B');$('fSkin').setAttribute('fill',hers?'#7A4A2E':'#C98B5E');
 }
 $('plus').onclick=()=>{$('bar').hidden=true;$('pack').hidden=false;$('p1').hidden=false;$('p2').hidden=true;$('p1').querySelector('button').focus({preventScroll:true});down()};
-$('foods').innerHTML=FOODS.map(([n,k,c],i)=>`<button data-i="${i}" style="background:${c}"><b>${n}</b>${k}</button>`).join('');
-$('foods').onclick=e=>{const b=e.target.closest('button');if(!b)return;food=+b.dataset.i;document.documentElement.style.setProperty('--food',FOODS[food][2]);$('p1').hidden=true;$('p2').hidden=false;extras();$('extras').children[0].focus({preventScroll:true});down()};
+$('foods').innerHTML=TREATS.map(([name,emoji,color],i)=>`<button data-i="${i}" style="background:${color}"><b>${emoji} ${name}</b>Send a ${name.toLowerCase()} treat</button>`).join('');
+$('foods').onclick=e=>{const b=e.target.closest('button');if(!b)return;food=+b.dataset.i;document.documentElement.style.setProperty('--food',TREATS[food][2]);$('p1').hidden=true;$('p2').hidden=false;extras();$('extras').children[0].focus({preventScroll:true});down()};
 function extras(){for(const b of $('extras').children){const x=+b.dataset.x,on=ext.has(x);b.setAttribute('aria-pressed',on);$('b'+x).classList.toggle('out',!on)}$('note').hidden=!ext.has(1)}
 $('extras').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=+b.dataset.x;ext.has(x)?ext.delete(x):ext.add(x);extras();if(x===2&&ext.has(2))tune(6);down()};
 $('send').onclick=async()=>{const id=run;stop();$('pack').hidden=true;add({env:1});await wait(900);if(id===run)next('See it on her phone',flip)};
@@ -160,14 +162,19 @@ const PIC='<svg viewBox="0 0 110 100" role="img" aria-label="A photo of the two 
 async function open(e){
   const id=run;e.disabled=true;e.classList.add('open');await wait(1200);if(id!==run)return;
   document.body.classList.add('warm');
+  const kind=TREATS[food][0],options=PLACES[kind];
+  add({from:'maya',text:`I get to pick where I get my ${kind.toLowerCase()}?`});
+  const selected=await ask(options.map(([name,detail])=>`${name} · ${detail}`));if(id!==run)return;
+  place=options.find(([name,detail])=>selected===`${name} · ${detail}`)[0];
+  add({from:'maya',text:`${place} it is. I'll go whenever I'm ready.`});
   const g=E('div','gift'),two=E('div','two');g.append(E('h2','',"I've got you, Maya"));
   if(ext.has(3)){const p=E('div','pic');p.innerHTML=PIC;two.append(p)}
   const n=$('note').value.trim();if(ext.has(1)&&n)two.append(E('p','words',n));if(two.children.length)g.append(two);
   if(ext.has(2)){const b=E('button','song');b.innerHTML='<span aria-hidden="true" style="display:flex;align-items:center;gap:4px;height:24px"><i style="height:12px"></i><i style="height:24px;animation-delay:.1s"></i><i style="height:16px;animation-delay:.2s"></i></span><span style="flex:1">Rainy day song</span><span class="w">Play</span>';b.onclick=()=>{if(b.classList.contains('on'))return stop();tune();b.classList.add('on');b.querySelector('.w').textContent='Stop'};g.append(b)}
-  const m=E('div','meal','Dinner is paid for');m.append(E('b','','1 meal at '+FOODS[food][0]),E('span','','You pay $0'));g.append(m);
+  const m=E('div','meal',`${kind} is on Sam`);m.append(E('b','',`${kind} at ${place}`),E('span','','Choose when to use it · demo only, no payment'));g.append(m);
   e.replaceWith(g);g.scrollIntoView({block:'start'});
   await wait(ext.size?3200:1800);if(id!==run)return;
-  next('Text Sam back',async()=>{if(await texts('maya',['omg.','calling you rn'],id)){await wait(1300);if(id!==run)return;stop();document.body.classList.add('end');$('end').hidden=false;$('end').querySelector('h1').focus({preventScroll:true})}});
+  next('Text Sam back',async()=>{if(await texts('maya',['omg.','calling you rn'],id)){await wait(1300);if(id!==run)return;stop();document.body.classList.add('end');$('endTitle').textContent=`1,200 miles apart. Same ${kind.toLowerCase()}.`;$('end').hidden=false;$('end').querySelector('h1').focus({preventScroll:true})}});
 }
 function stop(){clearTimeout(songT);audio?.close().catch(()=>{});audio=null;const b=document.querySelector('.song.on');if(b){b.classList.remove('on');b.querySelector('.w').textContent='Play'}}
 function tune(max=99){
@@ -176,6 +183,7 @@ function tune(max=99){
   songT=setTimeout(stop,(N.length*st+.6)*1000);
 }
 $('again').onclick=start;
+$('back').onclick=()=>{add({from:'maya',text:`Reddo Sam back 💗 A ${TREATS[food][0].toLowerCase()} treat is on me next.`});$('end').hidden=true;const replay=E('button','go','Play it again');replay.onclick=start;$('say').replaceChildren(replay)};
 $('rain').innerHTML=Array.from({length:22},(_,i)=>`<i style="left:${(i*37+5)%100}%;animation-delay:-${(i*.29)%1.1}s"></i>`).join('');
 window.claude?.hot?.snapshot(()=>({note:$('note').value}));
 const boot=d=>{if(d?.note!=null)$('note').value=d.note;start()};

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reddo full version</title>
-<meta name="claude:search" content="Reddo is an interactive card that sends a far-away friend dinner for a birthday, a rough day, good news, a thank you or no reason at all. A quick send takes three taps: friend, made-up restaurant, send. Or add a photo, a song and your own note. Save friends' birthdays to see a reminder when one is coming up. Then watch the envelope fly across a map, open it on your friend's phone and use the meal voucher inside, which clears the price to zero. A switch compares two versions: ordering ahead for pickup, or tapping a virtual card at the register. A chat view shows the same gift packed and opened inside a text conversation. It also works in reverse: fill out an order and ask a friend to get it. Bright flat colors, a pink envelope and confetti. Similar to a digital greeting card, party invitation or meal gift voucher.">
+<title>Reddo — a little treat from anywhere</title>
+<meta name="claude:search" content="Reddo is a visual prototype for sending coffee, lunch or dinner to a friend far away. The sender chooses a treat and spending limit, then adds a personal note, photo or song. The recipient picks a sample restaurant and when to use the gift, no scheduling or app account required. A pink envelope, birthday reminders, chat story and one-tap Reddo them back flow make the gesture feel personal. This demo does not process payments or place food orders.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Inter:wght@400;500;600&display=swap">
 <style>
 :root{color-scheme:light;--ink:#1B1726;--soft:#46415A;--pink:#E0457B;--sun:#FFC93C;--blue:#2F5BEA;--ticket:#FF6B42}
@@ -51,9 +51,13 @@ body{display:flex;flex-direction:column}main{flex:1 0 auto;width:100%;min-height
 
 <section id="home">
 <style>
-#places{display:grid;gap:10px;margin-top:4px}
-#places button{display:flex;align-items:center;justify-content:space-between;min-height:68px;padding:0 20px;border:0;border-radius:18px;text-align:left;font-size:14px;transition:transform .15s}
-#places button:hover{transform:scale(1.02)}
+#treats{display:grid;gap:10px;margin-top:4px}
+#treats button,#redeemPlaces button{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:70px;padding:10px 20px;border:0;border-radius:18px;text-align:left;font-size:15px;transition:transform .15s}
+#treats button:hover,#redeemPlaces button:hover{transform:scale(1.02)}
+#treats b,#redeemPlaces b{display:block;font:700 23px/1.2 'Bricolage Grotesque',system-ui,sans-serif}
+#treats i,#redeemPlaces i{flex:none;padding-left:16px;border-left:2px dashed var(--ink);font:700 15px/1.2 Inter,system-ui,sans-serif}
+#redeemPlaces{display:grid;gap:10px}
+#redeemPlaces button{border:2px solid var(--ink)}
 #mode{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border-radius:16px;background:#fff}
 #mode button{min-height:44px;border:0;border-radius:12px;background:none;font-size:16px;font-weight:600}
 #mode [aria-pressed=true]{background:var(--ink);color:#fff}
@@ -68,18 +72,16 @@ body{display:flex;flex-direction:column}main{flex:1 0 auto;width:100%;min-height
 #newBox{display:flex;gap:8px;margin-top:4px}#newBox button{flex:none;padding:0 20px;border:0;border-radius:14px;background:var(--ink);color:#fff;font-size:16px;font-weight:600}
 .slide button{flex:none;min-height:48px;padding:0 16px;border:2px solid var(--ink);border-radius:14px;background:#fff;font-size:15px;font-weight:600}
 .slide [aria-pressed=true]{background:var(--ink);color:#fff}
-#places b{display:block;font:700 23px/1.2 'Bricolage Grotesque',system-ui,sans-serif}
-#places i{flex:none;padding-left:18px;border-left:2px dashed var(--ink);font:700 16px/48px 'Bricolage Grotesque',system-ui,sans-serif}
 </style>
 <div id="mode" role="group" aria-label="Send or ask"><button type="button" data-m="send">Send</button><button type="button" data-m="ask">Ask</button><button type="button" data-m="chat">In a chat</button></div>
-<button type="button" id="soon" hidden><span id="soonText"></span><b>Send dinner</b></button>
+<button type="button" id="soon" hidden><span id="soonText"></span><b>Send a treat</b></button>
 <h1 id="line">It's Maya's birthday. You're 1,200 miles away.</h1>
-<p id="far" style="font-size:17px;color:var(--soft)">1,200 miles away? Take them out anyway.</p>
+<p id="far" style="font-size:17px;color:var(--soft)">No app or schedule syncing. Set the limit; they choose a place and time.</p>
 <fieldset class="f" id="whoBox"><legend>Who's it for?</legend><div id="pals" class="slide"></div><form id="newBox" hidden><label for="newPal" style="position:absolute;width:1px;height:1px;overflow:hidden">New friend's name</label><input type="text" id="newPal" maxlength="16" placeholder="Their name" autocomplete="off"><button>Add</button></form><button type="button" id="bdLink" aria-expanded="false"></button><form id="bdBox" hidden><label for="bdM">Month</label><select id="bdM"></select><label for="bdD">Day</label><select id="bdD"></select><button>Save</button></form></fieldset>
 <p id="askHelp" style="font-size:17px;color:var(--soft)" hidden>Fill out what you want, send it to someone, and they can get it for you.</p>
 <fieldset class="f" id="whyBox"><legend>What's it for?</legend><div id="why" class="slide"></div></fieldset>
-<h2 id="where" style="margin:4px 0 -8px;font-size:14px;font-weight:600">Take them out anyway. Where to?</h2>
-<div id="places"></div>
+<h2 id="where" style="margin:4px 0 -8px;font-size:14px;font-weight:600">Pick a treat. They choose where.</h2>
+<div id="treats"></div>
 </section>
 
 <section id="quick" hidden>
@@ -201,6 +203,14 @@ textarea{resize:vertical}
 <h1 id="vTitle"></h1>
 <div class="box" style="margin-top:auto"><h2>How to use it</h2><ol><li id="v1"></li><li id="v2"></li><li id="v3"></li></ol><p class="cut" id="vLimit" style="font-size:15px;color:var(--soft)"></p></div>
 <button class="go" id="payIt" style="margin-top:0"></button>
+<button class="no" id="redoBack"></button>
+</section>
+
+<section id="redeem" hidden>
+<button class="back" id="redeemBack">Back</button>
+<h1 id="redeemTitle">Where should we go?</h1>
+<p id="redeemHelp" style="font-size:17px;color:var(--soft)">Choose a place and use the gift whenever you're ready. This is a demo; no payment or order is processed.</p>
+<div id="redeemPlaces"></div>
 </section>
 
 <section id="form" hidden>
@@ -300,6 +310,10 @@ textarea{resize:vertical}
 {
 const $=i=>document.getElementById(i);
 const PLACES=[['Wing Garden','Wings','#FF6B42','meal',[['Wing combo',1449],['Extra dip',149]],['Large fries',499]],['Green Bowl Club','Salads','#8ED6A4','meal',[['Harvest salad',1395],['Lemonade',350]],['Oat cookie',295]],['Pita Parade','Mediterranean bowls','#F9AFC8','meal',[['Falafel bowl',1295],['Pita chips',350]],['Mint tea',325]],['Burrito Moon','Burritos','#A9B8FF','meal',[['Big burrito',1150],['Guacamole',295]],['Churros',395]],['Bean Street','Coffee and cake','#FFC93C','coffee',[['Iced latte',575],['Oat milk',80]],['Carrot cake',450]]];
+const TREATS=[['Coffee','coffee','☕','#FFC93C'],['Lunch','lunch','🥪','#8ED6A4'],['Dinner','dinner','🍽️','#FF6B42']];
+const categoryLabel=()=>TREATS.find(([label,key])=>key===s.category)?.[0]||'Dinner';
+const defaultPlace=category=>category==='coffee'?4:0;
+const eligiblePlaces=()=>PLACES.map((place,index)=>({place,index})).filter(({place})=>place[3]===(s.category==='coffee'?'coffee':'meal'));
 const PHOTOS=[['Beach day','#A9D8FF','#FFC93C','#F3D9A2'],['Night out','#2B2553','#FFF3C4','#4A4280'],['Sunset walk','#FFB08A','#FF6B42','#6FAE7F']];
 const SONGS=[['Piano','triangle',.28,[60,64,67,72,71,67,64,67,65,69,72,74,72,67,64,60]],['Party','square',.16,[60,60,67,67,70,67,72,67,65,65,72,72,75,72,70,67,60,67,72,79]],['Slow','sine',.46,[57,60,64,69,67,64,60,62,64,57]]];
 // [button, home line, words on the card, words when it opens, starter note, confetti]
@@ -310,7 +324,7 @@ const WHY=[
 ['Good news',n=>`${n} did it.`,'You did it!',n=>`You did it, ${n}!`,"So proud of you. We're celebrating, even from here.",1],
 ['Miss you',n=>`You miss ${n}.`,'Miss you',n=>`Miss you, ${n}`,"It's been too long. Dinner together, sort of?",0],
 ['Thank you',n=>`${n} came through for you.`,'Thank you!',n=>`Thank you, ${n}!`,"I owe you one. Here's one.",1]];
-const s={ver:'order',eat:[0,1],time:1,loc:'5th Avenue',mode:'send',picked:[0],aNote:'Long day. Feed me?',why:0,quick:true,view:'home',place:0,name:'Maya',note:'',photo:0,song:0,from:'Sam',limit:'50'};
+const s={ver:'order',eat:[0,1],time:1,loc:'5th Avenue',mode:'send',picked:[0],aNote:'Long day. Feed me?',why:0,quick:true,view:'home',place:0,category:'dinner',name:'Maya',note:'',photo:0,song:0,from:'Sam',limit:'50'};
 const TIMES=['5:30','6:30','7:30'];
 let saved={};try{saved=JSON.parse(localStorage.getItem('dinner'))||{}}catch(e){}
 const pals=Array.isArray(saved.pals)&&saved.pals.length?saved.pals.map(String).slice(0,8):['Maya','Jordan','Tess'],limits={meal:'50',coffee:'10',...saved.limits};
@@ -325,7 +339,7 @@ const sentFor=new Map(Array.isArray(saved.sentFor)?saved.sentFor:[]);
 const next=([mo,d])=>{const t=today(),on=y=>new Date(y,mo,Math.min(d,new Date(y,mo+1,0).getDate()));let x=on(t.getFullYear());if(x<t)x=on(t.getFullYear()+1);return{key:x.getFullYear()+'-'+mo+'-'+d,days:Math.round((x-t)/864e5)}};
 const soonest=()=>[...bdays].map(([n,d])=>({n,...next(d)})).filter(x=>x.days<=7&&sentFor.get(x.n)!==x.key).sort((a,b)=>a.days-b.days)[0];
 const store=()=>{try{localStorage.setItem('dinner',JSON.stringify({pals,limits,from:s.from,bdays:[...bdays],sentFor:[...sentFor]}))}catch(e){}};
-const keep=()=>{const n=s.name.trim();if(n){const i=pals.indexOf(n);if(i>=0)pals.splice(i,1);pals.unshift(n);pals.length=Math.min(pals.length,8)}limits[PLACES[s.place][3]]=s.limit;if(WHY[s.why][0]==='Birthday'&&bdays.has(n))sentFor.set(n,next(bdays.get(n)).key);store()};
+const keep=()=>{const n=s.name.trim();if(n){const i=pals.indexOf(n);if(i>=0)pals.splice(i,1);pals.unshift(n);pals.length=Math.min(pals.length,8)}limits[s.category==='coffee'?'coffee':'meal']=s.limit;if(WHY[s.why][0]==='Birthday'&&bdays.has(n))sentFor.set(n,next(bdays.get(n)).key);store()};
 let mine='',audio,songT,openT;
 const pic=([n,sky,sun,land])=>`<svg viewBox="0 0 110 110" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${n}"><rect width="110" height="110" fill="${sky}"/><circle cx="88" cy="23" r="13" fill="${sun}"/><rect y="78" width="110" height="32" fill="${land}"/><path d="M17 110V82a18 18 0 0 1 36 0V110z" fill="#2F5BEA"/><circle cx="35" cy="52" r="14" fill="#7A4A2E"/><path d="M53 110V88a18 18 0 0 1 36 0V110z" fill="#E0457B"/><circle cx="71" cy="58" r="14" fill="#C98B5E"/><path d="M30 57q5 5 10 0M66 63q5 5 10 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>`;
 const photoHTML=()=>s.photo===3&&mine?`<img src="${mine}" alt="Your photo">`:pic(PHOTOS[s.photo]||PHOTOS[0]);
@@ -353,27 +367,31 @@ function paint(){
   $('askHelp').hidden=!ask;$('whyBox').hidden=$('whoBox').hidden=$('far').hidden=ask;
   const up=soonest(),bd=bdays.get(s.name);$('soon').hidden=ask||!up;
   if(up)$('soonText').textContent=`${up.n}'s birthday is ${up.days===0?'today':up.days===1?'tomorrow':'in '+up.days+' days'}`;
-  $('bdLink').textContent=bd?`${who}'s birthday: ${MON[bd[0]]} ${bd[1]}. Change`:`Add ${who}'s birthday`;$('bdLink').hidden=!s.name.trim();$('where').textContent=ask?'What are you craving?':'Where to?';
+  $('bdLink').textContent=bd?`${who}'s birthday: ${MON[bd[0]]} ${bd[1]}. Change`:`Add ${who}'s birthday`;$('bdLink').hidden=!s.name.trim();$('where').textContent=ask?'What kind of treat are you craving?':'Pick a treat. They choose where.';
   $('pals').innerHTML='';for(const n of pals){const b=document.createElement('button');b.type='button';b.textContent=b.dataset.n=n;b.setAttribute('aria-pressed',n===s.name);$('pals').append(b)}
   $('pals').insertAdjacentHTML('beforeend','<button type="button" data-new="1">+ New</button>');
+  $('treats').innerHTML=TREATS.map(([label,kind,emoji,color])=>`<button type="button" data-kind="${kind}" style="background:${color}"><span><b>${emoji} ${label}'s on me</b>They choose where and when</span><i>Choose</i></button>`).join('');
   const bday=W[0]==='Birthday',plain=s.quick&&!bday;$('pola').hidden=$('play').hidden=plain;$('said').style.fontSize=plain?'30px':'';$('qExtra').hidden=!bday;$('special').textContent=bday?'Use your own photo, song or note':'Add a photo, song or your own note';
   $('mode').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===s.mode));
-  document.querySelectorAll('#places i').forEach(e=>e.textContent=ask?'Order':'1 '+PLACES[e.closest('button').dataset.i][3]);$('front').textContent=W[2];$('hello').textContent=W[3](who);$('bits').hidden=!W[5];
+  $('front').textContent=W[2];$('hello').textContent=W[3](who);$('bits').hidden=!W[5];
   document.querySelectorAll('.who').forEach(e=>e.textContent=who);
   $('whose').textContent=['got','open','voucher','form','wallet','paid','askOpen'].includes(s.view)?who+"'s phone":'Your phone';
 
   const[n,,c,item,menu,extra]=PLACES[s.place];
   document.documentElement.style.setProperty('--ticket',c);
+  $('redeemPlaces').innerHTML=eligiblePlaces().map(({place,index})=>`<button type="button" data-i="${index}" style="background:${place[2]}"><span><b>${place[0]}</b>${place[1]}</span><i>Choose</i></button>`).join('');
   $('pola').innerHTML=photoHTML();$('said').textContent=s.note;$('song').textContent=SONGS[s.song][0];
   const from=s.from.trim()||'Your friend',L=Number(s.limit),m=c=>c?'$'+(c/100).toFixed(2):'$0',T=(id,t)=>$(id).textContent=t;
-  const steps=item==='coffee'?[5,10,15]:[25,50,75],fee=item==='coffee'?100:200;
+  T('redeemTitle',`Where should ${who} get their ${categoryLabel().toLowerCase()}?`);T('redeemHelp',`Pick a place for this ${categoryLabel().toLowerCase()} gift. ${from} set the limit; you choose when to use it.`);
+  const steps=s.category==='coffee'?[5,10,15]:[25,50,75],fee=s.category==='coffee'?100:200;
   document.querySelectorAll('#limits button').forEach(b=>b.remove());
   $('limits').insertAdjacentHTML('beforeend',steps.map(v=>`<button type="button" data-v="${v}" aria-pressed="${v===L}">$${v}</button>`).join(''));
   $('seal').disabled=!s.name.trim()||!(L>0);
-  T('limitHelp',L>0?`You only pay what they spend, up to $${L}, plus a ${m(fee)} fee.`:'Set a limit to send it.');
-  const what=`1 ${item} at ${n}`,full=[...menu,extra],ahead=s.ver==='order',buy=ahead?full.filter((_,i)=>s.eat.includes(i)):menu,sub=buy.reduce((a,x)=>a+x[1],0),tax=Math.round(sub*.095),total=sub+tax,off=Math.min(total,L*100),owe=total-off;
-  T('t1',item==='coffee'?"Coffee's on me":"Dinner's on me");T('t2',what);T('use','Open my '+item);
-  T('gTitle',`${who}, ${from} reddo'd you`);T('qSend','Reddo '+who);T('vFrom',`${from} reddo'd you`);T('vTitle',what);T('v1',ahead?'Tell us what you want and when.':`Add this to your phone's wallet.`);T('v2',ahead?`We place it at ${n} for you.`:`Order anything at any ${n}.`);T('v3',ahead?'Pick it up. You pay $0.':'Tap your phone. The price is cleared.');T('vLimit',`Covers up to $${L}, tax included.`);T('payIt',ahead?'Pick my food':'Add to my wallet');
+  T('limitHelp',L>0?`Demo only: a $${L} spending limit. No payment or order is processed.`:'Set a limit to send it.');
+  const what=`${categoryLabel()} at ${n}`,full=[...menu,extra],ahead=s.ver==='order',buy=ahead?full.filter((_,i)=>s.eat.includes(i)):menu,sub=buy.reduce((a,x)=>a+x[1],0),tax=Math.round(sub*.095),total=sub+tax,off=Math.min(total,L*100),owe=total-off;
+  T('t1',`${categoryLabel()}'s on me`);T('t2',`${categoryLabel()} gift`);T('use','Pick my restaurant');
+  T('gTitle',`${who}, ${from} reddo'd you`);T('qSend','Reddo '+who);T('vFrom',`${from} reddo'd you`);T('vTitle',`${categoryLabel()} at ${n}`);T('v1',`Pick anything on the menu at the place you chose.`);T('v2',`Use it whenever you're ready. No coordinating schedules.`);T('v3',`Your gift limit is $${L}.`);T('vLimit',`Demo only: no payment or order is processed.`);T('payIt','Choose what to get');
+  T('redoBack',`Reddo ${from} back 💗`);$('redoBack').hidden=ask;
   document.querySelectorAll('#ver button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===s.ver));$('ver').hidden=s.mode==='ask';
   $('eat').innerHTML=full.map((x,i)=>{const on=s.eat.includes(i);return`<button type="button" data-i="${i}" aria-pressed="${on}"><span>${x[0]}</span><span>${m(x[1])}</span><small>${on?'Added':'Add'}</small></button>`}).join('');
   $('times').innerHTML=TIMES.map((t,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===s.time}">${t}</button>`).join('');
@@ -389,8 +407,8 @@ function paint(){
   T('aTitle',`What do you want from ${n}?`);T('aTotal',m(aSum));$('askSend').disabled=!got.length||!s.name.trim();
   T('oTitle',`${from} wants ${n}`);T('oNote',s.aNote);T('oPlace',from+"'s order");T('oFee',m(fee));T('oPay',m(aSum+fee));T('yes','Get it for '+from);
   T('back1',`Reddo ${who} back`);T('yTitle',`${who} got you ${n}`);T('yText',`It's paid for, ${from}. Go pick it up.`);T('nTitle',`${who} can't this time`);
-  T('qTitle',what);T('qNote',s.note);$('qNote').hidden=!s.note.trim();T('qFrom',`To ${who}, from ${from}`);T('qHelp',`Up to $${L}, plus a ${m(fee)} fee. You only pay what they spend.`);
-  T('dTitle',`${who} used your ${item}`);T('dWhat',what);T('dCost',m(off));T('dFee',m(fee));T('dPaid',m(off+fee));T('dSaved',L*100>off?`Your limit was $${L}. You were only charged for what they got.`:'');
+  T('qTitle',`${categoryLabel()} gift`);T('qNote',s.note);$('qNote').hidden=!s.note.trim();T('qFrom',`To ${who}, from ${from}`);T('qHelp',`Demo only: up to $${L}. They choose a restaurant and when to use it.`);
+  T('dTitle',`${who} used your ${categoryLabel().toLowerCase()} gift`);T('dWhat',what);T('dCost',m(off));T('dFee',m(fee));T('dPaid',m(off+fee));T('dSaved',L*100>off?`Your limit was $${L}. You were only charged for what they got.`:'');
 }
 function fly(){
   const m=$('mail'),end=()=>m.setAttribute('transform','translate(284 74)');
@@ -401,13 +419,13 @@ function fly(){
 }
 function show(v){
   stop();clearTimeout(openT);s.view=v;document.body.dataset.view=v;$('got').classList.remove('opening');$('env').disabled=false;$('wallet').classList.remove('tapped');$('tap').disabled=false;
-  for(const id of['home','quick','pack','sent','got','open','voucher','form','wallet','paid','done','askMenu','askOpen','askYes','askNo'])$(id).hidden=id!==v;
+  for(const id of['home','quick','pack','sent','got','open','redeem','voucher','form','wallet','paid','done','askMenu','askOpen','askYes','askNo'])$(id).hidden=id!==v;
   paint();scrollTo(0,0);if(v==='sent')fly();
   if(started){const h=$(v).querySelector('h1');h.tabIndex=-1;h.style.outline='none';h.focus({preventScroll:true})}
 }
 let started=false;
-$('places').innerHTML=PLACES.map(([n,f,c],i)=>`<button type="button" data-i="${i}" style="background:${c}"><span><b>${n}</b>${f}</span><i>Pack it</i></button>`).join('');
-$('places').onclick=e=>{const b=e.target.closest('button');if(b){s.eat=[0,1];s.place=+b.dataset.i;$('limit').value=s.limit=limits[PLACES[s.place][3]];if(s.mode==='ask'){s.picked=[0];show('askMenu')}else{s.quick=true;show('quick')}}};
+$('treats').onclick=e=>{const b=e.target.closest('button');if(!b)return;s.category=b.dataset.kind;s.place=defaultPlace(s.category);s.eat=[0,1];$('limit').value=s.limit=limits[PLACES[s.place][3]];if(s.mode==='ask'){s.picked=[0];show('askMenu')}else{s.quick=true;show('quick')}};
+$('redeemPlaces').onclick=e=>{const b=e.target.closest('button');if(!b)return;s.place=+b.dataset.i;show('voucher')};
 $('why').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;setWhy(i);$('why').children[i].focus()};
 $('photos').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(i===3&&(!mine||s.photo===3))return $('file').click();s.photo=i;choices()};
 $('file').onchange=e=>{
@@ -429,7 +447,7 @@ const bdOpen=o=>{$('bdBox').hidden=!o;$('bdLink').setAttribute('aria-expanded',o
 $('bdM').innerHTML=MON.map((x,i)=>`<option value="${i}">${x}</option>`).join('');dayList();$('bdM').onchange=dayList;
 $('bdLink').onclick=()=>{const o=$('bdBox').hidden;if(o){const[a,b]=bdays.get(s.name)||[0,1];$('bdM').value=a;dayList();$('bdD').value=b}bdOpen(o);if(o)$('bdM').focus()};
 $('bdBox').onsubmit=e=>{e.preventDefault();bdays.set(s.name,[+$('bdM').value,+$('bdD').value]);store();bdOpen(false);paint();$('bdLink').focus()};
-$('soon').onclick=()=>{const u=soonest();if(!u)return;pick(u.n);setWhy(WHY.findIndex(w=>w[0]==='Birthday'));$('why').scrollLeft=0;$('where').scrollIntoView({block:'start',behavior:calm()?'auto':'smooth'});$('places').querySelector('button').focus({preventScroll:true})};
+$('soon').onclick=()=>{const u=soonest();if(!u)return;pick(u.n);setWhy(WHY.findIndex(w=>w[0]==='Birthday'));$('why').scrollLeft=0;$('where').scrollIntoView({block:'start',behavior:calm()?'auto':'smooth'});$('treats').querySelector('button').focus({preventScroll:true})};
 const pick=n=>{bdOpen(false);s.name=$('name').value=$('aName').value=n;paint()};
 $('pals').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.new){$('newBox').hidden=false;$('newPal').focus();return}pick(b.dataset.n);[...$('pals').children].find(x=>x.dataset.n===s.name)?.focus()};
 $('newBox').onsubmit=e=>{e.preventDefault();const n=$('newPal').value.trim();if(!n)return;if(!pals.includes(n))pals.unshift(n);$('newPal').value='';$('newBox').hidden=true;pick(n);store();$('pals').scrollLeft=0};
@@ -448,7 +466,9 @@ $('yes').onclick=()=>show('askYes');$('no').onclick=()=>show('askNo');
 $('back1').onclick=()=>{s.mode='send';show('home')};$('retry').onclick=()=>show('askMenu');
 $('limit').oninput=e=>{e.target.value=s.limit=e.target.value.replace(/\D/g,'');paint()};
 $('limits').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(!v)return;$('limit').value=s.limit=v;paint();$('limits').querySelector(`[data-v="${v}"]`).focus()};
-$('use').onclick=()=>show('voucher');
+$('use').onclick=()=>show('redeem');
+$('redeemBack').onclick=()=>show('open');
+$('redoBack').onclick=()=>{const recipient=s.name;s.name=$('name').value=$('aName').value=s.from.trim()||'Your friend';s.from=$('from').value=$('aFrom').value=recipient;s.mode='send';s.quick=true;show('home')};
 $('payIt').onclick=()=>show(s.ver==='order'?'form':'wallet');
 $('ver').onclick=e=>{const b=e.target.closest('button');if(!b)return;s.ver=b.dataset.v;['form','wallet','paid','done'].includes(s.view)?show('voucher'):paint()};
 $('formBack').onclick=()=>show('voucher');$('place').onclick=()=>show('paid');
@@ -460,7 +480,7 @@ $('thank').onclick=()=>show('done');
 $('again').onclick=()=>show('home');
 const C=['#E0457B','#2F5BEA','#FF6B42','#1B1726','#5DB97B'];
 $('bits').innerHTML=Array.from({length:13},(_,i)=>`<i style="right:${(i*37)%92}px;top:${(i*61)%165-14}px;width:${9+i%3*6}px;background:${C[i%5]};rotate:${i*53%180}deg;animation-delay:${i%7*.07}s"></i>`).join('');
-const start=d=>{if(d&&PLACES[d.place]&&WHY[d.why]&&$(d.view)&&Array.isArray(d.picked)&&Array.isArray(d.eat)){Object.assign(s,d);if(s.photo===3)s.photo=0;$('name').value=$('aName').value=s.name;$('aNote').value=s.aNote;$('loc').value=s.loc;$('note').value=s.note;$('from').value=$('aFrom').value=s.from;$('limit').value=s.limit}else{s.note=$('note').value=WHY[s.why][4];$('name').value=$('aName').value=s.name;$('from').value=$('aFrom').value=s.from}choices();show(s.view);started=true;$('why').scrollLeft=$('why').querySelector('[aria-pressed=true]').offsetLeft-140};
+const start=d=>{if(d&&PLACES[d.place]&&WHY[d.why]&&$(d.view)&&Array.isArray(d.picked)&&Array.isArray(d.eat)){Object.assign(s,d);if(!TREATS.some(([,kind])=>kind===s.category))s.category=PLACES[s.place][3]==='coffee'?'coffee':'dinner';if(s.photo===3)s.photo=0;$('name').value=$('aName').value=s.name;$('aNote').value=s.aNote;$('loc').value=s.loc;$('note').value=s.note;$('from').value=$('aFrom').value=s.from;$('limit').value=s.limit}else{s.note=$('note').value=WHY[s.why][4];$('name').value=$('aName').value=s.name;$('from').value=$('aFrom').value=s.from}choices();show(s.view);started=true;$('why').scrollLeft=$('why').querySelector('[aria-pressed=true]').offsetLeft-140};
 window.claude?.hot?.snapshot(()=>({...s}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
