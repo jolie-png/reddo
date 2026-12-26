@@ -1,489 +1,280 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reddo — a little treat from anywhere</title>
-<meta name="claude:search" content="Reddo is a visual prototype for sending coffee, lunch or dinner to a friend far away. The sender chooses a treat and spending limit, then adds a personal note, photo or song. The recipient picks a sample restaurant and when to use the gift, no scheduling or app account required. A pink envelope, birthday reminders, chat story and one-tap Reddo them back flow make the gesture feel personal. This demo does not process payments or place food orders.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Inter:wght@400;500;600&display=swap">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reddo — A little kindness goes a long way</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;600;800&display=swap">
 <style>
-:root{color-scheme:light;--ink:#1B1726;--soft:#46415A;--pink:#E0457B;--sun:#FFC93C;--blue:#2F5BEA;--ticket:#FF6B42}
-*{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
-html,body{height:100%}
-body{margin:0;background:#CFE0FA;color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;overflow-x:clip;transition:background .4s}
-body[data-view=got]{background:var(--sun)}
-body[data-view=open]{background:#FFE3A1}
-body[data-view=askYes],body[data-view=voucher]{background:var(--ticket)}
-main{position:relative;max-width:460px;min-height:100%;margin:0 auto;padding:16px 20px 24px;display:flex;flex-direction:column}
-section{flex:1;display:flex;flex-direction:column;gap:16px;position:relative}
-h1{margin:0;font:800 clamp(38px,12vw,50px)/.98 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
-p{margin:0}
-#top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;font-size:14px;font-weight:600}
-#top b{font:800 30px/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.05em}
-button,.up{font-family:inherit;color:inherit;cursor:pointer}
-button:disabled{cursor:default}
-:focus-visible,input:focus-visible+.up{outline:3px solid var(--blue);outline-offset:2px}
-.go{flex:none;min-height:60px;margin-top:auto;border:0;border-radius:18px;background:var(--ink);color:#fff;font:700 20px 'Bricolage Grotesque',system-ui,sans-serif}
-.go:disabled{background:#6B667C}
-.back{align-self:flex-start;min-height:44px;padding:0;border:0;background:none;font-weight:600;font-size:16px;text-decoration:underline;margin-bottom:-10px}
-.f{display:flex;flex-direction:column;gap:7px;margin:0;padding:0;border:0}
-.f label,.f legend{font-size:14px;font-weight:600;padding:0}
-.f legend{margin-bottom:7px}
-@keyframes pop{from{opacity:0;transform:scale(.6) translateY(30px)}}
-@keyframes drop{from{transform:translateY(-460px) rotate(-260deg)}}
-@keyframes beat{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
-@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-2deg)}75%{transform:rotate(2deg)}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body data-view="home">
-<style>
-#ver{background:var(--ink);color:#fff;padding:8px 20px}
-#ver div{max-width:420px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:6px}
-#ver button{min-height:44px;border:0;border-radius:12px;background:none;color:#fff;font-size:15px;font-weight:600}
-#ver [aria-pressed=true]{background:#fff;color:var(--ink)}
-body{display:flex;flex-direction:column}main{flex:1 0 auto;width:100%;min-height:0}
-</style>
-<div id="ver"><div role="group" aria-label="Version"><button type="button" data-v="order">1. Order ahead</button><button type="button" data-v="card">2. Virtual card</button></div></div>
-<main>
-<div id="top"><b>reddo</b><span id="whose">Your phone</span></div>
-
-<section id="home">
-<style>
-#treats{display:grid;gap:10px;margin-top:4px}
-#treats button,#redeemPlaces button{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:70px;padding:10px 20px;border:0;border-radius:18px;text-align:left;font-size:15px;transition:transform .15s}
-#treats button:hover,#redeemPlaces button:hover{transform:scale(1.02)}
-#treats b,#redeemPlaces b{display:block;font:700 23px/1.2 'Bricolage Grotesque',system-ui,sans-serif}
-#treats i,#redeemPlaces i{flex:none;padding-left:16px;border-left:2px dashed var(--ink);font:700 15px/1.2 Inter,system-ui,sans-serif}
-#redeemPlaces{display:grid;gap:10px}
-#redeemPlaces button{border:2px solid var(--ink)}
-#mode{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border-radius:16px;background:#fff}
-#mode button{min-height:44px;border:0;border-radius:12px;background:none;font-size:16px;font-weight:600}
-#mode [aria-pressed=true]{background:var(--ink);color:#fff}
-#home .slide{display:flex;gap:8px;overflow-x:auto;margin:0 -20px;padding:3px 20px;scrollbar-width:none;scroll-padding:0 20px}
-#home .slide::-webkit-scrollbar{display:none}
-#soon{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 12px 10px 18px;border:0;border-radius:18px;background:var(--pink);color:#fff;text-align:left;font:700 19px/1.15 'Bricolage Grotesque',system-ui,sans-serif}
-#soon span{flex:1;overflow-wrap:anywhere}#soon b{flex:none;padding:12px 14px;border-radius:12px;background:#fff;color:var(--ink);font:600 15px Inter,system-ui,sans-serif}
-#bdLink{align-self:flex-start;min-height:44px;padding:0;border:0;background:none;font-size:15px;font-weight:600;text-decoration:underline;text-align:left;margin-bottom:-8px}
-#bdBox{display:flex;flex-wrap:wrap;gap:8px}#bdBox label{position:absolute;width:1px;height:1px;overflow:hidden}
-#bdBox select{flex:1;min-height:52px;padding:0 12px;border:2px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);font:500 16px Inter,system-ui,sans-serif}
-#bdBox button{min-height:52px;padding:0 18px;border:0;border-radius:14px;background:var(--ink);color:#fff;font-size:16px;font-weight:600}
-#newBox{display:flex;gap:8px;margin-top:4px}#newBox button{flex:none;padding:0 20px;border:0;border-radius:14px;background:var(--ink);color:#fff;font-size:16px;font-weight:600}
-.slide button{flex:none;min-height:48px;padding:0 16px;border:2px solid var(--ink);border-radius:14px;background:#fff;font-size:15px;font-weight:600}
-.slide [aria-pressed=true]{background:var(--ink);color:#fff}
-</style>
-<div id="mode" role="group" aria-label="Send or ask"><button type="button" data-m="send">Send</button><button type="button" data-m="ask">Ask</button><button type="button" data-m="chat">In a chat</button></div>
-<button type="button" id="soon" hidden><span id="soonText"></span><b>Send a treat</b></button>
-<h1 id="line">It's Maya's birthday. You're 1,200 miles away.</h1>
-<p id="far" style="font-size:17px;color:var(--soft)">No app or schedule syncing. Set the limit; they choose a place and time.</p>
-<fieldset class="f" id="whoBox"><legend>Who's it for?</legend><div id="pals" class="slide"></div><form id="newBox" hidden><label for="newPal" style="position:absolute;width:1px;height:1px;overflow:hidden">New friend's name</label><input type="text" id="newPal" maxlength="16" placeholder="Their name" autocomplete="off"><button>Add</button></form><button type="button" id="bdLink" aria-expanded="false"></button><form id="bdBox" hidden><label for="bdM">Month</label><select id="bdM"></select><label for="bdD">Day</label><select id="bdD"></select><button>Save</button></form></fieldset>
-<p id="askHelp" style="font-size:17px;color:var(--soft)" hidden>Fill out what you want, send it to someone, and they can get it for you.</p>
-<fieldset class="f" id="whyBox"><legend>What's it for?</legend><div id="why" class="slide"></div></fieldset>
-<h2 id="where" style="margin:4px 0 -8px;font-size:14px;font-weight:600">Pick a treat. They choose where.</h2>
-<div id="treats"></div>
-</section>
-
-<section id="quick" hidden>
-<style>
-#qCard{margin:auto 0;padding:26px 24px;border-radius:26px;background:var(--ticket);display:flex;flex-direction:column;gap:18px}
-#qCard h1{font-size:clamp(44px,14vw,62px);line-height:.92;letter-spacing:-.03em}
-#qNote{padding-top:18px;border-top:2px dashed var(--ink);font:700 22px/1.2 'Bricolage Grotesque',system-ui,sans-serif;overflow-wrap:anywhere}
-.no{align-self:center;min-height:44px;border:0;background:none;font-size:16px;font-weight:600;text-decoration:underline}
-</style>
-<button class="back" id="qBack">Back</button>
-<div id="qCard"><h1 id="qTitle"></h1><p id="qNote"></p><p id="qFrom" style="font-weight:600"></p></div>
-<p id="qExtra" style="font-weight:600" hidden>Birthday cards come with a picture, a song and confetti.</p>
-<p id="qHelp" style="color:var(--soft)"></p>
-<button class="go" id="qSend" style="margin-top:0">Send it</button>
-<button class="no" id="special">Add a photo, song or your own note</button>
-</section>
-
-<section id="pack" hidden>
-<style>
-.f input[type=text],textarea{width:100%;min-height:52px;padding:13px 16px;border:2px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);font:500 16px/1.4 Inter,system-ui,sans-serif}
-textarea{resize:vertical}
-#photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-#photos button,.up{display:block;aspect-ratio:1;padding:5px;border:3px solid #fff;border-radius:14px;background:#fff;overflow:hidden}
-#photos [aria-pressed=true]{border-color:var(--ink)}
-#photos svg,#photos img{display:block;width:100%;height:100%;object-fit:cover;border-radius:7px}
-.up{display:grid;place-items:center;border:2px dashed var(--ink);background:none;text-align:center;font-size:14px;font-weight:600;line-height:1.2}
-#file{position:absolute;opacity:0;width:1px;height:1px}
-#limits{display:grid;grid-template-columns:1.2fr repeat(3,minmax(0,1fr));gap:8px}
-#limits button{min-height:52px;border:2px solid var(--ink);border-radius:14px;background:#fff;font-size:16px;font-weight:600}
-#limits [aria-pressed=true]{background:var(--ink);color:#fff}
-#amt{position:relative}#amt span{position:absolute;left:15px;line-height:52px;font-weight:600}#amt input{padding-left:29px;font-weight:600}
-#songs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-#songs button{min-height:52px;border:2px solid var(--ink);border-radius:14px;background:#fff;font-size:16px;font-weight:600}
-#songs [aria-pressed=true]{background:var(--ink);color:#fff}
-</style>
-<button class="back" id="toHome">Back</button>
-<h1>Pack the card</h1>
-<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px"><div class="f"><label for="name">Who's it for?</label><input type="text" id="name" maxlength="16" value="Maya" autocomplete="off"></div><div class="f"><label for="from">Your name</label><input type="text" id="from" maxlength="16" value="Sam" autocomplete="off"></div></div>
-<div class="f"><label for="note">Your note</label><textarea id="note" rows="2" maxlength="120">Wish I was there. Eat something good for me.</textarea></div>
-<fieldset class="f"><legend>A photo of you two</legend><div id="photos"></div><input type="file" id="file" accept="image/*" tabindex="-1" aria-hidden="true"><p id="photoMsg" role="status" style="font-size:14px;color:var(--soft)">Your own photo stays in this browser.</p></fieldset>
-<fieldset class="f"><legend>A song (tap to hear it)</legend><div id="songs"></div></fieldset>
-<fieldset class="f"><legend>Set your limit</legend><div id="limits"><div id="amt"><span aria-hidden="true">$</span><input type="text" id="limit" inputmode="numeric" maxlength="3" value="50" aria-label="Limit in dollars" autocomplete="off"></div></div><p id="limitHelp" style="font-size:15px;color:var(--soft)"></p></fieldset>
-<button class="go" id="seal">Seal it and send</button>
-</section>
-
-<section id="sent" hidden>
-<style>
-#map{position:relative;border-radius:24px;overflow:hidden;background:#A9C8F5;aspect-ratio:350/400}
-#map svg{display:block;width:100%;height:100%}
-#map text{font:600 16px Inter,system-ui,sans-serif;fill:var(--ink)}
-</style>
-<h1>On its way to <span class="who">Maya</span></h1>
-<div id="map"><svg viewBox="0 0 350 400" role="img" aria-label="An envelope flying across a map to your friend">
-<path d="M0 262C70 222 110 282 170 248S300 202 350 238V400H0z" fill="#8ED6A4"/><path d="M0 300C80 270 150 330 230 296S320 280 350 300V400H0z" fill="#6FC08A"/><path d="M196 0H350V136C310 166 262 144 240 112S202 46 196 0z" fill="#8ED6A4"/>
-<path d="M62 312C90 172 190 100 284 106" fill="none" stroke="#1B1726" stroke-width="3" stroke-dasharray="3 11" stroke-linecap="round"/>
-<circle cx="62" cy="312" r="9" fill="#1B1726"/><circle cx="284" cy="106" r="9" fill="#1B1726"/><text x="62" y="346" text-anchor="middle">You</text><text x="284" y="138" text-anchor="middle" class="who">Maya</text>
-<g id="mail" transform="translate(284 74)"><rect x="-34" y="-23" width="68" height="46" rx="7" fill="#E0457B"/><path d="M-32-18L0 5L32-18" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></g></svg></div>
-<button class="go" id="toGot">See it on their phone</button>
-</section>
-
-<section id="got" hidden>
-<style>
-#got{align-items:center;justify-content:center;gap:48px;text-align:center}
-#got h1,#got p{transition:opacity .25s}
-#env{position:relative;width:310px;height:210px;max-width:100%;padding:0;border:0;background:none;perspective:900px;animation:wiggle 1s 3}
-#env>*{position:absolute;left:0;top:0}
-#env .in{inset:0;border-radius:18px;background:#A82A58}
-#env .card{left:18px;right:18px;top:14px;height:180px;padding-top:22px;border-radius:12px;background:#fff;z-index:1;font:800 30px/1 'Bricolage Grotesque',system-ui,sans-serif;transition:transform .6s cubic-bezier(.2,.9,.3,1.2) .45s}
-#env .front{z-index:2;width:310px}
-#env .flap{z-index:3;width:310px;transform-origin:50% 0;transition:transform .5s ease-in,z-index 0s .25s}
-.opening .card{transform:translateY(-110px)}
-.opening .flap{transform:rotateX(180deg);z-index:0!important}
-.opening h1,.opening p{opacity:0}
-</style>
-<h1 id="gTitle"></h1>
-<button id="env" aria-label="Open your card"><span class="in"></span><span class="card" id="front">Happy birthday!</span>
-<svg class="front" viewBox="0 0 310 210" aria-hidden="true"><path d="M0 18L155 128L310 18V192a18 18 0 0 1-18 18H18a18 18 0 0 1-18-18z" fill="#E0457B"/></svg>
-<svg class="flap" viewBox="0 0 310 140" aria-hidden="true"><path d="M0 18a18 18 0 0 1 18-18H292a18 18 0 0 1 18 18L168 130q-13 10-26 0z" fill="#F26A9A"/><circle cx="155" cy="112" r="21" fill="#FFC93C"/><path d="M155 122c-14-9-11-19-5-19q4 0 5 5q1-5 5-5c6 0 9 10-5 19z" fill="#1B1726"/></svg></button>
-<p style="font-size:18px;font-weight:600">Tap to open</p>
-</section>
-
-<section id="open" hidden>
-<style>
-#open>*{animation:pop .5s backwards}
-#open h1{font-size:clamp(42px,14vw,58px);line-height:.92;padding-right:60px}
-#two{display:flex;align-items:center;gap:16px;animation-delay:.25s!important}
-#pola{flex:none;width:48%;padding:10px 10px 28px;background:#fff;border-radius:4px;rotate:-4deg}
-#pola svg,#pola img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
-#said{flex:1;font:700 21px/1.2 'Bricolage Grotesque',system-ui,sans-serif;overflow-wrap:anywhere;white-space:pre-line}
-#play{flex:none;display:flex;align-items:center;gap:14px;min-height:68px;padding:0 18px;border:0;border-radius:18px;background:var(--ink);color:#fff;font-size:17px;font-weight:600;text-align:left;animation-delay:.6s}
-#play i{width:5px;border-radius:3px;background:var(--sun)}
-#play.on i{animation:beat .45s infinite alternate}
-#ticket{flex:none;padding:20px 22px;border-radius:24px;background:var(--ticket);animation-delay:.85s}
-#ticket b{display:block;margin-top:4px;font:800 38px/.98 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.02em}
-#open .go{animation-delay:1.1s}
-#bits{position:absolute;inset:0;animation:none;pointer-events:none}
-#bits i{position:absolute;height:9px;border-radius:2px;animation:drop 1.1s cubic-bezier(.2,.8,.4,1) backwards}
-</style>
-<div id="bits" aria-hidden="true"></div>
-<h1 id="hello">Happy birthday, Maya!</h1>
-<div id="two"><div id="pola"></div><p id="said"></p></div>
-<button id="play" aria-pressed="false"><span aria-hidden="true" style="display:flex;align-items:center;gap:4px;height:26px"><i style="height:14px"></i><i style="height:26px;animation-delay:.12s"></i><i style="height:18px;animation-delay:.24s"></i><i style="height:22px;animation-delay:.36s"></i></span><span id="song" style="flex:1"></span><span id="playWord">Play</span></button>
-<div id="ticket"><span style="font-weight:600" id="t1"></span><b id="t2"></b></div>
-<button class="go" id="use">Use my meal</button>
-</section>
-
-<section id="voucher" hidden>
-<style>
-#voucher h1{font-size:clamp(52px,17vw,74px);line-height:.92;letter-spacing:-.03em}
-.box{background:#fff;border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:12px}
-.box h2{margin:0;font:700 22px/1.15 'Bricolage Grotesque',system-ui,sans-serif}
-.box ol{margin:0;padding-left:20px;display:grid;gap:6px}
-.cut{padding-top:14px;border-top:2px dashed var(--ink)}
-.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.row b{font:800 56px/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.03em}
-.off{margin:0 -10px;padding:10px;border-radius:12px;background:var(--ticket);font-weight:600}
-</style>
-<p style="font-size:18px;font-weight:600" id="vFrom"></p>
-<h1 id="vTitle"></h1>
-<div class="box" style="margin-top:auto"><h2>How to use it</h2><ol><li id="v1"></li><li id="v2"></li><li id="v3"></li></ol><p class="cut" id="vLimit" style="font-size:15px;color:var(--soft)"></p></div>
-<button class="go" id="payIt" style="margin-top:0"></button>
-<button class="no" id="redoBack"></button>
-</section>
-
-<section id="redeem" hidden>
-<button class="back" id="redeemBack">Back</button>
-<h1 id="redeemTitle">Where should we go?</h1>
-<p id="redeemHelp" style="font-size:17px;color:var(--soft)">Choose a place and use the gift whenever you're ready. This is a demo; no payment or order is processed.</p>
-<div id="redeemPlaces"></div>
-</section>
-
-<section id="form" hidden>
-<button class="back" id="formBack">Back</button>
-<h1>What are you getting?</h1>
-<div id="eat"></div>
-<div class="f"><label for="loc" id="locL"></label><input type="text" id="loc" maxlength="60" value="5th Avenue" autocomplete="off"></div>
-<fieldset class="f"><legend>Pickup time</legend><div id="times"></div></fieldset>
-<div style="margin-top:auto"><div class="row"><span style="font-weight:600">Total with tax</span><b id="fTotal" style="font-size:38px"></b></div><p id="fHelp" role="status" style="font-size:15px;color:var(--soft);margin-top:6px"></p></div>
-<button class="go" id="place" style="margin-top:0">Order it</button>
-</section>
-
-<section id="wallet" hidden>
-<style>
-#eat{display:grid;gap:10px}
-#eat button{display:flex;align-items:center;gap:14px;min-height:64px;padding:0 18px;border:2px solid var(--ink);border-radius:18px;background:#fff;font-size:17px;font-weight:600;text-align:left}
-#eat button>span:first-child{flex:1}#eat [aria-pressed=true]{background:var(--ticket)}#eat small{width:46px;text-align:right;font-size:14px}
-#times{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-#times button{min-height:52px;border:2px solid var(--ink);border-radius:14px;background:#fff;font-size:16px;font-weight:600}#times [aria-pressed=true]{background:var(--ink);color:#fff}
-#till{align-self:center;width:230px;padding:14px 14px 20px;border-radius:26px;background:#3A3550;color:#fff}
-#till div{border-radius:14px;padding:18px 14px;background:#EAF4EC;color:var(--ink);text-align:center;transition:background .3s}
-#till b{display:block;font:800 42px/1.1 'Bricolage Grotesque',system-ui,sans-serif}
-#till svg{display:block;margin:16px auto 0}
-.tapped #till div{background:#8ED6A4}
-#vcard{align-self:center;width:100%;max-width:330px;aspect-ratio:1.586;margin-top:14px;padding:20px 22px;border-radius:20px;background:var(--ticket);display:flex;flex-direction:column;justify-content:space-between;font-weight:600;transition:transform .5s cubic-bezier(.3,.9,.4,1);box-shadow:0 10px 0 rgba(27,23,38,.16)}
-#vcard b{font:800 32px/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.02em}
-.tapped #vcard{transform:translateY(-74px) rotate(-3deg)}
-</style>
-<h1 id="wTitle"></h1>
-<div id="till"><div role="status"><span id="tWord">Total</span><b id="tSum"></b></div><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M8 22q4-5 0-10M15 26q7-9 0-18M22 30q10-13 0-26"/></svg></div>
-<div id="vcard"><span id="cFrom"></span><b id="cWhat"></b><span class="row"><span id="cOnly"></span><span id="cUp"></span></span></div>
-<button class="go" id="tap">Tap to pay</button>
-</section>
-
-<section id="paid" hidden>
-<h1 id="pTitle"></h1>
-<p id="pPick" style="font-size:18px"></p>
-<div class="box"><h2 id="pPlace"></h2><div id="pLines" style="display:grid;gap:12px"></div><div class="row off"><span id="pFrom"></span><span id="pOff"></span></div><div class="row cut"><span style="font-weight:600">You pay</span><b id="pOwe"></b></div></div>
-<p id="pOver" style="color:var(--soft)" hidden></p>
-<button class="go" id="thank"></button>
-</section>
-
-<section id="done" hidden>
-<h1 id="dTitle"></h1>
-<div class="box" style="background:var(--ink);color:#fff"><h2 style="font-size:28px">"Thank you!! Next one's on me."</h2></div>
-<div class="box"><div class="row"><span id="dWhat"></span><span id="dCost"></span></div><div class="row"><span>Sending fee</span><span id="dFee"></span></div><div class="row cut"><span style="font-weight:600">You paid</span><b id="dPaid" style="font-size:38px"></b></div></div>
-<p id="dSaved" style="color:var(--soft)"></p>
-<button class="go" id="again">Send another</button>
-</section>
-
-<section id="askMenu" hidden>
-<style>
-#items{display:grid;gap:10px}
-#items button{display:flex;align-items:center;gap:14px;min-height:64px;padding:0 18px;border:2px solid var(--ink);border-radius:18px;background:#fff;font-size:17px;font-weight:600;text-align:left}
-#items button>span:first-child{flex:1}
-#items [aria-pressed=true]{background:var(--ticket)}
-#items small{width:46px;text-align:right;font-size:14px}
-</style>
-<button class="back" id="askBack">Back</button>
-<h1 id="aTitle"></h1>
-<div id="items"></div>
-<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px"><div class="f"><label for="aName">Who are you asking?</label><input type="text" id="aName" maxlength="16" value="Maya" autocomplete="off"></div><div class="f"><label for="aFrom">Your name</label><input type="text" id="aFrom" maxlength="16" value="Sam" autocomplete="off"></div></div>
-<div class="f"><label for="aNote">Add a note</label><input type="text" id="aNote" maxlength="80" value="Long day. Feed me?" autocomplete="off"></div>
-<div class="row" style="margin-top:auto"><span style="font-weight:600">Total with tax</span><b id="aTotal" style="font-size:38px"></b></div>
-<button class="go" id="askSend" style="margin-top:0">Send my order</button>
-</section>
-
-<section id="askOpen" hidden>
-<h1 id="oTitle"></h1>
-<p id="oNote" style="font:700 21px/1.2 'Bricolage Grotesque',system-ui,sans-serif;overflow-wrap:anywhere"></p>
-<div class="box"><h2 id="oPlace"></h2><div class="lines" style="display:grid;gap:12px"></div><div class="row"><span>Sending fee</span><span id="oFee"></span></div><div class="row cut"><span style="font-weight:600">You pay</span><b id="oPay" style="font-size:44px"></b></div></div>
-<button class="go" id="yes"></button>
-<button class="no" id="no">Not this time</button>
-</section>
-
-<section id="askYes" hidden>
-<h1 id="yTitle" style="font-size:clamp(46px,15vw,66px);line-height:.92"></h1>
-<p id="yText" style="font-size:18px"></p>
-<div class="box"><div class="lines" style="display:grid;gap:12px"></div><div class="row cut"><span style="font-weight:600">You pay</span><b>$0</b></div></div>
-<button class="go" id="back1">Send one back</button>
-</section>
-
-<section id="askNo" hidden>
-<h1 id="nTitle"></h1>
-<p style="font-size:18px">Nobody was charged. You can ask someone else with the same order.</p>
-<button class="go" id="retry">Ask someone else</button>
-</section>
-</main>
-<style>
-#chat{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;background:var(--ink)}
-#chat iframe{flex:1;width:100%;border:0;background:#CFE0FA}
-#chat div{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 20px;color:#fff;font-size:15px;font-weight:600}
-#chat button{min-height:44px;padding:0 16px;border:0;border-radius:12px;background:#fff;color:var(--ink);font-size:15px;font-weight:600}
-</style>
-<div id="chat" role="dialog" aria-modal="true" aria-label="Reddo in a chat" hidden><div><span>Reddo inside your messages</span><button type="button" id="chatClose">Back to the app</button></div></div>
+:root{--ink:#17312B;--sun:#FFD24A;--soft:#4A625C}
+*{box-sizing:border-box}html{background:#0A5F51}
+body{margin:0;min-height:100vh;min-height:100dvh;overflow-x:hidden;font:500 17px/1.4 Gabarito,system-ui,sans-serif;color:var(--ink);background-color:#0A5F51;background-image:linear-gradient(90deg,#ffffff12 50%,#0000 50%),linear-gradient(#ffffff12 50%,#0000 50%);background-size:52px 52px}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}h1:focus{outline:0}.sheet :focus-visible{outline-color:#0A5F51}
+h1,h2,p{margin:0}
+#app{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;max-width:480px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:20px 24px 0;box-sizing:content-box;color:#fff}
+.logo{min-height:44px;padding:0;border:0;background:none;font-size:28px;font-weight:800;letter-spacing:-.03em}
+.pill{min-height:44px;padding:0 16px;border:2px solid #fff;border-radius:22px;background:#0A5F51;font-weight:600}
+.phone{padding:6px 12px;border-radius:14px;background:#0A5F51;font-weight:600;font-size:15px}
+.hero{flex:1;display:grid;place-items:center;padding:16px 24px 24px;color:#fff}
+.plates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:100%}
+.plates button{position:relative;min-width:0;padding:0;border:0;background:none;font-weight:800;font-size:20px;line-height:1.15}
+.plates button:only-child{grid-column:1/-1}.plates svg{display:block;width:min(100%,150px);margin:0 auto 6px;transition:transform .2s}
+.plates button:hover svg{transform:scale(1.03)}
+.plates small{display:block;font-size:15px;font-weight:500}
+.plates .tag{position:absolute;top:0;left:50%;translate:-50% 0;rotate:-4deg;padding:4px 10px;border-radius:8px;background:var(--sun);color:var(--ink);font-size:14px;font-weight:600;white-space:nowrap}
+.plates [aria-pressed=true] svg{transform:scale(1.06);animation:plateSelect .38s cubic-bezier(.2,.9,.3,1.15)}.plates [aria-pressed=true] .rim{fill:var(--sun)}
+.plates [aria-pressed=true]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+@keyframes plateSelect{0%{transform:scale(.96)}70%{transform:scale(1.09)}100%{transform:scale(1.06)}}
+.one{width:min(66vw,250px,36vh);min-width:150px}.one svg{display:block;width:100%;overflow:visible}
+.sheet{padding:26px 24px max(24px,env(safe-area-inset-bottom));border-radius:28px 28px 0 0;background:#fff;display:grid;gap:14px}
+h1{font-size:34px;line-height:1.05;font-weight:800;letter-spacing:-.03em;overflow-wrap:anywhere;text-wrap:balance}
+h2,label{margin:6px 0 -6px;font-size:16px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:48px;padding:0 15px;border:2px solid var(--ink);border-radius:15px;background:#fff;font-weight:600}
+.chip[aria-pressed=true]{background:var(--sun)}
+.go{width:100%;min-height:60px;border:2px solid var(--ink);border-radius:18px;background:var(--ink);color:#fff;font-size:21px;font-weight:800}
+.go.alt{background:#fff;color:var(--ink)}.go:disabled{opacity:.55;cursor:default}
+.acts{display:grid;gap:8px}.links{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px}
+.link,.backb{min-height:44px;padding:0;border:0;background:none;font-weight:600;font-size:16px;text-decoration:underline;text-underline-offset:3px}
+.backb{justify-self:start;margin:-10px 0 -8px}
+input,textarea,select{width:100%;min-height:52px;padding:12px 14px;border:2px solid var(--ink);border-radius:15px;background:#fff}textarea{resize:none}
+.two{display:grid;grid-template-columns:2fr 1fr;gap:8px}
+.menu{display:grid;gap:8px}.menu button{display:flex;gap:12px;align-items:center;min-height:56px;padding:0 16px;border:2px solid var(--ink);border-radius:15px;background:#fff;font-weight:600;text-align:left}.menu span:first-child{flex:1}.menu small{width:46px;text-align:right;font-size:15px}.menu [aria-pressed=true]{background:var(--sun)}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.off{margin:0 -8px;padding:8px;border-radius:10px;background:var(--sun);font-weight:600}
+.sum{padding-top:12px;border-top:2px solid var(--ink);font-weight:600}.sum b{font-size:34px;font-weight:800;line-height:1}
+.small{font-size:15px;color:var(--soft)}.big{font-size:23px;font-weight:800;line-height:1.15}
+.pic{width:100%;max-height:220px;object-fit:cover;border-radius:18px}.photo{display:flex;gap:12px;align-items:center}.photo img{width:72px;height:72px;object-fit:cover;border-radius:14px}
+.play{justify-self:start;display:flex;align-items:center;gap:10px}.play i{border:solid #0000;border-width:7px 0 7px 12px;border-left-color:var(--ink)}.play.on i{border:0;width:12px;height:12px;background:var(--ink)}
+.till{width:210px;padding:14px 14px 18px;border-radius:26px;background:var(--ink);text-align:center}.till div{padding:16px;border-radius:15px;background:#EAF4EC;color:var(--ink)}.till b{display:block;font-size:36px;line-height:1.1}
+.pass{width:210px;margin-top:22px;padding:16px;border-radius:18px;background:var(--gift);color:var(--ink);font-weight:600;transition:transform .5s}.pass b{display:block;font-size:24px;line-height:1.05}
+.tapped .till div{background:#8ED6A4}.tapped .pass{transform:translateY(-62px) rotate(-3deg)}
+.lid{transform-box:view-box;transform-origin:77px 77px}
+.in .sheet>*{animation:up .35s backwards}
+.in.v-sent .lid{animation:drop .6s .35s cubic-bezier(.4,0,.3,1.3) backwards}.in.v-sent .one{animation:serve .9s 1.3s cubic-bezier(.6,0,.4,1) forwards}
+.v-got .one{animation:arrive .7s cubic-bezier(.2,.8,.3,1)}.lifting .lid{animation:lift 1.1s cubic-bezier(.5,0,.3,1) forwards}.v-got .one svg{cursor:pointer}
+.in.v-open .food{animation:pop .5s backwards;transform-box:view-box;transform-origin:77px 77px}
+.steam path{stroke-dasharray:26;animation:steam 2.4s linear 3}
+.confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none}.confetti i{position:absolute;top:-12px;width:9px;height:16px;border-radius:3px;animation:confettiFall 1.8s ease-in forwards}.confetti i:nth-child(3n){background:#EA5A90}.confetti i:nth-child(3n+1){background:#FFD24A}.confetti i:nth-child(3n+2){background:#fff}
+@keyframes confettiFall{to{top:94%;transform:translateX(28px) rotate(240deg);opacity:.15}}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}@keyframes drop{from{transform:translateY(-170px);opacity:0}}@keyframes serve{to{transform:translateX(130vw) rotate(20deg)}}@keyframes arrive{from{transform:translateX(-120vw) rotate(-30deg)}}@keyframes lift{35%{transform:translateY(8px) scale(1.03)}to{transform:translate(70px,-190px) rotate(38deg);opacity:0}}@keyframes pop{from{transform:scale(.7)}}@keyframes steam{from{stroke-dashoffset:26;opacity:0}40%{opacity:1}to{stroke-dashoffset:-26;opacity:0}}
+.nav{display:flex;gap:8px}
+.v-msgs .sheet{flex:1;align-content:start}
+.people{display:grid}.people button{display:flex;align-items:center;gap:14px;padding:12px 0;border:0;border-bottom:2px solid #DCE7E3;background:none;text-align:left}.people svg{flex:none;width:58px}.people span{min-width:0;color:var(--soft)}.people b{display:block;color:var(--ink);font-size:20px;font-weight:800;line-height:1.2}
+.v-thread #app{height:100vh;height:100dvh;min-height:0}
+.chatbox{flex:1;min-height:0;margin-top:14px;display:flex;flex-direction:column;background:#fff;border-radius:28px 28px 0 0;overflow:hidden}
+.chatbox :focus-visible{outline-color:#0A5F51;outline-offset:-3px}
+.ch{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:10px 20px;border-bottom:2px solid #DCE7E3}.ch h1{font-size:22px;text-align:center}.ch .backb{margin:0}.ch .link{justify-self:end;font-size:15px;line-height:1.15;text-align:right}
+.log{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:16px 16px 18px;display:flex;flex-direction:column;gap:8px}.log>:first-child{margin-top:auto}
+.msg{max-width:78%;padding:10px 15px;border-radius:20px;background:#E9F1EE;overflow-wrap:anywhere}.msg.me{align-self:flex-end;background:#0A5F51;color:#fff}.msg.them{align-self:flex-start}
+.note{display:flex;align-items:center;gap:12px;max-width:88%;padding:12px 16px 12px 12px;border-radius:20px;background:var(--sun);font-size:16px}.note svg{flex:none;width:52px}.note b{display:block;font-size:18px;font-weight:800;line-height:1.2}.note.me{align-self:flex-end}.note.them{align-self:flex-start}
+.envl{width:min(76%,270px);display:grid;gap:6px;margin:6px 0}.envl.me{align-self:flex-end}.envl.them{align-self:flex-start}.envl svg{display:block;width:100%}.envl svg text{font-family:Gabarito,system-ui,sans-serif}.envl>button{padding:0;border:0;background:none;border-radius:14px}.envl>span{font-size:15px;font-weight:600;color:var(--soft);text-align:center}.envl.me>span{text-align:right}
+.inside{display:grid;gap:10px}.inside .pic{max-height:150px}.inside p{padding:10px 15px;border-radius:20px;background:#E9F1EE}.inside .go{min-height:54px;font-size:19px}.hop{align-self:center;margin-top:8px}.hop .chip{background:var(--sun)}
+.comp{display:flex;align-items:center;gap:10px;padding:10px 16px max(14px,env(safe-area-inset-bottom));border-top:2px solid #DCE7E3}.comp input{flex:1;min-width:0;border-radius:26px}.plus{flex:none;width:54px;height:54px;padding:0;border:0;border-radius:50%;background:none}.plus svg{display:block}
+.drawer{flex:none;max-height:72%;overflow-y:auto;background-color:#0A5F51;background-image:linear-gradient(90deg,#ffffff12 50%,#0000 50%),linear-gradient(#ffffff12 50%,#0000 50%);background-size:52px 52px;border-radius:24px 24px 0 0;color:#fff}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:8px 20px 0;font-size:20px}.dh b{font-weight:800}
+.tray{display:flex;gap:12px;overflow-x:auto;padding:6px 20px 14px;scrollbar-width:none}.tray::-webkit-scrollbar{display:none}.tray button{flex:none;width:92px;padding:0;border:0;background:none;font-weight:600;font-size:16px;line-height:1.15}.tray svg{display:block;width:84px;margin:0 auto 6px}.tray [aria-pressed=true] .rim{fill:var(--sun)}.tray :focus-visible{outline-color:var(--sun)}
+.din{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:16px 20px max(16px,env(safe-area-inset-bottom));background:#fff;color:var(--ink);border-radius:20px 20px 0 0}.din .chips{flex-wrap:nowrap}.din .chip{flex:1;min-width:0;padding:0 2px;font-size:clamp(14px,4.2vw,17px);white-space:nowrap}
+.pop{animation:pop .4s cubic-bezier(.2,.8,.3,1.2)}
+.upflap{transform-origin:130px 162px}.opening .seal{animation:gone .2s forwards}.opening .shutflap{animation:fold .28s .15s ease-in forwards}.opening .upflap{animation:unfold .32s .43s ease-out backwards}.opening .slip{animation:out .7s .75s cubic-bezier(.2,.8,.3,1.05) backwards}.late{animation:up .4s 1.4s backwards}
+@keyframes gone{to{transform:scale(0)}}@keyframes fold{to{transform:scaleY(0)}}@keyframes unfold{from{transform:scaleY(0)}}@keyframes out{from{transform:translateY(174px)}}
+@media(prefers-reduced-motion:reduce){.opening .seal,.opening .shutflap,.confetti{display:none}*,*:before,*:after{animation:none!important;transition:none!important}}
+@media(max-width:350px){h1{font-size:29px}.plates button{font-size:18px}}
+@media(max-height:700px){header{padding-top:12px}.hero{padding-top:8px;padding-bottom:12px}.sheet{padding-top:20px;gap:10px}.plates{gap:8px}.plates svg{width:min(100%,128px)}.sheet h1{font-size:31px}}
+@media(max-width:280px){.plates{gap:6px}.plates svg{width:min(100%,112px)}.sheet{padding-inline:18px}}
+</style></head><body><main id="app"></main><input type="file" id="file" accept="image/*" hidden>
 <script>
 {
-const $=i=>document.getElementById(i);
-const PLACES=[['Wing Garden','Wings','#FF6B42','meal',[['Wing combo',1449],['Extra dip',149]],['Large fries',499]],['Green Bowl Club','Salads','#8ED6A4','meal',[['Harvest salad',1395],['Lemonade',350]],['Oat cookie',295]],['Pita Parade','Mediterranean bowls','#F9AFC8','meal',[['Falafel bowl',1295],['Pita chips',350]],['Mint tea',325]],['Burrito Moon','Burritos','#A9B8FF','meal',[['Big burrito',1150],['Guacamole',295]],['Churros',395]],['Bean Street','Coffee and cake','#FFC93C','coffee',[['Iced latte',575],['Oat milk',80]],['Carrot cake',450]]];
-const TREATS=[['Coffee','coffee','☕','#FFC93C'],['Lunch','lunch','🥪','#8ED6A4'],['Dinner','dinner','🍽️','#FF6B42']];
-const categoryLabel=()=>TREATS.find(([label,key])=>key===s.category)?.[0]||'Dinner';
-const defaultPlace=category=>category==='coffee'?4:0;
-const eligiblePlaces=()=>PLACES.map((place,index)=>({place,index})).filter(({place})=>place[3]===(s.category==='coffee'?'coffee':'meal'));
-const PHOTOS=[['Beach day','#A9D8FF','#FFC93C','#F3D9A2'],['Night out','#2B2553','#FFF3C4','#4A4280'],['Sunset walk','#FFB08A','#FF6B42','#6FAE7F']];
+const KEY='reddo-table';
+const WORDS={home:'Whose plate are you filling?',homeText:'Tap a friend to send their favorite, or start with a treat.',add:'Save a seat',sent:n=>`${n}'s plate is on its way`,got:(n,m)=>`Something's under here, ${n}`,gotText:m=>`${m} reddo'd you.`,lift:'Lift the lid',done:n=>`${n} cleared the plate`};
+const FOOD={
+wing:'<g stroke="#F6E9D3" stroke-width="9" stroke-linecap="round"><path d="M58 62 45 49M98 66l14-12M78 96l2 18"/></g><g fill="#F2642C"><ellipse cx="66" cy="69" rx="19" ry="14" transform="rotate(42 66 69)"/><ellipse cx="91" cy="74" rx="19" ry="14" transform="rotate(-42 91 74)"/><ellipse cx="77" cy="88" rx="14" ry="18"/></g><g fill="#FFB08A"><circle cx="63" cy="64" r="3"/><circle cx="94" cy="69" r="3"/><circle cx="73" cy="86" r="3"/></g>',
+moon:'<g transform="rotate(-32 77 77)"><rect x="34" y="58" width="86" height="38" rx="19" fill="#EFC57F"/><rect x="34" y="58" width="46" height="38" rx="12" fill="#A9B8FF"/><path d="M46 58v38M58 58v38M70 58v38" stroke="#7F92EC" stroke-width="3"/><path d="M92 66q6 4 12 0M90 80q8 5 16 0" stroke="#C48A3C" stroke-width="3" fill="none" stroke-linecap="round"/></g>',
+green:'<g fill="#5DB97B"><circle cx="60" cy="66" r="17"/><circle cx="91" cy="64" r="18"/><circle cx="96" cy="88" r="15"/><circle cx="63" cy="92" r="17"/></g><g fill="#8ED6A4"><circle cx="77" cy="78" r="17"/><circle cx="77" cy="55" r="10"/></g><g fill="#E8483F"><circle cx="62" cy="77" r="8"/><circle cx="93" cy="74" r="8"/><circle cx="79" cy="97" r="8"/></g>',
+pita:'<path d="M38 84a39 39 0 0 1 78 0z" fill="#EFC57F"/><path d="M42 84q6-12 13-3 7-13 14-2 8-12 15 0 7-11 14 1 6-7 14 4z" fill="#5DB97B"/><path d="M38 84h78q-3 20-39 22-36-2-39-22z" fill="#E3AE5B"/><circle cx="60" cy="80" r="8" fill="#9A5B2B"/><circle cx="80" cy="77" r="8" fill="#9A5B2B"/><circle cx="98" cy="81" r="7" fill="#E8483F"/>',
+bean:'<circle cx="103" cy="77" r="13" fill="none" stroke="#2F5BEA" stroke-width="8"/><circle cx="74" cy="77" r="33" fill="#2F5BEA"/><circle cx="74" cy="77" r="26" fill="#8A5531"/><path d="M74 93C52 78 62 61 74 70c12-9 22 8 0 23z" fill="#F6E1C3"/>',
+kettle:'<path d="M40 92q6-40 37-40t37 40q-10 8-17-5-20-14-40 0-7 13-17 5z" fill="#E9A64B"/><path d="M57 60l7 24M77 53v26M97 60l-7 24" stroke="#C47F27" stroke-width="4" stroke-linecap="round"/>',
+Coffee:'<circle cx="103" cy="77" r="13" fill="none" stroke="#E0457B" stroke-width="8"/><circle cx="74" cy="77" r="33" fill="#E0457B"/><circle cx="74" cy="77" r="26" fill="#8A5531"/><circle cx="68" cy="72" r="9" fill="#C9925F"/>',
+Lunch:'<path d="M36 72q0-20 41-20t41 20z" fill="#EFC57F"/><path d="M34 74q8 10 15 1 8 10 15 1 7 10 14 0 8 10 15 0 8 10 15-1 6 5 11-1v6H34z" fill="#5DB97B"/><path d="M38 80h78v7H38z" fill="#E8483F"/><path d="M36 88h82q0 14-12 14H48q-12 0-12-14z" fill="#E3AE5B"/>',
+Dinner:'<g fill="none" stroke="#17312B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M59 48v14q0 9 7 9t7-9V48M66 48v60M94 108V48q-13 10-9 33h9"/></g>'};
+const plate=(food,rim='#CFE0DB',extra='')=>`<svg viewBox="0 0 154 154" aria-hidden="true"><circle class="rim" cx="77" cy="77" r="75" fill="${rim}"/><circle cx="77" cy="77" r="66" fill="#fff"/><circle cx="77" cy="77" r="49" fill="#E9F1EE"/><g class="food">${food}</g>${extra}</svg>`;
+const LID='<g class="lid"><circle cx="77" cy="77" r="64" fill="#C3CED6"/><circle cx="77" cy="77" r="50" fill="#DCE4E9"/><path d="M42 66q8-22 30-25" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="77" cy="77" r="13" fill="#FFD24A"/><circle cx="77" cy="77" r="6" fill="#E0AE1F"/></g>';
+const STEAM='<g class="steam" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M52 4q-7-9 0-17t0-14M77 0q-7-9 0-17t0-14M102 4q-7-9 0-17t0-14" opacity=".9"/></g>';
+const CRUMBS='<g fill="#D9A35B"><circle cx="60" cy="88" r="3"/><circle cx="92" cy="66" r="2.5"/><circle cx="83" cy="95" r="2"/><circle cx="67" cy="62" r="2"/></g>';
+const one=(x,a='')=>`<div class="one" ${a}>${x}</div>`;
+function hero(){
+  const gift=FOOD[art()]||'',c=color();
+  switch(s.view){
+  case'home':return`<div class="plates">${people().map(f=>{const b=s.sentTo.includes(f.n)?'':bday(f),on=f.n===s.who;return btn('who',plate(FOOD[on?art():f.f[0]||'Dinner'])+(b?`<span class="tag">${b}</span>`:'')+esc(f.n),'',f.n,`aria-pressed="${on}" aria-label="${on?'Selected friend:':'Choose friend:'} ${esc(f.n)}${b?'. '+esc(b):''}"`)}).join('')}${s.me===base&&friends.length<12?btn('seat','<svg viewBox="0 0 154 154" fill="none" stroke="#fff" aria-hidden="true"><circle cx="77" cy="77" r="65" stroke-width="3" stroke-dasharray="9 10"/><path d="M77 59v36M59 77h36" stroke-width="5" stroke-linecap="round"/></svg>Save a seat',''):''}</div>`;
+  case'places':return`<div class="plates">${pickList().map(k=>btn('place',plate(FOOD[k],P[k].c)+P[k].n+`<small>${P[k].d}</small>`,'',k)).join('')}</div>`;
+  case'sent':return one(plate(gift,c,LID));
+  case'got':return one(plate(gift,c,LID),'data-a="lift"');
+  case'open':return one(plate(gift,c,STEAM));
+  case'counter':return`<div><div class="till"><div role="status"><span id="word">Total</span><b>${money(bill().total)}</b></div></div><div class="pass">From ${esc(s.me)}<b>${P[s.place].n}</b>Up to $${s.limit}</div></div>`;
+  case'done':return one(plate(CRUMBS,c));
+  case'askNo':return one(plate('',c));
+  case'gift':case'paid':case'askGot':case'askYes':return one(plate(gift,c));
+  }return''}
+function layout(v){const h=hero();const celebration=s.view==='open'&&s.why===1&&!calm()?`<div class="confetti" aria-hidden="true">${Array.from({length:12},(_,i)=>`<i style="left:${6+i*8}%;animation-delay:${(i%5)*.08}s;transform:rotate(${i*31}deg)"></i>`).join('')}</div>`:'';return`${celebration}<div class="hero" ${h?'':'style="min-height:28px;padding:0"'}>${h}</div><section class="sheet" role="region" aria-live="polite" aria-label="${esc(v.title)}">${v.back?btn('go','Back','backb',v.back):''}<h1>${v.title}</h1>${v.text?`<p>${v.text}</p>`:''}${v.body||''}${v.actions?`<div class="acts">${v.actions}</div>`:''}${s.view==='home'?small('Demo only: nothing is charged and nobody is messaged.'):''}</section>`}
+const $=(q,r=document)=>r.querySelector(q);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const P={
+wing:{n:'Wing Garden',d:'Wings',c:'#FF7A54',m:[['Wing combo',1449],['Extra dip',149],['Large fries',499]]},
+moon:{n:'Burrito Moon',d:'Burritos',c:'#A9B8FF',m:[['Big burrito',1150],['Guacamole',295],['Churros',395]]},
+green:{n:'Green Bowl Club',d:'Salads',c:'#8ED6A4',m:[['Harvest salad',1395],['Lemonade',350],['Oat cookie',295]]},
+pita:{n:'Pita Parade',d:'Mediterranean',c:'#F9AFC8',m:[['Falafel bowl',1295],['Pita chips',350],['Mint tea',325]]},
+bean:{n:'Bean Street',d:'Coffee and cake',c:'#FFC93C',cafe:1,m:[['Iced latte',575],['Oat milk',80],['Carrot cake',450]]},
+kettle:{n:'Little Kettle',d:'Tea and pastries',c:'#FFD9A0',cafe:1,m:[['Honey latte',595],['Croissant',295],['Lemon tea',375]]}};
+const T={Coffee:'#FFC93C',Lunch:'#8ED6A4',Dinner:'#FF7A54'};
+const WHY=[['Just because',n=>`Just because, ${n}`,'No reason. I just thought you deserved this.'],['Birthday',n=>`Happy birthday, ${n}!`,'Wish I was there. Eat something good for me.'],['Rough day',n=>`I've got you, ${n}`,"You don't have to cook tonight. Call me after?"],['Good news',n=>`You did it, ${n}!`,"So proud of you. We're celebrating, even from here."],['Miss you',n=>`Miss you, ${n}`,"It's been too long. Eat with me, sort of?"],['Thank you',n=>`Thank you, ${n}!`,"I owe you one. Here's one."]];
 const SONGS=[['Piano','triangle',.28,[60,64,67,72,71,67,64,67,65,69,72,74,72,67,64,60]],['Party','square',.16,[60,60,67,67,70,67,72,67,65,65,72,72,75,72,70,67,60,67,72,79]],['Slow','sine',.46,[57,60,64,69,67,64,60,62,64,57]]];
-// [button, home line, words on the card, words when it opens, starter note, confetti]
-const WHY=[
-['Just because',n=>`${n} popped into your head.`,'Just because',n=>`Just because, ${n}`,'No reason. I just thought you deserved this.',1],
-['Birthday',n=>`It's ${n}'s birthday.`,'Happy birthday!',n=>`Happy birthday, ${n}!`,'Wish I was there. Eat something good for me.',1],
-['Rough day',n=>`${n} had a rough day.`,'Thinking of you',n=>`I've got you, ${n}`,"You don't have to cook tonight. Call me after?",0],
-['Good news',n=>`${n} did it.`,'You did it!',n=>`You did it, ${n}!`,"So proud of you. We're celebrating, even from here.",1],
-['Miss you',n=>`You miss ${n}.`,'Miss you',n=>`Miss you, ${n}`,"It's been too long. Dinner together, sort of?",0],
-['Thank you',n=>`${n} came through for you.`,'Thank you!',n=>`Thank you, ${n}!`,"I owe you one. Here's one.",1]];
-const s={ver:'order',eat:[0,1],time:1,loc:'5th Avenue',mode:'send',picked:[0],aNote:'Long day. Feed me?',why:0,quick:true,view:'home',place:0,category:'dinner',name:'Maya',note:'',photo:0,song:0,from:'Sam',limit:'50'};
-const TIMES=['5:30','6:30','7:30'];
-let saved={};try{saved=JSON.parse(localStorage.getItem('dinner'))||{}}catch(e){}
-const pals=Array.isArray(saved.pals)&&saved.pals.length?saved.pals.map(String).slice(0,8):['Maya','Jordan','Tess'],limits={meal:'50',coffee:'10',...saved.limits};
-if(saved.from)s.from=String(saved.from).slice(0,16);s.name=pals[0];
 const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
-const DAYS=[31,29,31,30,31,30,31,31,30,31,30,31],okDay=d=>Array.isArray(d)&&d[0]>=0&&d[0]<12&&d[1]>=1&&d[1]<=DAYS[d[0]];
-const today=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
-const tmrw=today();tmrw.setDate(tmrw.getDate()+1);
-// name -> [month, day]. The first visit starts with a sample one for Maya, tomorrow.
-const bdays=new Map(Array.isArray(saved.bdays)?saved.bdays.filter(x=>Array.isArray(x)&&okDay(x[1])):[['Maya',[tmrw.getMonth(),tmrw.getDate()]]]);
-const sentFor=new Map(Array.isArray(saved.sentFor)?saved.sentFor:[]);
-const next=([mo,d])=>{const t=today(),on=y=>new Date(y,mo,Math.min(d,new Date(y,mo+1,0).getDate()));let x=on(t.getFullYear());if(x<t)x=on(t.getFullYear()+1);return{key:x.getFullYear()+'-'+mo+'-'+d,days:Math.round((x-t)/864e5)}};
-const soonest=()=>[...bdays].map(([n,d])=>({n,...next(d)})).filter(x=>x.days<=7&&sentFor.get(x.n)!==x.key).sort((a,b)=>a.days-b.days)[0];
-const store=()=>{try{localStorage.setItem('dinner',JSON.stringify({pals,limits,from:s.from,bdays:[...bdays],sentFor:[...sentFor]}))}catch(e){}};
-const keep=()=>{const n=s.name.trim();if(n){const i=pals.indexOf(n);if(i>=0)pals.splice(i,1);pals.unshift(n);pals.length=Math.min(pals.length,8)}limits[s.category==='coffee'?'coffee':'meal']=s.limit;if(WHY[s.why][0]==='Birthday'&&bdays.has(n))sentFor.set(n,next(bdays.get(n)).key);store()};
-let mine='',audio,songT,openT;
-const pic=([n,sky,sun,land])=>`<svg viewBox="0 0 110 110" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${n}"><rect width="110" height="110" fill="${sky}"/><circle cx="88" cy="23" r="13" fill="${sun}"/><rect y="78" width="110" height="32" fill="${land}"/><path d="M17 110V82a18 18 0 0 1 36 0V110z" fill="#2F5BEA"/><circle cx="35" cy="52" r="14" fill="#7A4A2E"/><path d="M53 110V88a18 18 0 0 1 36 0V110z" fill="#E0457B"/><circle cx="71" cy="58" r="14" fill="#C98B5E"/><path d="M30 57q5 5 10 0M66 63q5 5 10 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>`;
-const photoHTML=()=>s.photo===3&&mine?`<img src="${mine}" alt="Your photo">`:pic(PHOTOS[s.photo]||PHOTOS[0]);
+const TIMES=['ASAP','6:30','7:30'];
+const day=n=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n)},tm=day(1);
+let friends=[{n:'Maya',f:['wing','bean'],b:[tm.getMonth(),tm.getDate()]},{n:'Jordan',f:['moon']},{n:'Tess',f:['green','kettle']}],base='Sam';
+try{const d=JSON.parse(localStorage.getItem(KEY));if(d){friends=d.friends.filter(x=>x&&x.n&&Array.isArray(x.f)).map(x=>({...x,f:x.f.filter(p=>P[p])}));base=d.base||'Sam'}}catch(e){}
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify({friends,base}))}catch(e){}};
+const fresh=()=>({view:'home',me:base,who:'',treat:'',place:'',fixed:false,why:0,note:WHY[0][2],song:-1,limit:50,items:[0,1],time:0,ask:false,askNote:'Long day. Feed me?',ed:null,sentTo:s?.sentTo||[]});
+let s;s=fresh();let photo='',timer,audio,songT;
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const haptic=()=>{if(!calm()&&navigator.vibrate)navigator.vibrate(12)};
+// when a friend reddos you back, their table only has you
+const people=()=>s.me===base?friends:[{n:base,f:[]}];
+const F=n=>people().find(x=>x.n===n)||friends.find(x=>x.n===n)||{n,f:[]};
+const bday=x=>{if(!x.b)return'';const t=day(0);let d=new Date(t.getFullYear(),x.b[0],x.b[1]);if(d<t)d=new Date(t.getFullYear()+1,x.b[0],x.b[1]);const n=Math.round((d-t)/864e5);return n>7?'':n===0?'Birthday today':n===1?'Birthday tomorrow':`Birthday in ${n} days`};
+const cafe=()=>s.place?!!P[s.place].cafe:s.treat==='Coffee';
+const thing=()=>s.fixed&&s.place?P[s.place].n:s.treat;
+const color=()=>s.place?P[s.place].c:T[s.treat]||'#FFFFFF';
+const art=()=>s.place||s.treat;
+const fee=()=>cafe()?100:200,money=c=>c?'$'+(c/100).toFixed(2):'$0';
+const bill=()=>{const l=s.items.map(i=>P[s.place].m[i]),sub=l.reduce((a,x)=>a+x[1],0),tax=Math.round(sub*.095),total=sub+tax,off=s.ask?total:Math.min(total,s.limit*100);return{l,tax,total,off,owe:total-off}};
+const btn=(a,label,cls='go',v='',x='')=>`<button type="button" class="${cls}" data-a="${a}" data-v="${esc(v)}" ${x}>${label}</button>`;
+const chips=(a,list,on,lab)=>`<div class="chips" role="group" aria-label="${lab}">${list.map(([v,t])=>btn(a,esc(t),'chip',v,`aria-pressed="${on(v)}"`)).join('')}</div>`;
+const menu=()=>`<div class="menu">${P[s.place].m.map((x,i)=>`<button type="button" data-a="item" data-v="${i}" aria-pressed="${s.items.includes(i)}"><span>${x[0]}</span><span>${money(x[1])}</span><small>${s.items.includes(i)?'Added':'Add'}</small></button>`).join('')}</div>`;
+const rows=l=>l.map(x=>`<div class="row"><span>${esc(x[0])}</span><span>${x[1]}</span></div>`).join('');
+const total=(a,b)=>`<div class="row sum"><span>${a}</span><b>${b}</b></div>`;
+const small=t=>`<p class="small">${t}</p>`;
+const pickList=()=>Object.keys(P).filter(k=>s.ask||!!P[k].cafe===(s.treat==='Coffee'));
+const V={
+home(){
+  const w=esc(s.who),x=F(s.who),opts=[...(s.who?x.f.map(k=>[k,P[k].n]):[]),...Object.keys(T).map(t=>[t,t])];
+  const out={title:s.who?`${thing()}'s on me, ${w}`:s.treat?`Who's ${s.treat.toLowerCase()} for?`:WORDS.home,
+  text:s.who?`You pay for what they get, up to $${s.limit}, plus a $${fee()/100} fee.${s.fixed?'':' They pick the place.'}`:s.treat?'Tap a friend.':WORDS.homeText,
+  body:chips('what',opts,v=>s.fixed?v===s.place:v===s.treat,'What to send')};
+  if(s.who)out.actions=btn('send','Reddo '+w)+`<div class="links">${btn('go','Add a note, song or photo','link','details')}${s.me===base?btn('edit','Edit '+w,'link'):''}</div>`;
+  return out},
+details(){return{title:'Add something personal',back:'home',body:
+  `<h2>What's it for?</h2>${chips('why',WHY.map((w,i)=>[i,w[0]]),v=>v===s.why,'What it is for')}
+  <label for="note">Your note</label><textarea id="note" data-i="note" rows="3" maxlength="160">${esc(s.note)}</textarea>
+  <h2>A song</h2>${chips('song',[[-1,'None'],...SONGS.map((g,i)=>[i,g[0]])],v=>v===s.song,'Song')}
+  <h2>A photo</h2><div class="photo">${photo?`<img src="${photo}" alt="Your photo">`:''}${btn('photo',photo?'Change photo':'Add a photo','chip')}</div>
+  <h2>Your limit</h2>${chips('limit',(cafe()?[5,10,15]:[25,50,75]).map(v=>[v,'$'+v]),v=>v===s.limit,'Limit')}
+  <label for="me">From</label><input id="me" data-i="me" maxlength="16" autocomplete="off" value="${esc(s.me)}">`,actions:btn('send','Reddo '+esc(s.who))}},
+edit(){const e=s.ed;return{title:e.old?'Edit '+esc(e.old):WORDS.add,back:'home',body:
+  `<label for="nm">Name</label><input id="nm" data-i="nm" maxlength="14" autocomplete="off" value="${esc(e.n)}">
+  <h2>Places they love</h2>${chips('fav',Object.keys(P).map(k=>[k,P[k].n]),v=>e.f.includes(v),'Places they love')}
+  <h2>Birthday, if you know it</h2><div class="two"><select aria-label="Month" data-i="mo"><option value="">Month</option>${MON.map((m,i)=>`<option value="${i}" ${e.mo===i?'selected':''}>${m}</option>`).join('')}</select><select aria-label="Day" data-i="dy"><option value="">Day</option>${Array.from({length:31},(_,i)=>`<option ${e.dy===i+1?'selected':''}>${i+1}</option>`).join('')}</select></div><p class="small" id="msg" role="status"></p>`,
+  actions:btn('save','Save')+(e.old?btn('drop','Remove '+esc(e.old),'link'):'')}},
+sent(){return{title:WORDS.sent(esc(s.who)),text:'They go whenever they want, and you only pay for what they get.',actions:btn('go',`See it on ${esc(s.who)}'s phone`,'go','got')+btn('again','Send another','link')}},
+got(){return{title:WORDS.got(esc(s.who),esc(s.me)),text:WORDS.gotText(esc(s.me)),actions:btn('lift',WORDS.lift)}},
+open(){return{title:WHY[s.why][1](esc(s.who)),text:esc(s.note),body:(photo?`<img class="pic" src="${photo}" alt="A photo from ${esc(s.me)}">`:'')+`<p class="big">${thing()}'s on ${esc(s.me)}</p>`+(s.song>=0?btn('play',`<i></i><span>Play ${SONGS[s.song][0]}</span>`,'chip play'):''),actions:s.fixed?btn('go','Use my gift','go','gift'):btn('go','Pick my place','go','places')}},
+places(){return{title:s.ask?'What are you craving?':'Where do you want to go?',text:s.ask?'Pick a place, then your order. A friend can get it for you.':`${s.treat}'s on ${esc(s.me)}, up to $${s.limit}.`,back:s.ask?'':'open'}},
+gift(){return{title:`${P[s.place].n}'s on ${esc(s.me)}`,text:`Get anything you want, up to $${s.limit}. Go whenever you're ready.`,back:s.fixed?'open':'places',actions:btn('go','Order ahead','go','order')+btn('go','Pay at the counter','go alt','counter')}},
+order(){const b=bill();return{title:'What are you getting?',back:'gift',body:menu()+`<h2>Pick it up</h2>${chips('time',TIMES.map((t,i)=>[i,t]),v=>v===s.time,'Pickup time')}`+total('Total with tax',money(b.total))+small(!s.items.length?'Add something to order.':b.owe?`That's ${money(b.owe)} over ${esc(s.me)}'s limit, so you'd pay the difference.`:`${esc(s.me)} covers all of it. You pay $0.`),actions:btn('order','Order it','go','',s.items.length?'':'disabled')}},
+counter(){return{title:`At the ${P[s.place].n} counter`,text:'Order like normal, then hold your phone here.',back:'gift',actions:btn('tap','Tap to pay')}},
+paid(){const b=bill();return{title:b.owe?`You pay ${money(b.owe)}`:'You pay $0',text:s.way==='order'?`Your order's in. ${s.time?`Pick it up at ${TIMES[s.time]}.`:"They'll tell you when it's ready."}`:'All paid. Enjoy it!',body:rows([...b.l.map(x=>[x[0],money(x[1])]),['Tax',money(b.tax)]])+`<div class="row off"><span>From ${esc(s.me)}</span><span>-${money(b.off)}</span></div>`,actions:btn('go',`Say thanks to ${esc(s.me)}`,'go','done')+btn('back',`Reddo ${esc(s.me)} back 💗`,'link')}},
+done(){const b=bill();return{title:WORDS.done(esc(s.who)),text:'"Thank you!! Next one\'s on me."',body:rows([[P[s.place].n,money(b.off)],['Reddo fee',money(fee())]])+total('You paid',money(b.off+fee()))+(b.off<s.limit*100?small(`Your limit was $${s.limit}. You only paid for what they got.`):''),actions:btn('again',"Who's next?")}},
+askItems(){const b=bill();return{title:`What do you want from ${P[s.place].n}?`,back:'places',body:menu()+`<h2>Who are you asking?</h2>${chips('askwho',friends.map(f=>[f.n,f.n]),v=>v===s.who,'Who to ask')}<label for="an">Add a note</label><input id="an" data-i="askNote" maxlength="60" autocomplete="off" value="${esc(s.askNote)}">`+total('Total with tax',money(b.total)),actions:btn('go',s.who?'Ask '+esc(s.who):'Pick a friend to ask','go','askGot',s.who&&s.items.length?'':'disabled')}},
+askGot(){const b=bill();return{title:`${esc(s.me)} wants ${P[s.place].n}`,text:s.askNote.trim()?`"${esc(s.askNote)}"`:'',body:rows([...b.l.map(x=>[x[0],money(x[1])]),['Tax',money(b.tax)],['Reddo fee',money(fee())]])+total('You pay',money(b.total+fee())),actions:btn('go',`Get it for ${esc(s.me)}`,'go','askYes')+btn('go','Not this time','link','askNo')}},
+askYes(){return{title:`${esc(s.who)} got you ${P[s.place].n}`,text:"It's paid for. Go pick it up!",body:rows(bill().l.map(x=>[x[0],'']))+total('You pay','$0'),actions:btn('askBack',`Reddo ${esc(s.who)} back 💗`)+btn('again','Back to the start','link')}},
+askNo(){return{title:`${esc(s.who)} can't this time`,text:'No worries. Someone else might be hungry too.',actions:btn('other','Ask someone else')+btn('again','Back to the start','link')}}};
+const THEIRS=['got','open','gift','order','counter','paid','askGot'];
+function stop(){clearTimeout(songT);if(audio){audio.close().catch(()=>{});audio=null}const b=$('.play');if(b&&SONGS[s.song]){b.classList.remove('on');$('span',b).textContent='Play '+SONGS[s.song][0]}}
+function sing(i,max=99){stop();const[,wave,step,all]=SONGS[i],l=all.slice(0,max);try{audio=new(window.AudioContext||window.webkitAudioContext)();l.forEach((n,k)=>{const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+.05+k*step;o.type=wave;o.frequency.value=440*2**((n-69)/12);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(wave==='square'?.05:.16,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+step*1.6);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+step*1.7)})}catch(e){}songT=setTimeout(stop,(l.length*step+.6)*1000)}
+function draw(moved){
+  const v=V[s.view](),theirs=THEIRS.includes(s.view)||s.view==='places'&&!s.ask,root=s.view==='home'||s.view==='places'&&s.ask;
+  document.body.className=(moved?'in ':'')+'v-'+s.view;document.documentElement.style.setProperty('--gift',color());
+  $('#app').innerHTML=`<header><button type="button" class="logo" data-a="again" aria-label="Reddo, start over">reddo</button>${root&&s.me===base?`<span class="nav">${btn('mode',s.ask?'Send a gift':'Ask','pill')}${btn('chats','Chats','pill')}</span>`:`<span class="phone">${s.view==='thread'?(s.on===base?'Your phone':esc(s.on)+"'s phone"):theirs&&s.who===base?'Your phone':theirs?esc(s.who)+"'s phone":s.me===base?'Your phone':esc(s.me)+"'s phone"}</span>`}</header>`+layout(v);
+  const on=$('.names [aria-pressed=true]');if(on)on.parentNode.scrollLeft=on.offsetLeft-120;
+  if(moved){scrollTo(0,0);if(live){const h=$('h1');h.tabIndex=-1;h.focus({preventScroll:true})}}
+}
+let live=false;
+const go=v=>{clearTimeout(timer);stop();s.view=v;draw(true);live=true};
+const setWhat=v=>{if(P[v]){s.fixed=true;s.place=v;s.treat=''}else{s.fixed=false;s.place='';s.treat=v}s.items=[0,1];s.limit=cafe()?10:50};
+const setWhy=i=>{if(!s.note.trim()||WHY.some(w=>w[2]===s.note))s.note=WHY[i][2];s.why=i};
+const choose=n=>{if(s.who===n){Object.assign(s,fresh(),{me:s.me});return}const had=s.who;s.who=n;const x=F(n);if(!s.treat||had)setWhat(x.f[0]||'Dinner');setWhy(bday(x)&&!s.sentTo.includes(n)?1:s.me===base?0:5)};
+const A={
+go,who(n){haptic();choose(n);return 1},
+what(v){haptic();setWhat(v);if(s.view==='home'&&!s.who)scrollTo({top:0,behavior:calm()?'auto':'smooth'})},
+why:v=>setWhy(+v),limit:v=>{s.limit=+v},time:v=>{s.time=+v},askwho:v=>{s.who=v},
+song(v){s.song=+v;s.song>=0?sing(s.song,8):stop()},play(){const b=$('.play'),on=b.classList.contains('on');stop();if(!on){sing(s.song);b.classList.add('on');$('span',b).textContent='Stop'}return 1},
+photo(){$('#file').click();return 1},
+item(v){v=+v;s.items=s.items.includes(v)?s.items.filter(x=>x!==v):[...s.items,v].sort()},
+send(){haptic();base===s.me||store();if(!s.sentTo.includes(s.who))s.sentTo.push(s.who);go('sent');return 1},
+lift(){haptic();if(calm()){go('open');return 1}document.body.classList.add('lifting');$('.go').disabled=true;timer=setTimeout(()=>go('open'),1250);return 1},
+place(v){s.place=v;s.items=s.ask?[0]:[0,1];go(s.ask?'askItems':'gift');return 1},
+order(){s.way='order';go('paid');return 1},
+tap(){haptic();s.way='counter';if(!s.items.length)s.items=[0,1];document.body.classList.add('tapped');$('.go').disabled=true;$('#word').textContent='Paid';timer=setTimeout(()=>go('paid'),calm()?500:1500);return 1},
+again(){s=fresh();photo='';go('home');return 1},
+mode(){const a=!s.ask;s=fresh();s.ask=a;go(a?'places':'home');return 1},
+back(){const me=s.who,to=s.me;s=fresh();photo='';s.me=me;choose(to);go('home');return 1},
+askBack(){const to=s.who;s=fresh();choose(to);setWhy(5);go('home');return 1},
+other(){s.who='';go('askItems');return 1},
+seat(){s.ed={n:'',f:[]};go('edit');return 1},
+edit(){const x=F(s.who);s.ed={old:x.n,n:x.n,f:[...x.f],mo:x.b?.[0],dy:x.b?.[1]};go('edit');return 1},
+fav(v){const f=s.ed.f;s.ed.f=f.includes(v)?f.filter(x=>x!==v):[...f,v]},
+save(){const e=s.ed,n=e.n.trim(),bad=!n?'Add their name first.':friends.some(x=>x.n===n&&n!==e.old)?`You already have ${n}.`:'';if(bad){$('#msg').textContent=bad;$('#nm').focus();return 1}
+  const x={n,f:e.f};if(e.mo>=0&&e.dy)x.b=[e.mo,Math.min(e.dy,new Date(2028,e.mo+1,0).getDate())];const i=friends.findIndex(y=>y.n===e.old);i<0?friends.push(x):friends[i]=x;store();s=fresh();choose(n);go('home');return 1},
+drop(){friends=friends.filter(x=>x.n!==s.ed.old);store();s=fresh();go('home');return 1}};
+$('#app').onclick=e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const{a,v}=b.dataset;if(A[a](v)||a==='go')return;draw(false);live=true;$(`[data-a="${a}"][data-v="${CSS.escape(v||'')}"]`)?.focus({preventScroll:true})};
+$('#app').oninput=e=>{const k=e.target.dataset.i,v=e.target.value;if(k==='nm')s.ed.n=v;else if(k==='mo'||k==='dy')s.ed[k]=v===''?undefined:+v;else if(k==='me'){s.me=v.trim()||'A friend';base=s.me;store()}else s[k]=v};
+$('#file').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{photo=u;draw(false)};i.onerror=()=>URL.revokeObjectURL(u);i.src=u};
+// ---- Reddo in a chat: the table's friends, sent as an envelope ----
+const TALK={Maya:[[1,'i have been thinking about wings ALL week'],[0,'i wish i could take you out'],[1,'1,200 miles is so rude']],Jordan:[[1,'today was so long'],[1,'i am not cooking tonight'],[0,'nooo what happened']],Tess:[[1,'I GOT THE JOB'],[0,'WHAT'],[0,'i knew it!!!']]},MOOD={Jordan:2,Tess:3};
+let owner=base;const chats=new Map(),talk=n=>{if(owner!==base){chats.clear();owner=base}if(!chats.has(n))chats.set(n,(TALK[n]||[[1,'hey! it has been too long'],[0,'i know, i miss you']]).map(([them,t])=>({by:them?n:base,t})));return chats.get(n)};
+const other=()=>s.on===base?s.pal:base;
+const aim=()=>{s.me=s.on;s.who='';s.treat='';choose(other());if(s.on===base&&!s.why&&MOOD[s.pal])setWhy(MOOD[s.pal])};
+const load=g=>{Object.assign(s,{me:g.from,who:g.to,treat:g.treat,place:g.fixed?g.place:'',fixed:g.fixed,why:g.why,note:g.note,song:g.song,limit:g.limit,items:[0,1],time:0});photo=g.photo};
+const GING='<defs><pattern id="ging" width="26" height="26" patternUnits="userSpaceOnUse"><rect width="26" height="26" fill="#0A5F51"/><path d="M0 0h13v26H0zM0 0h26v13H0z" fill="#fff" fill-opacity=".16"/><path d="M0 0h13v13H0z" fill="#fff" fill-opacity=".14"/></pattern></defs>';
+const SEAL=(x,y)=>`<g class="seal" style="transform-origin:${x}px ${y}px"><circle cx="${x}" cy="${y}" r="21" fill="#17312B"/><path transform="translate(${x-170} ${y-122})" d="M170 134c-20-13-11-28 0-20 11-8 20 7 0 20z" fill="#fff"/></g>`;
+const front=(y,n)=>`<path d="M0 ${y+4}q0-8 8-3l110 59q12 6 24 0l110-59q8-5 8 3v138q0 12-12 12H12q-12 0-12-12z" fill="#EA5A90"/><text x="130" y="${y+136}" text-anchor="middle" font-size="20" font-weight="800" fill="#17312B">${esc(n)}</text>`;
+const flap=y=>`<path class="shutflap" style="transform-origin:130px ${y}px" d="M0 ${y+10}q0-10 10-10h240q10 0 10 10L142 ${y+72}q-12 7-24 0z" fill="#F5789F"/>`;
+const sealed=n=>`<svg viewBox="0 0 260 154" aria-hidden="true">${front(0,n)}${flap(0)}${SEAL(130,62)}</svg>`;
+const opened=(g,anim)=>{const w=g.fixed?P[g.place].n:g.treat;return`<svg class="${anim?'opening':''}" viewBox="0 0 260 304" aria-hidden="true">${GING}<path class="upflap" d="M0 162 116 18q14-14 28 0L260 162z" fill="url(#ging)"/><path d="M0 158h260v60H0z" fill="url(#ging)"/><g class="slip"><rect x="28" y="62" width="204" height="190" rx="14" fill="${g.fixed?P[g.place].c:T[g.treat]}"/><svg x="92" y="70" width="76" height="76" viewBox="0 0 154 154">${plate(FOOD[g.fixed?g.place:g.treat],'#fff').replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg><text text-anchor="middle" font-size="20" font-weight="800" letter-spacing="-.5" fill="#17312B"><tspan x="130" y="170">${w}'s</tspan><tspan x="130" y="190">on me</tspan></text></g>${front(150,g.to)}${anim?flap(150)+SEAL(130,212):''}</svg>`};
+V.msgs=()=>({title:'Your chats',text:'Pick one and send a gift without leaving the conversation.',back:'home',body:`<div class="people">${friends.map(f=>{const m=talk(f.n).at(-1),t=m.t||(m.used?'Used the gift':m.by===base?'You sent an envelope':'Sent you an envelope');return btn('thread',plate(FOOD[f.f[0]||'Dinner'])+`<span><b>${esc(f.n)}</b>${esc(t)}</span>`,'',f.n)}).join('')}</div>`});
+V.thread=()=>({});
+const paid0=V.paid,gift0=V.gift,places0=V.places,home0=V.home;
+V.paid=()=>({...paid0(),...(s.chat&&{actions:btn('thank',`Say thanks to ${esc(s.me)}`)+btn('chatBack',`Reddo ${esc(s.me)} back 💗`,'link')})});
+V.gift=()=>{const o=gift0();if(s.chat&&s.fixed)o.back='thread';return o};
+V.places=()=>{const o=places0();if(s.chat)o.back='thread';return o};
+V.home=()=>{const o=home0();if(s.who&&s.me===base)o.actions=o.actions.replace('<div class="links">',btn('toChat','Send it in a chat','go alt')+'<div class="links">');return o};
+const used=()=>{const l=talk(s.pal),m=l[s.gi],b=bill();if(m&&m.state!=='used'){m.state='used';l.push({by:m.gift.to,used:1,n:P[s.place].n,cost:b.off,fee:fee(),payer:m.gift.from},{by:m.gift.to,t:"thank you!! next one's on me"})}photo='';s.on=m.gift.to};
+Object.assign(A,{
+chats(){s=fresh();photo='';go('msgs');return 1},
+thread(n){s=fresh();photo='';s.chat=1;s.pal=n;s.on=base;go('thread');return 1},
+toChat(){s.chat=1;s.pal=s.who;s.on=base;s.drawer=true;talk(s.pal);go('thread');return 1},
+drawer(){s.drawer=!s.drawer;if(s.drawer)aim()},
+flip(){s.on=other();s.drawer=false;draw(true);return 1},
+say(){const i=$('#say'),t=i.value.trim();if(t)talk(s.pal).push({by:s.on,t});draw(false);$('#say')?.focus();return 1},
+put(){talk(s.pal).push({by:s.on,state:'sealed',gift:{from:s.on,to:other(),treat:s.treat,place:s.place,fixed:s.fixed,why:s.why,note:s.note.trim(),song:s.song,limit:s.limit,photo}});if(s.on===base&&!s.sentTo.includes(s.pal))s.sentTo.push(s.pal);s.drawer=false;s.pop=1;photo=''},
+unseal(i){haptic();const m=talk(s.pal)[i];if(m.state!=='sealed')return;m.state='open';load(m.gift);s.opening=+i},
+use(i){s.gi=+i;load(talk(s.pal)[i].gift);go(s.fixed?'gift':'places');return 1},
+thank(){used();go('thread');return 1},
+chatBack(){used();s.drawer=true;aim();go('thread');return 1}});
+function thread(){
+  const l=talk(s.pal),o=esc(other()),mine=s.on===base?"Your":esc(s.on)+"'s",lastGift=l.findLastIndex(m=>m.gift);
+  const logs=l.map((m,i)=>{const me=m.by===s.on,c=me?'me':'them';
+    if(m.t)return`<p class="msg ${c}">${esc(m.t)}</p>`;
+    if(m.used)return`<div class="note ${c}">${plate(CRUMBS)}<span><b>${me?'You':esc(m.by)} cleared the plate</b>${m.payer===s.on?`${m.n} ${money(m.cost)}, plus a $${m.fee/100} fee`:`${m.n}, you paid $0`}</span></div>`;
+    const g=m.gift,open=m.state!=='sealed',anim=s.opening===i,can=!me&&!open;
+    return`<div class="envl ${c} ${s.pop&&i===l.length-1?'pop':''}">${can?btn('unseal',sealed(g.to),'',i,`aria-label="Open the envelope from ${esc(g.from)}"`):open?opened(g,anim):sealed(g.to)}${can?'<span>Tap to open</span>':me?`<span>${{sealed:'Delivered',open:`${esc(g.to)} opened it`,used:`${esc(g.to)} used it`}[m.state]}</span>`:''}
+    ${!me&&open?`<div class="inside ${anim?'late':''}">${g.photo?`<img class="pic" src="${g.photo}" alt="A photo from ${esc(g.from)}">`:''}${g.note?`<p>${esc(g.note)}</p>`:''}${g.song>=0&&i===lastGift?btn('play',`<i></i><span>Play ${SONGS[g.song][0]}</span>`,'chip play'):''}${m.state==='open'?btn('use',g.fixed?'Use my gift':'Pick my place','go',i):''}</div>`:''}</div>`}).join('');
+  const last=l.at(-1),wait=last.gift&&last.state==='sealed'&&last.by===s.on||l.some(m=>m.used)&&s.on!==base&&last.t&&last.by===s.on;
+  const x=F(other()),opts=[...x.f.map(k=>[k,P[k].n]),...Object.keys(T).map(t=>[t,t])];
+  const bottom=s.drawer?`<div class="drawer"><div class="dh"><b>What's on you?</b>${btn('drawer','Close','link')}</div><div class="tray">${opts.map(([k,n])=>btn('what',plate(FOOD[k])+n,'',k,`aria-pressed="${s.fixed?k===s.place:k===s.treat}"`)).join('')}</div><div class="din"><input data-i="note" maxlength="160" aria-label="Your note" value="${esc(s.note)}">${chips('limit',(cafe()?[5,10,15]:[25,50,75]).map(v=>[v,'Up to $'+v]),v=>v===s.limit,'Limit')}<p class="small">You pay for what they get, plus a $${fee()/100} fee.${s.fixed?'':' They pick the place.'}</p>${btn('put','Reddo '+o)}</div></div>`
+  :`<div class="comp"><button type="button" class="plus" data-a="drawer" data-v="" aria-label="Send a Reddo">${plate(FOOD.Dinner,'#FFD24A')}</button><input id="say" maxlength="200" aria-label="Message" placeholder="Message ${o}" autocomplete="off">${btn('say','Send','chip')}</div>`;
+  return`<section class="chatbox"><div class="ch">${btn('chats','Back','backb')}<h1>${o}</h1>${btn('flip',`Go to ${s.on===base?esc(s.pal)+"'s":'your'} phone`,'link')}</div><div class="log">${logs}${wait?`<div class="hop">${btn('flip',s.on===base?`See it on ${esc(s.pal)}'s phone`:'See it on your phone','chip')}</div>`:''}</div>${bottom}</section>`}
+const layout0=layout;
+layout=v=>{const x=$('.tray')?.scrollLeft||0;if(s.view!=='thread')return layout0(v);const h=thread();queueMicrotask(()=>{s.opening=s.pop=null;const l=$('.log');if(l){l.scrollTop=l.scrollHeight}if($('.tray'))$('.tray').scrollLeft=x});return h};
+$('#app').addEventListener('keydown',e=>{if(e.target.id==='say'&&e.key==='Enter'&&!e.isComposing){e.preventDefault();A.say()}});
+draw(true);
 
-function stop(){clearTimeout(songT);if(audio){audio.close().catch(()=>{});audio=null}$('play').classList.remove('on');$('play').setAttribute('aria-pressed','false');$('playWord').textContent='Play'}
-function playSong(max=99){
-  stop();
-  const[,wave,step,all]=SONGS[s.song],notes=all.slice(0,max);
-  try{
-    audio=new(window.AudioContext||window.webkitAudioContext)();
-    notes.forEach((n,i)=>{const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+.05+i*step;o.type=wave;o.frequency.value=440*Math.pow(2,(n-69)/12);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(wave==='square'?.05:.16,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+step*1.6);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+step*1.7)});
-  }catch(e){}
-  songT=setTimeout(stop,(notes.length*step+.6)*1000);
 }
-function choices(){
-  $('why').innerHTML=WHY.map((w,i)=>`<button type="button" data-i="${i}" aria-pressed="${s.why===i}">${w[0]}</button>`).join('');
-  $('photos').innerHTML=PHOTOS.map((p,i)=>`<button type="button" data-i="${i}" aria-pressed="${s.photo===i}">${pic(p)}</button>`).join('')+(mine?`<button type="button" data-i="3" aria-pressed="${s.photo===3}" aria-label="Your photo, tap to change it"><img src="${mine}" alt=""></button>`:'<button type="button" class="up" data-i="3">Add yours</button>');
-  $('songs').innerHTML=SONGS.map((g,i)=>`<button type="button" data-i="${i}" aria-pressed="${s.song===i}">${g[0]}</button>`).join('');
-}
-function paint(){
-  const who=s.name.trim()||'Your friend',W=WHY[s.why];
-  const ask=s.mode==='ask';
-  $('line').textContent=ask?'Hungry? Ask a friend.':W[1](who);
-  $('askHelp').hidden=!ask;$('whyBox').hidden=$('whoBox').hidden=$('far').hidden=ask;
-  const up=soonest(),bd=bdays.get(s.name);$('soon').hidden=ask||!up;
-  if(up)$('soonText').textContent=`${up.n}'s birthday is ${up.days===0?'today':up.days===1?'tomorrow':'in '+up.days+' days'}`;
-  $('bdLink').textContent=bd?`${who}'s birthday: ${MON[bd[0]]} ${bd[1]}. Change`:`Add ${who}'s birthday`;$('bdLink').hidden=!s.name.trim();$('where').textContent=ask?'What kind of treat are you craving?':'Pick a treat. They choose where.';
-  $('pals').innerHTML='';for(const n of pals){const b=document.createElement('button');b.type='button';b.textContent=b.dataset.n=n;b.setAttribute('aria-pressed',n===s.name);$('pals').append(b)}
-  $('pals').insertAdjacentHTML('beforeend','<button type="button" data-new="1">+ New</button>');
-  $('treats').innerHTML=TREATS.map(([label,kind,emoji,color])=>`<button type="button" data-kind="${kind}" style="background:${color}"><span><b>${emoji} ${label}'s on me</b>They choose where and when</span><i>Choose</i></button>`).join('');
-  const bday=W[0]==='Birthday',plain=s.quick&&!bday;$('pola').hidden=$('play').hidden=plain;$('said').style.fontSize=plain?'30px':'';$('qExtra').hidden=!bday;$('special').textContent=bday?'Use your own photo, song or note':'Add a photo, song or your own note';
-  $('mode').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===s.mode));
-  $('front').textContent=W[2];$('hello').textContent=W[3](who);$('bits').hidden=!W[5];
-  document.querySelectorAll('.who').forEach(e=>e.textContent=who);
-  $('whose').textContent=['got','open','voucher','form','wallet','paid','askOpen'].includes(s.view)?who+"'s phone":'Your phone';
-
-  const[n,,c,item,menu,extra]=PLACES[s.place];
-  document.documentElement.style.setProperty('--ticket',c);
-  $('redeemPlaces').innerHTML=eligiblePlaces().map(({place,index})=>`<button type="button" data-i="${index}" style="background:${place[2]}"><span><b>${place[0]}</b>${place[1]}</span><i>Choose</i></button>`).join('');
-  $('pola').innerHTML=photoHTML();$('said').textContent=s.note;$('song').textContent=SONGS[s.song][0];
-  const from=s.from.trim()||'Your friend',L=Number(s.limit),m=c=>c?'$'+(c/100).toFixed(2):'$0',T=(id,t)=>$(id).textContent=t;
-  T('redeemTitle',`Where should ${who} get their ${categoryLabel().toLowerCase()}?`);T('redeemHelp',`Pick a place for this ${categoryLabel().toLowerCase()} gift. ${from} set the limit; you choose when to use it.`);
-  const steps=s.category==='coffee'?[5,10,15]:[25,50,75],fee=s.category==='coffee'?100:200;
-  document.querySelectorAll('#limits button').forEach(b=>b.remove());
-  $('limits').insertAdjacentHTML('beforeend',steps.map(v=>`<button type="button" data-v="${v}" aria-pressed="${v===L}">$${v}</button>`).join(''));
-  $('seal').disabled=!s.name.trim()||!(L>0);
-  T('limitHelp',L>0?`Demo only: a $${L} spending limit. No payment or order is processed.`:'Set a limit to send it.');
-  const what=`${categoryLabel()} at ${n}`,full=[...menu,extra],ahead=s.ver==='order',buy=ahead?full.filter((_,i)=>s.eat.includes(i)):menu,sub=buy.reduce((a,x)=>a+x[1],0),tax=Math.round(sub*.095),total=sub+tax,off=Math.min(total,L*100),owe=total-off;
-  T('t1',`${categoryLabel()}'s on me`);T('t2',`${categoryLabel()} gift`);T('use','Pick my restaurant');
-  T('gTitle',`${who}, ${from} reddo'd you`);T('qSend','Reddo '+who);T('vFrom',`${from} reddo'd you`);T('vTitle',`${categoryLabel()} at ${n}`);T('v1',`Pick anything on the menu at the place you chose.`);T('v2',`Use it whenever you're ready. No coordinating schedules.`);T('v3',`Your gift limit is $${L}.`);T('vLimit',`Demo only: no payment or order is processed.`);T('payIt','Choose what to get');
-  T('redoBack',`Reddo ${from} back 💗`);$('redoBack').hidden=ask;
-  document.querySelectorAll('#ver button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===s.ver));$('ver').hidden=s.mode==='ask';
-  $('eat').innerHTML=full.map((x,i)=>{const on=s.eat.includes(i);return`<button type="button" data-i="${i}" aria-pressed="${on}"><span>${x[0]}</span><span>${m(x[1])}</span><small>${on?'Added':'Add'}</small></button>`}).join('');
-  $('times').innerHTML=TIMES.map((t,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===s.time}">${t}</button>`).join('');
-  T('locL',`Which ${n}?`);T('fTotal',m(total));T('fHelp',!buy.length?'Add something to order.':owe?`That's over the $${L} limit. Take something off.`:`Covered by ${from}. You pay $0.`);$('place').disabled=!buy.length||!!owe||!s.loc.trim();
-  T('tWord','Total');T('wTitle',`At the ${n} register`);T('tSum',m(total));T('cFrom','From '+from);T('cWhat',what);T('cOnly',`Only works at ${n}`);T('cUp','Up to $'+L);
-  T('pPick',ahead?`Pick it up at ${s.loc.trim()} at ${TIMES[s.time]}. It's under ${who}.`:'');$('pPick').hidden=!ahead;
-  T('pTitle',ahead?`Your ${item} is ordered`:owe?`Your ${item} is mostly covered`:`Your ${item} is covered`);T('pPlace',n);T('pFrom',`1 ${item} from ${from}`);T('pOff','-'+m(off));T('pOwe',m(owe));T('thank','Say thanks to '+from);
-  $('pLines').innerHTML=[...buy,['Tax',tax]].map(x=>`<div class="row"><span>${x[0]}</span><span>${m(x[1])}</span></div>`).join('');
-  $('pOver').hidden=!owe;T('pOver',`That went over the $${L} limit, so you pay the difference.`);
-  const all=[...menu,extra],got=all.filter((_,i)=>s.picked.includes(i)),aSub=got.reduce((a,x)=>a+x[1],0),aTax=Math.round(aSub*.095),aSum=aSub+aTax;
-  $('items').innerHTML=all.map((x,i)=>{const on=s.picked.includes(i);return`<button type="button" data-i="${i}" aria-pressed="${on}"><span>${x[0]}</span><span>${m(x[1])}</span><small>${on?'Added':'Add'}</small></button>`}).join('');
-  document.querySelectorAll('.lines').forEach(e=>e.innerHTML=[...got,['Tax',aTax]].map(x=>`<div class="row"><span>${x[0]}</span><span>${m(x[1])}</span></div>`).join(''));
-  T('aTitle',`What do you want from ${n}?`);T('aTotal',m(aSum));$('askSend').disabled=!got.length||!s.name.trim();
-  T('oTitle',`${from} wants ${n}`);T('oNote',s.aNote);T('oPlace',from+"'s order");T('oFee',m(fee));T('oPay',m(aSum+fee));T('yes','Get it for '+from);
-  T('back1',`Reddo ${who} back`);T('yTitle',`${who} got you ${n}`);T('yText',`It's paid for, ${from}. Go pick it up.`);T('nTitle',`${who} can't this time`);
-  T('qTitle',`${categoryLabel()} gift`);T('qNote',s.note);$('qNote').hidden=!s.note.trim();T('qFrom',`To ${who}, from ${from}`);T('qHelp',`Demo only: up to $${L}. They choose a restaurant and when to use it.`);
-  T('dTitle',`${who} used your ${categoryLabel().toLowerCase()} gift`);T('dWhat',what);T('dCost',m(off));T('dFee',m(fee));T('dPaid',m(off+fee));T('dSaved',L*100>off?`Your limit was $${L}. You were only charged for what they got.`:'');
-}
-function fly(){
-  const m=$('mail'),end=()=>m.setAttribute('transform','translate(284 74)');
-  if(calm())return end();
-  const path=document.querySelector('#map path[stroke-dasharray]'),L=path.getTotalLength(),t0=performance.now();
-  const f=t=>{if(s.view!=='sent')return end();const k=Math.min(1,(t-t0)/2400),e=k*k*(3-2*k),p=path.getPointAtLength(L*e);m.setAttribute('transform',`translate(${p.x} ${p.y-32*e}) rotate(${-14*(1-e)}) scale(${.75+.25*e})`);if(k<1)requestAnimationFrame(f)};
-  requestAnimationFrame(f);
-}
-function show(v){
-  stop();clearTimeout(openT);s.view=v;document.body.dataset.view=v;$('got').classList.remove('opening');$('env').disabled=false;$('wallet').classList.remove('tapped');$('tap').disabled=false;
-  for(const id of['home','quick','pack','sent','got','open','redeem','voucher','form','wallet','paid','done','askMenu','askOpen','askYes','askNo'])$(id).hidden=id!==v;
-  paint();scrollTo(0,0);if(v==='sent')fly();
-  if(started){const h=$(v).querySelector('h1');h.tabIndex=-1;h.style.outline='none';h.focus({preventScroll:true})}
-}
-let started=false;
-$('treats').onclick=e=>{const b=e.target.closest('button');if(!b)return;s.category=b.dataset.kind;s.place=defaultPlace(s.category);s.eat=[0,1];$('limit').value=s.limit=limits[PLACES[s.place][3]];if(s.mode==='ask'){s.picked=[0];show('askMenu')}else{s.quick=true;show('quick')}};
-$('redeemPlaces').onclick=e=>{const b=e.target.closest('button');if(!b)return;s.place=+b.dataset.i;show('voucher')};
-$('why').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;setWhy(i);$('why').children[i].focus()};
-$('photos').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(i===3&&(!mine||s.photo===3))return $('file').click();s.photo=i;choices()};
-$('file').onchange=e=>{
-  const f=e.target.files[0];e.target.value='';if(!f)return;
-  const url=URL.createObjectURL(f),im=new Image();
-  im.onload=()=>{if(mine)URL.revokeObjectURL(mine);mine=url;s.photo=3;$('photoMsg').textContent='Added. It stays in this browser.';choices()};
-  im.onerror=()=>{URL.revokeObjectURL(url);$('photoMsg').textContent="That photo wouldn't open. Try a JPG or a screenshot of it."};
-  im.src=url;
-};
-$('songs').onclick=e=>{const b=e.target.closest('button');if(b){s.song=+b.dataset.i;choices();playSong(8)}};
-$('name').oninput=$('aName').oninput=e=>{s.name=$('name').value=$('aName').value=e.target.value;paint()};
-$('note').oninput=e=>{s.note=e.target.value};
-$('toHome').onclick=()=>{s.quick=true;show('quick')};
-$('seal').onclick=$('qSend').onclick=()=>{keep();show('sent')};
-$('qBack').onclick=()=>show('home');$('special').onclick=()=>{s.quick=false;show('pack')};
-const setWhy=i=>{if(!s.note.trim()||WHY.some(w=>w[4]===s.note))$('note').value=s.note=WHY[i][4];s.why=i;choices();paint()};
-const dayList=()=>{const v=+$('bdD').value||1;$('bdD').innerHTML=Array.from({length:DAYS[+$('bdM').value]},(_,i)=>`<option>${i+1}</option>`).join('');$('bdD').value=Math.min(v,DAYS[+$('bdM').value])};
-const bdOpen=o=>{$('bdBox').hidden=!o;$('bdLink').setAttribute('aria-expanded',o)};
-$('bdM').innerHTML=MON.map((x,i)=>`<option value="${i}">${x}</option>`).join('');dayList();$('bdM').onchange=dayList;
-$('bdLink').onclick=()=>{const o=$('bdBox').hidden;if(o){const[a,b]=bdays.get(s.name)||[0,1];$('bdM').value=a;dayList();$('bdD').value=b}bdOpen(o);if(o)$('bdM').focus()};
-$('bdBox').onsubmit=e=>{e.preventDefault();bdays.set(s.name,[+$('bdM').value,+$('bdD').value]);store();bdOpen(false);paint();$('bdLink').focus()};
-$('soon').onclick=()=>{const u=soonest();if(!u)return;pick(u.n);setWhy(WHY.findIndex(w=>w[0]==='Birthday'));$('why').scrollLeft=0;$('where').scrollIntoView({block:'start',behavior:calm()?'auto':'smooth'});$('treats').querySelector('button').focus({preventScroll:true})};
-const pick=n=>{bdOpen(false);s.name=$('name').value=$('aName').value=n;paint()};
-$('pals').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.new){$('newBox').hidden=false;$('newPal').focus();return}pick(b.dataset.n);[...$('pals').children].find(x=>x.dataset.n===s.name)?.focus()};
-$('newBox').onsubmit=e=>{e.preventDefault();const n=$('newPal').value.trim();if(!n)return;if(!pals.includes(n))pals.unshift(n);$('newPal').value='';$('newBox').hidden=true;pick(n);store();$('pals').scrollLeft=0};
-$('toGot').onclick=()=>show('got');
-$('env').onclick=()=>{if(calm())return show('open');$('env').disabled=true;$('got').classList.add('opening');openT=setTimeout(()=>show('open'),1500)};
-$('play').onclick=()=>{if($('play').classList.contains('on'))return stop();playSong();$('play').classList.add('on');$('play').setAttribute('aria-pressed','true');$('playWord').textContent='Stop'};
-$('from').oninput=$('aFrom').oninput=e=>{s.from=$('from').value=$('aFrom').value=e.target.value;paint()};
-$('aNote').oninput=e=>{s.aNote=e.target.value;paint()};
-const chatOpen=on=>{stop();$('chat').hidden=!on;$('chat').querySelector('iframe')?.remove();if(on){const f=document.createElement('iframe');f.src='chat.html';f.title='Reddo in a chat';$('chat').append(f);$('chatClose').focus()}else $('mode').querySelector('[data-m=chat]').focus()};
-$('chatClose').onclick=()=>chatOpen(false);
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('chat').hidden)chatOpen(false)});
-$('mode').onclick=e=>{const b=e.target.closest('button');if(b?.dataset.m==='chat')return chatOpen(true);if(b){s.mode=b.dataset.m;paint()}};
-$('items').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;s.picked=s.picked.includes(i)?s.picked.filter(x=>x!==i):[...s.picked,i];paint();$('items').children[i].focus()};
-$('askBack').onclick=()=>show('home');$('askSend').onclick=()=>show('askOpen');
-$('yes').onclick=()=>show('askYes');$('no').onclick=()=>show('askNo');
-$('back1').onclick=()=>{s.mode='send';show('home')};$('retry').onclick=()=>show('askMenu');
-$('limit').oninput=e=>{e.target.value=s.limit=e.target.value.replace(/\D/g,'');paint()};
-$('limits').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(!v)return;$('limit').value=s.limit=v;paint();$('limits').querySelector(`[data-v="${v}"]`).focus()};
-$('use').onclick=()=>show('redeem');
-$('redeemBack').onclick=()=>show('open');
-$('redoBack').onclick=()=>{const recipient=s.name;s.name=$('name').value=$('aName').value=s.from.trim()||'Your friend';s.from=$('from').value=$('aFrom').value=recipient;s.mode='send';s.quick=true;show('home')};
-$('payIt').onclick=()=>show(s.ver==='order'?'form':'wallet');
-$('ver').onclick=e=>{const b=e.target.closest('button');if(!b)return;s.ver=b.dataset.v;['form','wallet','paid','done'].includes(s.view)?show('voucher'):paint()};
-$('formBack').onclick=()=>show('voucher');$('place').onclick=()=>show('paid');
-$('eat').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;s.eat=s.eat.includes(i)?s.eat.filter(x=>x!==i):[...s.eat,i];paint();$('eat').children[i].focus()};
-$('times').onclick=e=>{const b=e.target.closest('button');if(!b)return;s.time=+b.dataset.i;paint();$('times').children[s.time].focus()};
-$('loc').oninput=e=>{s.loc=e.target.value;paint()};
-$('tap').onclick=()=>{$('tap').disabled=true;$('wallet').classList.add('tapped');$('tWord').textContent='Paid';openT=setTimeout(()=>show('paid'),1500)};
-$('thank').onclick=()=>show('done');
-$('again').onclick=()=>show('home');
-const C=['#E0457B','#2F5BEA','#FF6B42','#1B1726','#5DB97B'];
-$('bits').innerHTML=Array.from({length:13},(_,i)=>`<i style="right:${(i*37)%92}px;top:${(i*61)%165-14}px;width:${9+i%3*6}px;background:${C[i%5]};rotate:${i*53%180}deg;animation-delay:${i%7*.07}s"></i>`).join('');
-const start=d=>{if(d&&PLACES[d.place]&&WHY[d.why]&&$(d.view)&&Array.isArray(d.picked)&&Array.isArray(d.eat)){Object.assign(s,d);if(!TREATS.some(([,kind])=>kind===s.category))s.category=PLACES[s.place][3]==='coffee'?'coffee':'dinner';if(s.photo===3)s.photo=0;$('name').value=$('aName').value=s.name;$('aNote').value=s.aNote;$('loc').value=s.loc;$('note').value=s.note;$('from').value=$('aFrom').value=s.from;$('limit').value=s.limit}else{s.note=$('note').value=WHY[s.why][4];$('name').value=$('aName').value=s.name;$('from').value=$('aFrom').value=s.from}choices();show(s.view);started=true;$('why').scrollLeft=$('why').querySelector('[aria-pressed=true]').offsetLeft-140};
-window.claude?.hot?.snapshot(()=>({...s}));
-window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
-}
-</script>
-</body>
-</html>
+</script></body></html>

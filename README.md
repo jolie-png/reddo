@@ -1,6 +1,6 @@
 # Reddo
 
-A mobile-friendly, static prototype for sending coffee, lunch, or dinner to a friend who lives far away. The sender sets a spending limit and adds a personal note; the recipient picks from sample restaurants and chooses when to use the gift. It includes an envelope reveal, a one-tap “Reddo them back” path, and a chat-story companion.
+A mobile-friendly, static “The Table” prototype for sending coffee, lunch, or dinner to a friend who lives far away. It uses illustrated plates on a green checkered tablecloth, a white bottom sheet, subtle selection and lid-reveal motion, and an offline conversation with pink envelopes. The sender adds a personal touch; the recipient can choose a place or general treat and send a gift back.
 
 **This is a visual prototype only.** It does not process payments, place food orders, deliver messages, or create redeemable vouchers. User-selected photos stay in the current browser session.
 
@@ -15,3 +15,15 @@ Before the first deployment, open **Settings → Pages** and set the build and d
 <https://jolie-png.github.io/reddo/>
 
 `chat.html` is the chat-story page and is linked from the main site.
+
+## Swift Student Challenge foundation
+
+The `SwiftUIFoundation/` folder contains the first native SwiftUI stage:
+
+- `Friend` model and birthday calculation
+- `TableclothBackground`
+- `FriendPlateView`
+- `ReddoHomePreview`
+- `ReddoApp`
+
+These files are source guidance for Xcode and are not embedded in the website. This Linux host cannot compile SwiftUI or create an `.xcodeproj`; open the files in Xcode on macOS for previews and device testing.
