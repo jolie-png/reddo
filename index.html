@@ -27,7 +27,7 @@ header{display:flex;justify-content:space-between;align-items:center;min-height:
 .sheet{padding:26px 24px max(24px,env(safe-area-inset-bottom));border-radius:28px 28px 0 0;background:#fff;display:grid;gap:14px}
 h1{font-size:34px;line-height:1.05;font-weight:800;letter-spacing:-.03em;overflow-wrap:anywhere;text-wrap:balance}
 h2,label{margin:6px 0 -6px;font-size:16px;font-weight:600}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.pick{display:grid;gap:8px}.tray{align-items:start!important}.tray .fav{display:block;white-space:nowrap}.tray .fav small{display:block;font-size:13px;font-weight:600}.pick h2{margin:0}.pick .chips+h2{margin-top:8px}
 .chip{min-height:48px;padding:0 15px;border:2px solid var(--ink);border-radius:15px;background:#fff;font-weight:600}
 .chip[aria-pressed=true]{background:var(--sun)}
 .go{width:100%;min-height:60px;border:2px solid var(--ink);border-radius:18px;background:var(--ink);color:#fff;font-size:21px;font-weight:800}
@@ -78,7 +78,8 @@ input,textarea,select{width:100%;min-height:52px;padding:12px 14px;border:2px so
 @keyframes gone{to{transform:scale(0)}}@keyframes fold{to{transform:scaleY(0)}}@keyframes unfold{from{transform:scaleY(0)}}@keyframes out{from{transform:translateY(174px)}}
 @media(prefers-reduced-motion:reduce){.opening .seal,.opening .shutflap,.confetti{display:none}*,*:before,*:after{animation:none!important;transition:none!important}}
 @media(max-width:350px){h1{font-size:29px}.plates button{font-size:18px}}
-@media(max-height:700px){header{padding-top:12px}.hero{padding-top:8px;padding-bottom:12px}.sheet{padding-top:20px;gap:10px}.plates{gap:8px}.plates svg{width:min(100%,128px)}.sheet h1{font-size:31px}}
+@media(max-height:900px){.hero:has(.plates){padding-top:6px;padding-bottom:14px}.plates svg{width:min(100%,120px)}}
+@media(max-height:700px){.pick{gap:6px}.pick .chips+h2{margin-top:4px}.pick .chip{min-height:44px}.hero:has(.plates){padding-top:4px;padding-bottom:8px}header{padding-top:12px}.hero{padding-top:8px;padding-bottom:12px}.sheet{padding-top:20px;gap:10px}.plates{gap:8px}.plates svg{width:min(100%,92px)}.sheet h1{font-size:28px}}
 @media(max-width:280px){.plates{gap:6px}.plates svg{width:min(100%,112px)}.sheet{padding-inline:18px}}
 </style></head><body><main id="app"></main><input type="file" id="file" accept="image/*" hidden>
 <script>
@@ -187,10 +188,10 @@ const small=t=>`<p class="small">${t}</p>`;
 const pickList=()=>Object.keys(P).filter(k=>s.ask||!!P[k].cafe===(s.treat==='Coffee'));
 const V={
 home(){
-  const w=esc(s.who),x=F(s.who),opts=[...(s.who?x.f.map(k=>[k,P[k].n]):[]),...Object.keys(T).map(t=>[t,t])];
+  const w=esc(s.who),x=F(s.who),favs=s.who?x.f.map(k=>[k,'♥ '+P[k].n]):[],any=Object.keys(T).map(t=>[t,t]),on=v=>s.fixed?v===s.place:v===s.treat;
   const out={title:s.who?`${thing()}'s on me, ${w}`:s.treat?`Who's ${s.treat.toLowerCase()} for?`:WORDS.home,
-  text:s.who?`You pay for what they get, up to $${s.limit}. It can last them a few treats.`:s.treat?'Tap a friend.':WORDS.homeText,
-  body:chips('what',opts,v=>s.fixed?v===s.place:v===s.treat,'What to send')};
+  text:s.who?`You pay for what they get, up to $${s.limit}.${favs.length?'':' It can last them a few treats.'}`:s.treat?'Tap a friend.':WORDS.homeText,
+  body:favs.length?`<div class="pick"><h2>${w}'s favorites</h2>${chips('what',favs,on,w+"'s favorites")}<h2>Or let ${w} choose where</h2>${chips('what',any,on,'Let '+w+' choose where')}</div>`:chips('what',any,on,'What to send')};
   if(s.who){const g=s.cast?null:mine(s.who).find(g=>g.from===s.me);
     out.actions=btn('send','Reddo '+w)+`<div class="links">${btn('go','Make it personal','link','details')}${s.me===base&&!s.cast?btn('toChat','Send it in a chat','link'):''}</div>`+(g?btn('plate',`${money(left(g))} is still on ${w}'s plate`,'link',s.who):'')}
   else if(!s.treat){const m=mine(base);out.actions=(m.length?btn('plate',`<span>Still on your plate 🍽️</span><b>${money(m.reduce((a,g)=>a+left(g),0))}</b>`,'still',base):'')+btn('go','See how it feels','link','stories')}
@@ -320,7 +321,7 @@ function thread(){
     ${!me&&open?`<div class="inside ${anim?'late':''}">${g.photo?`<img class="pic" src="${g.photo}" alt="A photo from ${esc(g.from)}">`:''}${g.note?`<p>${esc(g.note)}</p>`:''}${g.song>=0&&i===lastGift?btn('play',`<i></i><span>Play ${SONGS[g.song][0]}</span>`,'chip play'):''}${m.state==='open'&&state(g)==='open'?btn('useChat',g.treats.length?'Use the rest':g.fixed?'Use my gift':'Pick my place','go',i):''}</div>`:''}</div>`}).join('');
   const last=l.at(-1),wait=last.gift&&last.state==='sealed'&&last.by===s.on||l.some(m=>m.used)&&s.on!==base&&last.by===s.on;
   const x=F(other()),opts=[...x.f.map(k=>[k,P[k].n]),...Object.keys(T).map(t=>[t,t])];
-  const bottom=s.drawer?`<div class="drawer"><div class="dh"><b>What's on you?</b>${btn('drawer','Close','link')}</div><div class="tray">${opts.map(([k,n])=>btn('what',plate(FOOD[k])+n,'',k,`aria-pressed="${s.fixed?k===s.place:k===s.treat}"`)).join('')}</div><div class="din"><input data-i="note" maxlength="160" aria-label="Your note" value="${esc(s.note)}">${chips('limit',(cafe()?[5,10,15]:[20,30,50]).map(v=>[v,'Up to $'+v]),v=>v===s.limit,'Limit')}<p class="small">You pay for what they get.${s.fixed?'':' They pick the place.'}</p>${btn('put','Reddo '+o)}</div></div>`
+  const bottom=s.drawer?`<div class="drawer"><div class="dh"><b>What's on you?</b>${btn('drawer','Close','link')}</div><div class="tray">${opts.map(([k,n])=>btn('what',plate(FOOD[k])+(P[k]?`<span class="fav">${n}<small>♥ favorite</small></span>`:n),'',k,`aria-pressed="${s.fixed?k===s.place:k===s.treat}"`)).join('')}</div><div class="din"><input data-i="note" maxlength="160" aria-label="Your note" value="${esc(s.note)}">${chips('limit',(cafe()?[5,10,15]:[20,30,50]).map(v=>[v,'Up to $'+v]),v=>v===s.limit,'Limit')}<p class="small">You pay for what they get.${s.fixed?'':' They pick the place.'}</p>${btn('put','Reddo '+o)}</div></div>`
   :`<div class="comp"><button type="button" class="plus" data-a="drawer" data-v="" aria-label="Send a Reddo">${plate(FOOD.Dinner,'#FFD24A')}</button><input id="say" maxlength="200" aria-label="Message" placeholder="Message ${o}" autocomplete="off">${btn('say','Send','chip')}</div>`;
   return`<section class="chatbox"><div class="ch">${btn('chats','Back','backb')}<h1>${o}</h1>${btn('flip',`Go to ${s.on===base?esc(s.pal)+"'s":'your'} phone`,'link')}</div><div class="log">${logs}${wait?`<div class="hop">${btn('flip',s.on===base?`See it on ${esc(s.pal)}'s phone`:'See it on your phone','chip')}</div>`:''}</div>${bottom}</section>`}
 const layout0=layout;
