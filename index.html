@@ -40,6 +40,7 @@ input,textarea,select{width:100%;min-height:52px;padding:12px 14px;border:2px so
 .menu{display:grid;gap:8px}.menu button{display:flex;gap:12px;align-items:center;min-height:56px;padding:0 16px;border:2px solid var(--ink);border-radius:15px;background:#fff;font-weight:600;text-align:left}.menu span:first-child{flex:1}.menu small{width:46px;text-align:right;font-size:15px}.menu [aria-pressed=true]{background:var(--sun)}
 .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.off{margin:0 -8px;padding:8px;border-radius:10px;background:var(--sun);font-weight:600}
 .sum{padding-top:12px;border-top:2px solid var(--ink);font-weight:600}.sum b{font-size:34px;font-weight:800;line-height:1}
+.still{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:56px;padding:0 16px;border:0;border-radius:15px;background:var(--sun);font-weight:600;text-align:left}.still b{font-size:22px;font-weight:800}.sumup{margin:0;padding:14px 16px;border-radius:15px;align-items:center}.sumup b{font-size:30px;font-weight:800;line-height:1}.nav{align-items:center}
 .small{font-size:15px;color:var(--soft)}.big{font-size:23px;font-weight:800;line-height:1.15}
 .pic{width:100%;max-height:220px;object-fit:cover;border-radius:18px}.photo{display:flex;gap:12px;align-items:center}.photo img{width:72px;height:72px;object-fit:cover;border-radius:14px}
 .play{justify-self:start;display:flex;align-items:center;gap:10px}.play i{border:solid #0000;border-width:7px 0 7px 12px;border-left-color:var(--ink)}.play.on i{border:0;width:12px;height:12px;background:var(--ink)}
@@ -102,28 +103,31 @@ const one=(x,a='')=>`<div class="one" ${a}>${x}</div>`;
 function hero(){
   const gift=FOOD[art()]||'',c=color();
   switch(s.view){
-  case'home':return`<div class="plates">${people().map(f=>{const b=s.sentTo.includes(f.n)?'':bday(f),on=f.n===s.who;return btn('who',plate(FOOD[on?art():f.f[0]||'Dinner'])+(b?`<span class="tag">${b}</span>`:'')+esc(f.n),'',f.n,`aria-pressed="${on}" aria-label="${on?'Selected friend:':'Choose friend:'} ${esc(f.n)}${b?'. '+esc(b):''}"`)}).join('')}${s.me===base&&friends.length<12?btn('seat','<svg viewBox="0 0 154 154" fill="none" stroke="#fff" aria-hidden="true"><circle cx="77" cy="77" r="65" stroke-width="3" stroke-dasharray="9 10"/><path d="M77 59v36M59 77h36" stroke-width="5" stroke-linecap="round"/></svg>Save a seat',''):''}</div>`;
+  case'home':return`<div class="plates">${people().map(f=>{const b=s.sentTo.includes(f.n)?'':bday(f),on=f.n===s.who;return btn('who',plate(FOOD[on?art():f.f[0]||'Dinner'])+(b?`<span class="tag">${b}</span>`:'')+esc(f.n),'',f.n,`aria-pressed="${on}" aria-label="${on?'Selected friend:':'Choose friend:'} ${esc(f.n)}${b?'. '+esc(b):''}"`)}).join('')}${s.me===base&&!s.cast&&friends.length<12?btn('seat','<svg viewBox="0 0 154 154" fill="none" stroke="#fff" aria-hidden="true"><circle cx="77" cy="77" r="65" stroke-width="3" stroke-dasharray="9 10"/><path d="M77 59v36M59 77h36" stroke-width="5" stroke-linecap="round"/></svg>Save a seat',''):''}</div>`;
   case'places':return`<div class="plates">${pickList().map(k=>btn('place',plate(FOOD[k],P[k].c)+P[k].n+`<small>${P[k].d}</small>`,'',k)).join('')}</div>`;
+  case'plate':{const l=mine(s.at);return l.length?`<div class="plates">${l.slice(0,8).map(g=>btn('use',plate(FOOD[g.fixed?g.place:g.treat],g.fixed?P[g.place].c:T[g.treat])+`${money(left(g))}<small>${giftName(g)}, from ${esc(g.from)}</small><small>Good until ${lastDay(g)}</small>`,'',g.id)).join('')}</div>`:one(plate(CRUMBS))}
+  case'scene':return one(plate(''));
+  case'end':return one(plate(CRUMBS,'#FFD24A'));
   case'sent':return one(plate(gift,c,LID));
   case'got':return one(plate(gift,c,LID),'data-a="lift"');
   case'open':return one(plate(gift,c,STEAM));
   case'counter':return`<div><div class="till"><div role="status"><span id="word">Total</span><b>${money(bill().total)}</b></div></div><div class="pass">From ${esc(s.me)}<b>${P[s.place].n}</b>Up to $${s.limit}</div></div>`;
-  case'done':return one(plate(CRUMBS,c));
+  case'done':return one(plate(state(now())==='cleared'?CRUMBS:gift,c));
   case'askNo':return one(plate('',c));
   case'gift':case'paid':case'askGot':case'askYes':return one(plate(gift,c));
   }return''}
-function layout(v){const h=hero();const celebration=s.view==='open'&&s.why===1&&!calm()?`<div class="confetti" aria-hidden="true">${Array.from({length:12},(_,i)=>`<i style="left:${6+i*8}%;animation-delay:${(i%5)*.08}s;transform:rotate(${i*31}deg)"></i>`).join('')}</div>`:'';return`${celebration}<div class="hero" ${h?'':'style="min-height:28px;padding:0"'}>${h}</div><section class="sheet" role="region" aria-live="polite" aria-label="${esc(v.title)}">${v.back?btn('go','Back','backb',v.back):''}<h1>${v.title}</h1>${v.text?`<p>${v.text}</p>`:''}${v.body||''}${v.actions?`<div class="acts">${v.actions}</div>`:''}${s.view==='home'?small('Demo only: nothing is charged and nobody is messaged.'):''}</section>`}
+function layout(v){const h=hero();const celebration=s.view==='open'&&s.why===1&&!calm()?`<div class="confetti" aria-hidden="true">${Array.from({length:12},(_,i)=>`<i style="left:${6+i*8}%;animation-delay:${(i%5)*.08}s;transform:rotate(${i*31}deg)"></i>`).join('')}</div>`:'';return`${celebration}<div class="hero" ${h?'':'style="min-height:28px;padding:0"'}>${h}</div><section class="sheet" role="region" aria-live="polite" aria-label="${esc(v.title)}">${v.back?btn('go','Back','backb',v.back):''}<h1>${v.title}</h1>${v.text?`<p>${v.text}</p>`:''}${v.body||''}${v.actions?`<div class="acts">${v.actions}</div>`:''}${s.view==='home'?small('Just a demo: nobody is charged, and no restaurant gets an order. Reddo isn’t connected to these restaurants, and the prices are examples.'):''}</section>`}
 const $=(q,r=document)=>r.querySelector(q);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const P={
-wing:{n:'Wing Garden',d:'Wings',c:'#FF7A54',m:[['Wing combo',1449],['Extra dip',149],['Large fries',499]]},
-moon:{n:'Burrito Moon',d:'Burritos',c:'#A9B8FF',m:[['Big burrito',1150],['Guacamole',295],['Churros',395]]},
-green:{n:'Green Bowl Club',d:'Salads',c:'#8ED6A4',m:[['Harvest salad',1395],['Lemonade',350],['Oat cookie',295]]},
-pita:{n:'Pita Parade',d:'Mediterranean',c:'#F9AFC8',m:[['Falafel bowl',1295],['Pita chips',350],['Mint tea',325]]},
-bean:{n:'Bean Street',d:'Coffee and cake',c:'#FFC93C',cafe:1,m:[['Iced latte',575],['Oat milk',80],['Carrot cake',450]]},
-kettle:{n:'Little Kettle',d:'Tea and pastries',c:'#FFD9A0',cafe:1,m:[['Honey latte',595],['Croissant',295],['Lemon tea',375]]}};
+wing:{n:'Wingstop',d:'Wings',c:'#FF7A54',m:[['10 pc wing combo',1663],['Extra ranch',149],['Seasoned fries',399]]},
+moon:{n:'Chipotle',d:'Burritos',c:'#A9B8FF',m:[['Chicken burrito',1150],['Guacamole',295],['Chips and guac',500],['Three chicken tacos',1150]]},
+green:{n:'Sweetgreen',d:'Salads',c:'#8ED6A4',m:[['Harvest Bowl',1495],['Crispy Rice Treat',295],['Kale Caesar',1395]]},
+pita:{n:'CAVA',d:'Mediterranean',c:'#F9AFC8',m:[['Falafel Crunch Bowl',1249],['Pita chips',326],['Mint lemonade',395]]},
+bean:{n:'Blue Bottle',d:'Coffee',c:'#FFC93C',cafe:1,m:[['Iced latte',800],['Blondie',400],['New Orleans iced coffee',700]]},
+kettle:{n:'Starbucks',d:'Coffee and pastries',c:'#FFD9A0',cafe:1,m:[['Honey citrus mint tea',445],['Croissant',395],['Chai latte',545]]}};
 const T={Coffee:'#FFC93C',Lunch:'#8ED6A4',Dinner:'#FF7A54'};
-const WHY=[['Just because',n=>`Just because, ${n}`,'No reason. I just thought you deserved this.'],['Birthday',n=>`Happy birthday, ${n}!`,'Wish I was there. Eat something good for me.'],['Rough day',n=>`I've got you, ${n}`,"You don't have to cook tonight. Call me after?"],['Good news',n=>`You did it, ${n}!`,"So proud of you. We're celebrating, even from here."],['Miss you',n=>`Miss you, ${n}`,"It's been too long. Eat with me, sort of?"],['Thank you',n=>`Thank you, ${n}!`,"I owe you one. Here's one."]];
+const WHY=[['Just because',n=>`Just because, ${n}`,'No reason. I just thought you deserved this.'],['Birthday',n=>`Happy birthday, ${n}!`,'Wish I was there. Eat something good for me.'],['Rough day',n=>`I've got you, ${n}`,"You don't have to cook tonight. Call me after?"],['Good news',n=>`You did it, ${n}!`,"So proud of you. We're celebrating, even from here."],['Miss you',n=>`Miss you, ${n}`,"It's been too long. Eat with me, sort of?"],['Thank you',n=>`Thank you, ${n}!`,"I owe you one. Here's one."],['Go eat',n=>`Go eat, ${n}`,"Dinner's on me. Don't forget to eat ❤️"]];
 const SONGS=[['Piano','triangle',.28,[60,64,67,72,71,67,64,67,65,69,72,74,72,67,64,60]],['Party','square',.16,[60,60,67,67,70,67,72,67,65,65,72,72,75,72,70,67,60,67,72,79]],['Slow','sine',.46,[57,60,64,69,67,64,60,62,64,57]]];
 const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const TIMES=['ASAP','6:30','7:30'];
@@ -131,20 +135,49 @@ const day=n=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.
 let friends=[{n:'Maya',f:['wing','bean'],b:[tm.getMonth(),tm.getDate()]},{n:'Jordan',f:['moon']},{n:'Tess',f:['green','kettle']}],base='Sam';
 try{const d=JSON.parse(localStorage.getItem(KEY));if(d){friends=d.friends.filter(x=>x&&x.n&&Array.isArray(x.f)).map(x=>({...x,f:x.f.filter(p=>P[p])}));base=d.base||'Sam'}}catch(e){}
 const store=()=>{try{localStorage.setItem(KEY,JSON.stringify({friends,base}))}catch(e){}};
-const fresh=()=>({view:'home',me:base,who:'',treat:'',place:'',fixed:false,why:0,note:WHY[0][2],song:-1,limit:50,items:[0,1],time:0,ask:false,askNote:'Long day. Feed me?',ed:null,sentTo:s?.sentTo||[]});
+const fresh=()=>({view:'home',me:base,who:'',treat:'',place:'',fixed:false,why:0,note:WHY[0][2],song:-1,limit:30,items:[0,1],time:0,ask:false,askNote:'Long day. Feed me?',ed:null,sentTo:s?.sentTo||[]});
 let s;s=fresh();let photo='',timer,audio,songT;
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const haptic=()=>{if(!calm()&&navigator.vibrate)navigator.vibrate(12)};
 // when a friend reddos you back, their table only has you
-const people=()=>s.me===base?friends:[{n:base,f:[]}];
+const people=()=>s.cast?[s.cast]:s.me===base?friends:[{n:base,f:[]}];
 const F=n=>people().find(x=>x.n===n)||friends.find(x=>x.n===n)||{n,f:[]};
 const bday=x=>{if(!x.b)return'';const t=day(0);let d=new Date(t.getFullYear(),x.b[0],x.b[1]);if(d<t)d=new Date(t.getFullYear()+1,x.b[0],x.b[1]);const n=Math.round((d-t)/864e5);return n>7?'':n===0?'Birthday today':n===1?'Birthday tomorrow':`Birthday in ${n} days`};
 const cafe=()=>s.place?!!P[s.place].cafe:s.treat==='Coffee';
 const thing=()=>s.fixed&&s.place?P[s.place].n:s.treat;
 const color=()=>s.place?P[s.place].c:T[s.treat]||'#FFFFFF';
 const art=()=>s.place||s.treat;
-const fee=()=>cafe()?100:200,money=c=>c?'$'+(c/100).toFixed(2):'$0';
-const bill=()=>{const l=s.items.map(i=>P[s.place].m[i]),sub=l.reduce((a,x)=>a+x[1],0),tax=Math.round(sub*.095),total=sub+tax,off=s.ask?total:Math.min(total,s.limit*100);return{l,tax,total,off,owe:total-off}};
+const money=c=>c?'$'+(c/100).toFixed(2):'$0';
+const bill=()=>{const l=s.items.map(i=>P[s.place].m[i]),sub=l.reduce((a,x)=>a+x[1],0),tax=Math.round(sub*.095),total=sub+tax;return{l,tax,total,over:s.ask||!now()?0:Math.max(0,total-left(now()))}};
+// ---- A gift that lasts: every amount is whole cents, and what's left is always worked out, never stored ----
+const GIFT_DAYS=30,GKEY=KEY+'-gifts';
+const left=g=>g.cap-g.treats.reduce((a,t)=>a+t.cents,0);
+const withTax=c=>c+Math.round(c*.095);
+const placesFor=g=>g.fixed?[g.place]:Object.keys(P).filter(k=>!!P[k].cafe===(g.treat==='Coffee'));
+const cheapest=g=>Math.min(...placesFor(g).flatMap(k=>P[k].m.map(x=>withTax(x[1]))));
+const state=(g,now=Date.now())=>left(g)<cheapest(g)?'cleared':now>=g.ends?'expired':'open';
+// The only place a gift can go down. The same purchase id never counts twice.
+function redeem(g,buy,now=Date.now()){
+  if(g.treats.some(t=>t.id===buy.id))return{ok:true,again:true};
+  if(!Number.isInteger(buy.cents)||buy.cents<=0)return{ok:false,why:'empty'};
+  if(state(g,now)!=='open')return{ok:false,why:state(g,now)};
+  if(buy.cents>left(g))return{ok:false,why:'over'};
+  g.treats.push({id:buy.id,place:buy.place,cents:buy.cents,at:now});return{ok:true}}
+let gifts=[];
+try{const l=JSON.parse(localStorage.getItem(GKEY));if(Array.isArray(l))gifts=l.filter(g=>g&&g.id&&Number.isInteger(g.cap)&&Array.isArray(g.treats)&&g.treats.every(t=>P[t.place]&&Number.isInteger(t.cents))&&(g.fixed?P[g.place]:T[g.treat])&&left(g)>=0)}catch(e){}
+const keep=()=>{try{localStorage.setItem(GKEY,JSON.stringify(gifts.filter(g=>!g.story).slice(-40).map(({photo,...g})=>g)))}catch(e){}};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const wrap=()=>{const g={id:uid(),from:s.me,to:s.who,treat:s.treat,place:s.fixed?s.place:'',fixed:s.fixed,why:s.why,note:s.note.trim(),song:s.song,limit:s.limit,cap:s.limit*100,photo,ends:+day(GIFT_DAYS+1),story:!!s.cast,treats:[]};gifts.push(g);keep();return g};
+const now=()=>gifts.find(g=>g.id===s.gid);
+const load=g=>{Object.assign(s,{gid:g.id,me:g.from,who:g.to,treat:g.treat,place:g.fixed?g.place:'',fixed:g.fixed,why:g.why,note:g.note,song:g.song,limit:g.limit,time:0});photo=g.photo||''};
+const mine=(n,all)=>gifts.filter(g=>g.to===n&&!!g.story===!!s.cast&&(all||state(g)==='open')).reverse();
+const giftName=g=>g.fixed?P[g.place].n:g.treat;
+const lastDay=g=>{const d=new Date(g.ends-1);return MON[d.getMonth()]+' '+d.getDate()};
+const when=t=>{const d=new Date(t),n=Math.round((day(0)-new Date(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);return n===0?'today':n===1?'yesterday':MON[d.getMonth()].slice(0,3)+' '+d.getDate()};
+const treatsOf=l=>l.length?`<h2>Your treats</h2>${rows(l.map(t=>[`${P[t.place].n}, ${when(t.at)}`,money(t.cents)]))}`:'';
+const pretend=g=>small(`Good until ${lastDay(g)}. Pretend money, for this demo.`);
+// start with a meal that fits what's left on the plate
+const starter=()=>{const g=now(),m=P[s.place].m;return g?[[0,1],[0],[3],[1],[2]].find(l=>l.every(i=>m[i])&&withTax(l.reduce((a,i)=>a+m[i][1],0))<=left(g))||[]:[0,1]};
 const btn=(a,label,cls='go',v='',x='')=>`<button type="button" class="${cls}" data-a="${a}" data-v="${esc(v)}" ${x}>${label}</button>`;
 const chips=(a,list,on,lab)=>`<div class="chips" role="group" aria-label="${lab}">${list.map(([v,t])=>btn(a,esc(t),'chip',v,`aria-pressed="${on(v)}"`)).join('')}</div>`;
 const menu=()=>`<div class="menu">${P[s.place].m.map((x,i)=>`<button type="button" data-a="item" data-v="${i}" aria-pressed="${s.items.includes(i)}"><span>${x[0]}</span><span>${money(x[1])}</span><small>${s.items.includes(i)?'Added':'Add'}</small></button>`).join('')}</div>`;
@@ -156,65 +189,84 @@ const V={
 home(){
   const w=esc(s.who),x=F(s.who),opts=[...(s.who?x.f.map(k=>[k,P[k].n]):[]),...Object.keys(T).map(t=>[t,t])];
   const out={title:s.who?`${thing()}'s on me, ${w}`:s.treat?`Who's ${s.treat.toLowerCase()} for?`:WORDS.home,
-  text:s.who?`You pay for what they get, up to $${s.limit}, plus a $${fee()/100} fee.${s.fixed?'':' They pick the place.'}`:s.treat?'Tap a friend.':WORDS.homeText,
+  text:s.who?`You pay for what they get, up to $${s.limit}. It can last them a few treats.`:s.treat?'Tap a friend.':WORDS.homeText,
   body:chips('what',opts,v=>s.fixed?v===s.place:v===s.treat,'What to send')};
-  if(s.who)out.actions=btn('send','Reddo '+w)+`<div class="links">${btn('go','Add a note, song or photo','link','details')}${s.me===base?btn('edit','Edit '+w,'link'):''}</div>`;
+  if(s.who){const g=s.cast?null:mine(s.who).find(g=>g.from===s.me);
+    out.actions=btn('send','Reddo '+w)+`<div class="links">${btn('go','Make it personal','link','details')}${s.me===base&&!s.cast?btn('toChat','Send it in a chat','link'):''}</div>`+(g?btn('plate',`${money(left(g))} is still on ${w}'s plate`,'link',s.who):'')}
+  else if(!s.treat){const m=mine(base);out.actions=(m.length?btn('plate',`<span>Still on your plate 🍽️</span><b>${money(m.reduce((a,g)=>a+left(g),0))}</b>`,'still',base):'')+btn('go','See how it feels','link','stories')}
   return out},
 details(){return{title:'Add something personal',back:'home',body:
   `<h2>What's it for?</h2>${chips('why',WHY.map((w,i)=>[i,w[0]]),v=>v===s.why,'What it is for')}
   <label for="note">Your note</label><textarea id="note" data-i="note" rows="3" maxlength="160">${esc(s.note)}</textarea>
   <h2>A song</h2>${chips('song',[[-1,'None'],...SONGS.map((g,i)=>[i,g[0]])],v=>v===s.song,'Song')}
   <h2>A photo</h2><div class="photo">${photo?`<img src="${photo}" alt="Your photo">`:''}${btn('photo',photo?'Change photo':'Add a photo','chip')}</div>
-  <h2>Your limit</h2>${chips('limit',(cafe()?[5,10,15]:[25,50,75]).map(v=>[v,'$'+v]),v=>v===s.limit,'Limit')}
-  <label for="me">From</label><input id="me" data-i="me" maxlength="16" autocomplete="off" value="${esc(s.me)}">`,actions:btn('send','Reddo '+esc(s.who))}},
+  <h2>Your limit</h2>${chips('limit',(cafe()?[5,10,15]:[20,30,50]).map(v=>[v,'$'+v]),v=>v===s.limit,'Limit')}
+  <label for="me">From</label><input id="me" data-i="me" maxlength="16" autocomplete="off" value="${esc(s.me)}">`,actions:btn('send','Reddo '+esc(s.who))+(s.me===base&&!s.cast?btn('edit','Edit '+esc(s.who),'link'):'')}},
 edit(){const e=s.ed;return{title:e.old?'Edit '+esc(e.old):WORDS.add,back:'home',body:
   `<label for="nm">Name</label><input id="nm" data-i="nm" maxlength="14" autocomplete="off" value="${esc(e.n)}">
   <h2>Places they love</h2>${chips('fav',Object.keys(P).map(k=>[k,P[k].n]),v=>e.f.includes(v),'Places they love')}
   <h2>Birthday, if you know it</h2><div class="two"><select aria-label="Month" data-i="mo"><option value="">Month</option>${MON.map((m,i)=>`<option value="${i}" ${e.mo===i?'selected':''}>${m}</option>`).join('')}</select><select aria-label="Day" data-i="dy"><option value="">Day</option>${Array.from({length:31},(_,i)=>`<option ${e.dy===i+1?'selected':''}>${i+1}</option>`).join('')}</select></div><p class="small" id="msg" role="status"></p>`,
   actions:btn('save','Save')+(e.old?btn('drop','Remove '+esc(e.old),'link'):'')}},
-sent(){return{title:WORDS.sent(esc(s.who)),text:'They go whenever they want, and you only pay for what they get.',actions:btn('go',`See it on ${esc(s.who)}'s phone`,'go','got')+btn('again','Send another','link')}},
+sent(){return{title:WORDS.sent(esc(s.who)),text:`It's good until ${lastDay(now())}. They can use it all at once or a little at a time.`,actions:btn('go',`See it on ${esc(s.who)}'s phone`,'go','got')+btn('again','Send another','link')}},
 got(){return{title:WORDS.got(esc(s.who),esc(s.me)),text:WORDS.gotText(esc(s.me)),actions:btn('lift',WORDS.lift)}},
 open(){return{title:WHY[s.why][1](esc(s.who)),text:esc(s.note),body:(photo?`<img class="pic" src="${photo}" alt="A photo from ${esc(s.me)}">`:'')+`<p class="big">${thing()}'s on ${esc(s.me)}</p>`+(s.song>=0?btn('play',`<i></i><span>Play ${SONGS[s.song][0]}</span>`,'chip play'):''),actions:s.fixed?btn('go','Use my gift','go','gift'):btn('go','Pick my place','go','places')}},
-places(){return{title:s.ask?'What are you craving?':'Where do you want to go?',text:s.ask?'Pick a place, then your order. A friend can get it for you.':`${s.treat}'s on ${esc(s.me)}, up to $${s.limit}.`,back:s.ask?'':'open'}},
-gift(){return{title:`${P[s.place].n}'s on ${esc(s.me)}`,text:`Get anything you want, up to $${s.limit}. Go whenever you're ready.`,back:s.fixed?'open':'places',actions:btn('go','Order ahead','go','order')+btn('go','Pay at the counter','go alt','counter')}},
-order(){const b=bill();return{title:'What are you getting?',back:'gift',body:menu()+`<h2>Pick it up</h2>${chips('time',TIMES.map((t,i)=>[i,t]),v=>v===s.time,'Pickup time')}`+total('Total with tax',money(b.total))+small(!s.items.length?'Add something to order.':b.owe?`That's ${money(b.owe)} over ${esc(s.me)}'s limit, so you'd pay the difference.`:`${esc(s.me)} covers all of it. You pay $0.`),actions:btn('order','Order it','go','',s.items.length?'':'disabled')}},
-counter(){return{title:`At the ${P[s.place].n} counter`,text:'Order like normal, then hold your phone here.',back:'gift',actions:btn('tap','Tap to pay')}},
-paid(){const b=bill();return{title:b.owe?`You pay ${money(b.owe)}`:'You pay $0',text:s.way==='order'?`Your order's in. ${s.time?`Pick it up at ${TIMES[s.time]}.`:"They'll tell you when it's ready."}`:'All paid. Enjoy it!',body:rows([...b.l.map(x=>[x[0],money(x[1])]),['Tax',money(b.tax)]])+`<div class="row off"><span>From ${esc(s.me)}</span><span>-${money(b.off)}</span></div>`,actions:btn('go',`Say thanks to ${esc(s.me)}`,'go','done')+btn('back',`Reddo ${esc(s.me)} back 💗`,'link')}},
-done(){const b=bill();return{title:WORDS.done(esc(s.who)),text:'"Thank you!! Next one\'s on me."',body:rows([[P[s.place].n,money(b.off)],['Reddo fee',money(fee())]])+total('You paid',money(b.off+fee()))+(b.off<s.limit*100?small(`Your limit was $${s.limit}. You only paid for what they got.`):''),actions:btn('again',"Who's next?")}},
+places(){return{title:s.ask?'What are you craving?':'Where do you want to go?',text:s.ask?'Pick a place, then your order. A friend can get it for you.':`${s.treat}'s on ${esc(s.me)}. ${money(left(now()))} is on your plate.`,back:s.ask?'':now().treats.length?'plate':'open'}},
+gift(){const g=now(),st=state(g),used=g.treats.length;if(st!=='open')return{title:st==='expired'?"This one's past its last day":'This plate is cleared',text:st==='expired'?`It was good until ${lastDay(g)}.`:`${esc(s.me)}'s treat is all used up.`,body:treatsOf(g.treats),actions:btn('plate','Back to your plate','go',s.who)};
+  return{title:`${P[s.place].n}'s on ${esc(s.me)}`,text:used?'':"Get anything you want. Whatever's left stays on your plate.",back:s.fixed?(used?'plate':'open'):'places',body:total(used?'Still on your plate':'On your plate',money(left(g)))+pretend(g)+treatsOf(g.treats),actions:btn('begin','Order ahead','go','order')+btn('begin','Pay at the counter','go alt','counter')}},
+order(){const b=bill(),g=now(),ok=s.items.length&&!b.over;return{title:'What are you getting?',back:'gift',body:menu()+(s.way==='order'?`<h2>Pick it up</h2>${chips('time',TIMES.map((t,i)=>[i,t]),v=>v===s.time,'Pickup time')}`:'')+total('Total with tax',money(b.total))+`<p class="small" role="status">${!s.items.length?'Add something to order.':b.over?`That's ${money(b.over)} more than what's on your plate. Take something off.`:`You pay $0. That leaves ${money(left(g)-b.total)} on your plate.`}</p>`,actions:s.way==='order'?btn('order','Order it','go','',ok?'':'disabled'):btn('go','Go to the counter','go','counter',ok?'':'disabled')}},
+counter(){return{title:`At the ${P[s.place].n} counter`,text:'Order like normal, then hold your phone here.',back:'order',actions:btn('tap','Tap to pay')}},
+paid(){const g=now(),t=g.treats.at(-1),done=state(g)==='cleared',l=left(g),me=esc(s.me),name=g.fixed?P[g.place].n:g.treat;
+  return{title:done?'You cleared the plate':`${name}'s on ${me} 💗`,text:(s.way==='order'?`Your order's in. ${s.time?`Pick it up at ${TIMES[s.time]}.`:"They'll tell you when it's ready."}`:'All set. Enjoy it!')+' You pay $0.',
+  body:rows([[`${g.fixed?P[t.place].n:g.treat} today`,money(t.cents)]])+(done?small(l?`That was the whole treat. The last ${money(l)} stays with ${me}.`:`That was the whole ${money(g.cap)}, every bite of it.`):`<div class="row off sumup"><span>Still on your plate</span><b>${money(l)}</b></div>`+pretend(g)),
+  actions:(done?btn('thanks',`Say thanks to ${me}`):btn('later','Use the rest another day'))+`<div class="links">${done?'':btn('thanks',`Say thanks to ${me}`,'link')}${btn('back',`Reddo ${me} back 💗`,'link')}</div>`}},
+plate(){const n=s.at,g=mine(n),old=mine(n,1).flatMap(x=>x.treats).sort((a,b)=>b.at-a.at).slice(0,6),you=n===base&&!s.cast;
+  return{title:g.length?'Still on your plate 🍽️':'Your plate is clear',text:s.later&&g.length?`Two days later. ${esc(g[0].from)}'s treat is still here.`:g.length?'Tap a plate to use it.':'When someone treats you, it shows up here.',body:treatsOf(old)+(g.length?small('Pretend money, for this demo.'):''),actions:s.cast?btn('go','Finish the story','link','end'):btn('again',you?'Back to the table':'Back to your phone','link')}},
+stories(){return{title:"Take care of them, even when you can't be there.",back:'home',body:`<div class="people">${btn('story',plate(FOOD.wing)+'<span><b>1,200 miles apart</b>Maya had a rough day. Sam is far away.</span>','','a')}${btn('story',plate(FOOD.Dinner)+"<span><b>Working late</b>Mom is stuck at work. Eli hasn't eaten.</span>",'','b')}</div>`}},
+scene(){return s.story==='a'?{title:'Maya had a rough day',text:"Sam would take her out, but she's 1,200 miles away. So he fills her plate from here.",actions:btn('go',"Send Maya dinner",'go','home')}:{title:"Mom is working late",text:"Eli is away at college and hasn't had dinner. She can't leave, and she has no time to plan an order.",actions:btn('go','Send Eli dinner','go','home')}},
+end(){return{title:"You don't have to be there to show someone you care.",text:s.story==='b'?'One dinner, and enough left for another day.':'One plate, 1,200 miles.',actions:btn('story','See the other story','go',s.story==='a'?'b':'a')+btn('again','Go to the table','link')}},
+done(){const g=now(),t=g.treats.at(-1),done=state(g)==='cleared',w=esc(s.who);return{title:done?WORDS.done(w):`${w} had ${g.fixed?P[g.place].n:g.treat.toLowerCase()} on you`,text:'"Thank you!! Next one\'s on me."',body:rows([[P[t.place].n,money(t.cents)]])+(done?'':total(`Still on ${w}'s plate`,money(left(g))))+small('You only pay for what they use. Pretend money, for this demo.'),actions:s.cast?btn('go','Finish the story','go','end'):btn('again',"Who's next?")}},
 askItems(){const b=bill();return{title:`What do you want from ${P[s.place].n}?`,back:'places',body:menu()+`<h2>Who are you asking?</h2>${chips('askwho',friends.map(f=>[f.n,f.n]),v=>v===s.who,'Who to ask')}<label for="an">Add a note</label><input id="an" data-i="askNote" maxlength="60" autocomplete="off" value="${esc(s.askNote)}">`+total('Total with tax',money(b.total)),actions:btn('go',s.who?'Ask '+esc(s.who):'Pick a friend to ask','go','askGot',s.who&&s.items.length?'':'disabled')}},
-askGot(){const b=bill();return{title:`${esc(s.me)} wants ${P[s.place].n}`,text:s.askNote.trim()?`"${esc(s.askNote)}"`:'',body:rows([...b.l.map(x=>[x[0],money(x[1])]),['Tax',money(b.tax)],['Reddo fee',money(fee())]])+total('You pay',money(b.total+fee())),actions:btn('go',`Get it for ${esc(s.me)}`,'go','askYes')+btn('go','Not this time','link','askNo')}},
+askGot(){const b=bill();return{title:`${esc(s.me)} wants ${P[s.place].n}`,text:s.askNote.trim()?`"${esc(s.askNote)}"`:'',body:rows([...b.l.map(x=>[x[0],money(x[1])]),['Tax',money(b.tax)]])+total('You pay',money(b.total)),actions:btn('go',`Get it for ${esc(s.me)}`,'go','askYes')+btn('go','Not this time','link','askNo')}},
 askYes(){return{title:`${esc(s.who)} got you ${P[s.place].n}`,text:"It's paid for. Go pick it up!",body:rows(bill().l.map(x=>[x[0],'']))+total('You pay','$0'),actions:btn('askBack',`Reddo ${esc(s.who)} back 💗`)+btn('again','Back to the start','link')}},
 askNo(){return{title:`${esc(s.who)} can't this time`,text:'No worries. Someone else might be hungry too.',actions:btn('other','Ask someone else')+btn('again','Back to the start','link')}}};
 const THEIRS=['got','open','gift','order','counter','paid','askGot'];
+const whose=()=>{const n=s.view==='thread'?s.on:s.view==='plate'?s.at:THEIRS.includes(s.view)||s.view==='places'&&!s.ask?s.who:s.me;return n===base&&!s.cast?'Your phone':esc(n)+"'s phone"};
 function stop(){clearTimeout(songT);if(audio){audio.close().catch(()=>{});audio=null}const b=$('.play');if(b&&SONGS[s.song]){b.classList.remove('on');$('span',b).textContent='Play '+SONGS[s.song][0]}}
 function sing(i,max=99){stop();const[,wave,step,all]=SONGS[i],l=all.slice(0,max);try{audio=new(window.AudioContext||window.webkitAudioContext)();l.forEach((n,k)=>{const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+.05+k*step;o.type=wave;o.frequency.value=440*2**((n-69)/12);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(wave==='square'?.05:.16,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+step*1.6);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+step*1.7)})}catch(e){}songT=setTimeout(stop,(l.length*step+.6)*1000)}
 function draw(moved){
-  const v=V[s.view](),theirs=THEIRS.includes(s.view)||s.view==='places'&&!s.ask,root=s.view==='home'||s.view==='places'&&s.ask;
+  const v=V[s.view](),root=s.view==='home'||s.view==='places'&&s.ask;
   document.body.className=(moved?'in ':'')+'v-'+s.view;document.documentElement.style.setProperty('--gift',color());
-  $('#app').innerHTML=`<header><button type="button" class="logo" data-a="again" aria-label="Reddo, start over">reddo</button>${root&&s.me===base?`<span class="nav">${btn('mode',s.ask?'Send a gift':'Ask','pill')}${btn('chats','Chats','pill')}</span>`:`<span class="phone">${s.view==='thread'?(s.on===base?'Your phone':esc(s.on)+"'s phone"):theirs&&s.who===base?'Your phone':theirs?esc(s.who)+"'s phone":s.me===base?'Your phone':esc(s.me)+"'s phone"}</span>`}</header>`+layout(v);
+  $('#app').innerHTML=`<header><button type="button" class="logo" data-a="again" aria-label="Reddo, start over">reddo</button>${root&&s.me===base&&!s.cast?`<span class="nav">${btn('mode',s.ask?'Send a gift':'Ask','pill')}${btn('chats','Chats','pill')}</span>`:`<span class="nav">${s.view==='stories'||s.view==='end'?'':`<span class="phone">${whose()}</span>`}${s.cast&&s.view!=='end'?btn('again','End story','pill'):''}</span>`}</header>`+layout(v);
   const on=$('.names [aria-pressed=true]');if(on)on.parentNode.scrollLeft=on.offsetLeft-120;
   if(moved){scrollTo(0,0);if(live){const h=$('h1');h.tabIndex=-1;h.focus({preventScroll:true})}}
 }
 let live=false;
 const go=v=>{clearTimeout(timer);stop();s.view=v;draw(true);live=true};
-const setWhat=v=>{if(P[v]){s.fixed=true;s.place=v;s.treat=''}else{s.fixed=false;s.place='';s.treat=v}s.items=[0,1];s.limit=cafe()?10:50};
+const setWhat=v=>{if(P[v]){s.fixed=true;s.place=v;s.treat=''}else{s.fixed=false;s.place='';s.treat=v}s.items=[0,1];s.limit=cafe()?10:30};
 const setWhy=i=>{if(!s.note.trim()||WHY.some(w=>w[2]===s.note))s.note=WHY[i][2];s.why=i};
-const choose=n=>{if(s.who===n){Object.assign(s,fresh(),{me:s.me});return}const had=s.who;s.who=n;const x=F(n);if(!s.treat||had)setWhat(x.f[0]||'Dinner');setWhy(bday(x)&&!s.sentTo.includes(n)?1:s.me===base?0:5)};
+const choose=n=>{if(s.who===n){if(!s.cast)Object.assign(s,fresh(),{me:s.me});return}const had=s.who;s.who=n;const x=F(n);if(!s.treat||had)setWhat(x.f[0]||'Dinner');setWhy(bday(x)&&!s.sentTo.includes(n)?1:s.me===base?0:5)};
 const A={
-go,who(n){haptic();choose(n);return 1},
+go,who(n){haptic();choose(n)},
 what(v){haptic();setWhat(v);if(s.view==='home'&&!s.who)scrollTo({top:0,behavior:calm()?'auto':'smooth'})},
 why:v=>setWhy(+v),limit:v=>{s.limit=+v},time:v=>{s.time=+v},askwho:v=>{s.who=v},
 song(v){s.song=+v;s.song>=0?sing(s.song,8):stop()},play(){const b=$('.play'),on=b.classList.contains('on');stop();if(!on){sing(s.song);b.classList.add('on');$('span',b).textContent='Stop'}return 1},
 photo(){$('#file').click();return 1},
 item(v){v=+v;s.items=s.items.includes(v)?s.items.filter(x=>x!==v):[...s.items,v].sort()},
-send(){haptic();base===s.me||store();if(!s.sentTo.includes(s.who))s.sentTo.push(s.who);go('sent');return 1},
+send(){haptic();base===s.me||store();if(!s.sentTo.includes(s.who))s.sentTo.push(s.who);load(wrap());go('sent');return 1},
 lift(){haptic();if(calm()){go('open');return 1}document.body.classList.add('lifting');$('.go').disabled=true;timer=setTimeout(()=>go('open'),1250);return 1},
-place(v){s.place=v;s.items=s.ask?[0]:[0,1];go(s.ask?'askItems':'gift');return 1},
-order(){s.way='order';go('paid');return 1},
-tap(){haptic();s.way='counter';if(!s.items.length)s.items=[0,1];document.body.classList.add('tapped');$('.go').disabled=true;$('#word').textContent='Paid';timer=setTimeout(()=>go('paid'),calm()?500:1500);return 1},
+place(v){s.place=v;s.items=s.ask?[0]:starter();go(s.ask?'askItems':'gift');return 1},
+begin(v){s.way=v;s.pid=uid();s.items=starter();go('order');return 1},
+buy(){const b=bill(),out=redeem(now(),{id:s.pid,place:s.place,cents:b.total});if(out.ok&&!out.again){keep();if(s.chat)jot()}return out.ok},
+order(){if(A.buy())go('paid');return 1},
+later(){if(s.chat){go('thread');return 1}if(s.cast)now().treats.forEach(t=>t.at-=2*864e5);s.at=s.who;s.later=!!s.cast;go('plate');return 1},
+plate(n){s.at=n||s.who;go('plate');return 1},
+use(id){load(gifts.find(g=>g.id===id));s.items=[0,1];if(s.fixed)go('gift');else go('places');return 1},
+thanks(){go('done');return 1},
+story(k){s=fresh();photo='';s.story=k;s.cast=k==='a'?{n:'Maya',f:['wing','bean']}:{n:'Eli',f:[]};s.me=k==='a'?'Sam':'Mom';choose(s.cast.n);setWhy(k==='a'?2:6);if(k==='b')s.note="Dinner's on me. Don't forget to eat ❤️";gifts=gifts.filter(g=>!g.story);go('scene');return 1},
+tap(){haptic();document.body.classList.add('tapped');$('.go').disabled=true;$('#word').textContent='Paid';timer=setTimeout(()=>{if(A.buy())go('paid')},calm()?500:1500);return 1},
 again(){s=fresh();photo='';go('home');return 1},
 mode(){const a=!s.ask;s=fresh();s.ask=a;go(a?'places':'home');return 1},
-back(){const me=s.who,to=s.me;s=fresh();photo='';s.me=me;choose(to);go('home');return 1},
+back(){const me=s.who,to=s.me,c=s.cast,k=s.story;s=fresh();photo='';if(c){s.cast={n:to,f:[]};s.story=k}s.me=me;choose(to);setWhy(5);go('home');return 1},
 askBack(){const to=s.who;s=fresh();choose(to);setWhy(5);go('home');return 1},
 other(){s.who='';go('askItems');return 1},
 seat(){s.ed={n:'',f:[]};go('edit');return 1},
@@ -224,28 +276,28 @@ save(){const e=s.ed,n=e.n.trim(),bad=!n?'Add their name first.':friends.some(x=>
   const x={n,f:e.f};if(e.mo>=0&&e.dy)x.b=[e.mo,Math.min(e.dy,new Date(2028,e.mo+1,0).getDate())];const i=friends.findIndex(y=>y.n===e.old);i<0?friends.push(x):friends[i]=x;store();s=fresh();choose(n);go('home');return 1},
 drop(){friends=friends.filter(x=>x.n!==s.ed.old);store();s=fresh();go('home');return 1}};
 $('#app').onclick=e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const{a,v}=b.dataset;if(A[a](v)||a==='go')return;draw(false);live=true;$(`[data-a="${a}"][data-v="${CSS.escape(v||'')}"]`)?.focus({preventScroll:true})};
-$('#app').oninput=e=>{const k=e.target.dataset.i,v=e.target.value;if(k==='nm')s.ed.n=v;else if(k==='mo'||k==='dy')s.ed[k]=v===''?undefined:+v;else if(k==='me'){s.me=v.trim()||'A friend';base=s.me;store()}else s[k]=v};
+$('#app').oninput=e=>{const k=e.target.dataset.i,v=e.target.value;if(k==='nm')s.ed.n=v;else if(k==='mo'||k==='dy')s.ed[k]=v===''?undefined:+v;else if(k==='me'){s.me=v.trim()||'A friend';if(!s.cast){base=s.me;store()}}else s[k]=v};
 $('#file').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{photo=u;draw(false)};i.onerror=()=>URL.revokeObjectURL(u);i.src=u};
 // ---- Reddo in a chat: the table's friends, sent as an envelope ----
 const TALK={Maya:[[1,'i have been thinking about wings ALL week'],[0,'i wish i could take you out'],[1,'1,200 miles is so rude']],Jordan:[[1,'today was so long'],[1,'i am not cooking tonight'],[0,'nooo what happened']],Tess:[[1,'I GOT THE JOB'],[0,'WHAT'],[0,'i knew it!!!']]},MOOD={Jordan:2,Tess:3};
 let owner=base;const chats=new Map(),talk=n=>{if(owner!==base){chats.clear();owner=base}if(!chats.has(n))chats.set(n,(TALK[n]||[[1,'hey! it has been too long'],[0,'i know, i miss you']]).map(([them,t])=>({by:them?n:base,t})));return chats.get(n)};
 const other=()=>s.on===base?s.pal:base;
 const aim=()=>{s.me=s.on;s.who='';s.treat='';choose(other());if(s.on===base&&!s.why&&MOOD[s.pal])setWhy(MOOD[s.pal])};
-const load=g=>{Object.assign(s,{me:g.from,who:g.to,treat:g.treat,place:g.fixed?g.place:'',fixed:g.fixed,why:g.why,note:g.note,song:g.song,limit:g.limit,items:[0,1],time:0});photo=g.photo};
+
 const GING='<defs><pattern id="ging" width="26" height="26" patternUnits="userSpaceOnUse"><rect width="26" height="26" fill="#0A5F51"/><path d="M0 0h13v26H0zM0 0h26v13H0z" fill="#fff" fill-opacity=".16"/><path d="M0 0h13v13H0z" fill="#fff" fill-opacity=".14"/></pattern></defs>';
 const SEAL=(x,y)=>`<g class="seal" style="transform-origin:${x}px ${y}px"><circle cx="${x}" cy="${y}" r="21" fill="#17312B"/><path transform="translate(${x-170} ${y-122})" d="M170 134c-20-13-11-28 0-20 11-8 20 7 0 20z" fill="#fff"/></g>`;
 const front=(y,n)=>`<path d="M0 ${y+4}q0-8 8-3l110 59q12 6 24 0l110-59q8-5 8 3v138q0 12-12 12H12q-12 0-12-12z" fill="#EA5A90"/><text x="130" y="${y+136}" text-anchor="middle" font-size="20" font-weight="800" fill="#17312B">${esc(n)}</text>`;
 const flap=y=>`<path class="shutflap" style="transform-origin:130px ${y}px" d="M0 ${y+10}q0-10 10-10h240q10 0 10 10L142 ${y+72}q-12 7-24 0z" fill="#F5789F"/>`;
 const sealed=n=>`<svg viewBox="0 0 260 154" aria-hidden="true">${front(0,n)}${flap(0)}${SEAL(130,62)}</svg>`;
 const opened=(g,anim)=>{const w=g.fixed?P[g.place].n:g.treat;return`<svg class="${anim?'opening':''}" viewBox="0 0 260 304" aria-hidden="true">${GING}<path class="upflap" d="M0 162 116 18q14-14 28 0L260 162z" fill="url(#ging)"/><path d="M0 158h260v60H0z" fill="url(#ging)"/><g class="slip"><rect x="28" y="62" width="204" height="190" rx="14" fill="${g.fixed?P[g.place].c:T[g.treat]}"/><svg x="92" y="70" width="76" height="76" viewBox="0 0 154 154">${plate(FOOD[g.fixed?g.place:g.treat],'#fff').replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg><text text-anchor="middle" font-size="20" font-weight="800" letter-spacing="-.5" fill="#17312B"><tspan x="130" y="170">${w}'s</tspan><tspan x="130" y="190">on me</tspan></text></g>${front(150,g.to)}${anim?flap(150)+SEAL(130,212):''}</svg>`};
-V.msgs=()=>({title:'Your chats',text:'Pick one and send a gift without leaving the conversation.',back:'home',body:`<div class="people">${friends.map(f=>{const m=talk(f.n).at(-1),t=m.t||(m.used?'Used the gift':m.by===base?'You sent an envelope':'Sent you an envelope');return btn('thread',plate(FOOD[f.f[0]||'Dinner'])+`<span><b>${esc(f.n)}</b>${esc(t)}</span>`,'',f.n)}).join('')}</div>`});
+V.msgs=()=>({title:'Your chats',text:'Pick one and send a gift without leaving the conversation.',back:'home',body:`<div class="people">${friends.map(f=>{const m=talk(f.n).at(-1),t=m.t||(m.used?'Had '+m.n+' on you':m.by===base?'You sent an envelope':'Sent you an envelope');return btn('thread',plate(FOOD[f.f[0]||'Dinner'])+`<span><b>${esc(f.n)}</b>${esc(t)}</span>`,'',f.n)}).join('')}</div>`});
 V.thread=()=>({});
-const paid0=V.paid,gift0=V.gift,places0=V.places,home0=V.home;
-V.paid=()=>({...paid0(),...(s.chat&&{actions:btn('thank',`Say thanks to ${esc(s.me)}`)+btn('chatBack',`Reddo ${esc(s.me)} back 💗`,'link')})});
+const paid0=V.paid,gift0=V.gift,places0=V.places;
+V.paid=()=>{const o=paid0(),me=esc(s.me);if(s.chat){const done=state(now())==='cleared';o.actions=(done?btn('thank',`Say thanks to ${me}`):btn('later','Use the rest another day'))+`<div class="links">${done?'':btn('thank',`Say thanks to ${me}`,'link')}${btn('chatBack',`Reddo ${me} back 💗`,'link')}</div>`}return o};
 V.gift=()=>{const o=gift0();if(s.chat&&s.fixed)o.back='thread';return o};
 V.places=()=>{const o=places0();if(s.chat)o.back='thread';return o};
-V.home=()=>{const o=home0();if(s.who&&s.me===base)o.actions=o.actions.replace('<div class="links">',btn('toChat','Send it in a chat','go alt')+'<div class="links">');return o};
-const used=()=>{const l=talk(s.pal),m=l[s.gi],b=bill();if(m&&m.state!=='used'){m.state='used';l.push({by:m.gift.to,used:1,n:P[s.place].n,cost:b.off,fee:fee(),payer:m.gift.from},{by:m.gift.to,t:"thank you!! next one's on me"})}photo='';s.on=m.gift.to};
+
+const jot=()=>{const g=now(),t=g.treats.at(-1);talk(s.pal).push({by:g.to,used:1,n:P[t.place].n,cost:t.cents,left:left(g),done:state(g)==='cleared'});s.on=g.to},thank=()=>{talk(s.pal).push({by:s.who,t:"thank you!! next one's on me"});photo=''};
 Object.assign(A,{
 chats(){s=fresh();photo='';go('msgs');return 1},
 thread(n){s=fresh();photo='';s.chat=1;s.pal=n;s.on=base;go('thread');return 1},
@@ -253,22 +305,22 @@ toChat(){s.chat=1;s.pal=s.who;s.on=base;s.drawer=true;talk(s.pal);go('thread');r
 drawer(){s.drawer=!s.drawer;if(s.drawer)aim()},
 flip(){s.on=other();s.drawer=false;draw(true);return 1},
 say(){const i=$('#say'),t=i.value.trim();if(t)talk(s.pal).push({by:s.on,t});draw(false);$('#say')?.focus();return 1},
-put(){talk(s.pal).push({by:s.on,state:'sealed',gift:{from:s.on,to:other(),treat:s.treat,place:s.place,fixed:s.fixed,why:s.why,note:s.note.trim(),song:s.song,limit:s.limit,photo}});if(s.on===base&&!s.sentTo.includes(s.pal))s.sentTo.push(s.pal);s.drawer=false;s.pop=1;photo=''},
+put(){s.me=s.on;s.who=other();const g=wrap();talk(s.pal).push({by:s.on,state:'sealed',gift:g});if(s.on===base&&!s.sentTo.includes(s.pal))s.sentTo.push(s.pal);s.drawer=false;s.pop=1;photo=''},
 unseal(i){haptic();const m=talk(s.pal)[i];if(m.state!=='sealed')return;m.state='open';load(m.gift);s.opening=+i},
-use(i){s.gi=+i;load(talk(s.pal)[i].gift);go(s.fixed?'gift':'places');return 1},
-thank(){used();go('thread');return 1},
-chatBack(){used();s.drawer=true;aim();go('thread');return 1}});
+useChat(i){return A.use(talk(s.pal)[i].gift.id)},
+thank(){thank();go('thread');return 1},
+chatBack(){s.drawer=true;aim();go('thread');return 1}});
 function thread(){
   const l=talk(s.pal),o=esc(other()),mine=s.on===base?"Your":esc(s.on)+"'s",lastGift=l.findLastIndex(m=>m.gift);
   const logs=l.map((m,i)=>{const me=m.by===s.on,c=me?'me':'them';
     if(m.t)return`<p class="msg ${c}">${esc(m.t)}</p>`;
-    if(m.used)return`<div class="note ${c}">${plate(CRUMBS)}<span><b>${me?'You':esc(m.by)} cleared the plate</b>${m.payer===s.on?`${m.n} ${money(m.cost)}, plus a $${m.fee/100} fee`:`${m.n}, you paid $0`}</span></div>`;
+    if(m.used)return`<div class="note ${c}">${plate(m.done?CRUMBS:FOOD[Object.keys(P).find(k=>P[k].n===m.n)])}<span><b>${me?'You':esc(m.by)} ${m.done?'cleared the plate':'had '+m.n}</b>${money(m.cost)}${m.done?', all used up':`, ${money(m.left)} still on ${me?'your':'the'} plate`}</span></div>`;
     const g=m.gift,open=m.state!=='sealed',anim=s.opening===i,can=!me&&!open;
-    return`<div class="envl ${c} ${s.pop&&i===l.length-1?'pop':''}">${can?btn('unseal',sealed(g.to),'',i,`aria-label="Open the envelope from ${esc(g.from)}"`):open?opened(g,anim):sealed(g.to)}${can?'<span>Tap to open</span>':me?`<span>${{sealed:'Delivered',open:`${esc(g.to)} opened it`,used:`${esc(g.to)} used it`}[m.state]}</span>`:''}
-    ${!me&&open?`<div class="inside ${anim?'late':''}">${g.photo?`<img class="pic" src="${g.photo}" alt="A photo from ${esc(g.from)}">`:''}${g.note?`<p>${esc(g.note)}</p>`:''}${g.song>=0&&i===lastGift?btn('play',`<i></i><span>Play ${SONGS[g.song][0]}</span>`,'chip play'):''}${m.state==='open'?btn('use',g.fixed?'Use my gift':'Pick my place','go',i):''}</div>`:''}</div>`}).join('');
-  const last=l.at(-1),wait=last.gift&&last.state==='sealed'&&last.by===s.on||l.some(m=>m.used)&&s.on!==base&&last.t&&last.by===s.on;
+    return`<div class="envl ${c} ${s.pop&&i===l.length-1?'pop':''}">${can?btn('unseal',sealed(g.to),'',i,`aria-label="Open the envelope from ${esc(g.from)}"`):open?opened(g,anim):sealed(g.to)}${can?'<span>Tap to open</span>':me?`<span>${{sealed:'Delivered',open:`${esc(g.to)} opened it`,}[m.state]}</span>`:''}
+    ${!me&&open?`<div class="inside ${anim?'late':''}">${g.photo?`<img class="pic" src="${g.photo}" alt="A photo from ${esc(g.from)}">`:''}${g.note?`<p>${esc(g.note)}</p>`:''}${g.song>=0&&i===lastGift?btn('play',`<i></i><span>Play ${SONGS[g.song][0]}</span>`,'chip play'):''}${m.state==='open'&&state(g)==='open'?btn('useChat',g.treats.length?'Use the rest':g.fixed?'Use my gift':'Pick my place','go',i):''}</div>`:''}</div>`}).join('');
+  const last=l.at(-1),wait=last.gift&&last.state==='sealed'&&last.by===s.on||l.some(m=>m.used)&&s.on!==base&&last.by===s.on;
   const x=F(other()),opts=[...x.f.map(k=>[k,P[k].n]),...Object.keys(T).map(t=>[t,t])];
-  const bottom=s.drawer?`<div class="drawer"><div class="dh"><b>What's on you?</b>${btn('drawer','Close','link')}</div><div class="tray">${opts.map(([k,n])=>btn('what',plate(FOOD[k])+n,'',k,`aria-pressed="${s.fixed?k===s.place:k===s.treat}"`)).join('')}</div><div class="din"><input data-i="note" maxlength="160" aria-label="Your note" value="${esc(s.note)}">${chips('limit',(cafe()?[5,10,15]:[25,50,75]).map(v=>[v,'Up to $'+v]),v=>v===s.limit,'Limit')}<p class="small">You pay for what they get, plus a $${fee()/100} fee.${s.fixed?'':' They pick the place.'}</p>${btn('put','Reddo '+o)}</div></div>`
+  const bottom=s.drawer?`<div class="drawer"><div class="dh"><b>What's on you?</b>${btn('drawer','Close','link')}</div><div class="tray">${opts.map(([k,n])=>btn('what',plate(FOOD[k])+n,'',k,`aria-pressed="${s.fixed?k===s.place:k===s.treat}"`)).join('')}</div><div class="din"><input data-i="note" maxlength="160" aria-label="Your note" value="${esc(s.note)}">${chips('limit',(cafe()?[5,10,15]:[20,30,50]).map(v=>[v,'Up to $'+v]),v=>v===s.limit,'Limit')}<p class="small">You pay for what they get.${s.fixed?'':' They pick the place.'}</p>${btn('put','Reddo '+o)}</div></div>`
   :`<div class="comp"><button type="button" class="plus" data-a="drawer" data-v="" aria-label="Send a Reddo">${plate(FOOD.Dinner,'#FFD24A')}</button><input id="say" maxlength="200" aria-label="Message" placeholder="Message ${o}" autocomplete="off">${btn('say','Send','chip')}</div>`;
   return`<section class="chatbox"><div class="ch">${btn('chats','Back','backb')}<h1>${o}</h1>${btn('flip',`Go to ${s.on===base?esc(s.pal)+"'s":'your'} phone`,'link')}</div><div class="log">${logs}${wait?`<div class="hop">${btn('flip',s.on===base?`See it on ${esc(s.pal)}'s phone`:'See it on your phone','chip')}</div>`:''}</div>${bottom}</section>`}
 const layout0=layout;
